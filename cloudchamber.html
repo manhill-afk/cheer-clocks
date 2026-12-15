@@ -139,7 +139,8 @@ const cv=document.getElementById('cv');let ctx=cv.getContext('2d');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SN='abcdefg',DIG={'0':'abcdef','1':'bc','2':'abdeg','3':'abcdg','4':'bcfg','5':'acdfg','6':'acdefg','7':'abc','8':'abcdefg','9':'abcdfg',' ':''};
 /* Kammer-Innenraum, Ziffern mit Knotenabstand SEG, Tischkante LIP */
-const CX0=12,CX1=788,CY0=-42,CY1=390,SEG=130,TOP=40,XS=[52,226,444,618],LIP=468;
+/* obere Kammerwand: im 7-Zoll-Bild (ab y 0) muss sie sichtbar sein, im 3,5-Zoll-Bild (ab y -53) weiter oben */
+let CY0=-42;const CX0=12,CX1=788,CY1=390,SEG=130,TOP=40,XS=[52,226,444,618],LIP=468;
 /* Massstab: 28,5 Pixel pro cm. Am-241 (5,49 MeV) fliegt in Luft etwa 4 cm */
 const PXCM=28.5,LAM=4*PXCM,RATE=3.4;
 /* Knoten: 0 oben links, 1 oben rechts, 2 Mitte links, 3 Mitte rechts, 4 unten links, 5 unten rechts */
@@ -535,7 +536,7 @@ function update(T){const s=timeStr();
   let k=0;for(let d=0;d<4;d++)if(s[d]!==shown[d]){setDigit(d,s[d],T+k*.25);k++;}
   shown=s;if(k&&rnd()<.3)at(T+1.8,-1,visit);}
 function showHour(){if(HOUR)return;const d=new Date(vnow());d.setMinutes(59,0,0);VB+=d.getTime()-vnow();forceHourAt=performance.now()/1000+5.2;}
-function setDisp(){const d7=opt.disp==='d7';S=d7?1:.6;DY=d7?0:320/.6-480;cv.width=d7?800:480;cv.height=d7?480:320;
+function setDisp(){const d7=opt.disp==='d7';CY0=d7?10:-42;S=d7?1:.6;DY=d7?0:320/.6-480;cv.width=d7?800:480;cv.height=d7?480:320;
   $('dev').style.setProperty('--ar',d7?'5/3':'3/2');$('dev').style.setProperty('--mm',d7?'154.2mm':'74mm');
   $('cap').textContent=d7?'Bigger screen for later, e.g. 7″ · 800 × 480 pixels':'JC3248W535 · 3.5″ IPS · 480 × 320 pixels';bgKey='';}
 function draw(T,dt){paintBG();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(bgc,0,0);ctx.setTransform(S,0,0,S,0,DY*S);
