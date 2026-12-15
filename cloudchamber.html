@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud Chamber Clock · Cheer Clock &amp; Co.</title>
+<meta name="description" content="A real cloud chamber seen from above: every segment is a bundle of alpha particle tracks, with muons and electrons zipping through in between. On the hour an air shower of many parallel tracks passes through the chamber.">
+<meta name="theme-color" content="#4a4390">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cheer Clock &amp; Co.">
+<meta property="og:title" content="Cloud Chamber Clock">
+<meta property="og:description" content="A real cloud chamber seen from above: every segment is a bundle of alpha particle tracks, with muons and electrons zipping through in between. On the hour an air shower of many parallel tracks passes through the chamber.">
+<meta property="og:url" content="https://manhill-afk.github.io/cheer-clocks/cloudchamber.html">
+<meta property="og:image" content="https://manhill-afk.github.io/cheer-clocks/img/cloudchamber.jpg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="480">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>try{window.LANG=localStorage.getItem('cc-lang')==='de'?'de':'en'}catch(e){window.LANG='en'}if(window.LANG==='de'){document.documentElement.classList.add('cc-wait');setTimeout(function(){document.documentElement.classList.remove('cc-wait')},1500)}</script>
+<style>.cc-wait body{visibility:hidden}</style>
+<!-- Besucherzaehler ohne Cookies und ohne gespeicherte IP (GoatCounter) -->
+<script>window.goatcounter={path:function(){return location.pathname;}};</script>
+<script data-goatcounter="https://cheerclocks.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0d0c16;--ink:#ecebf6;--mut:#b1adc8;--acc:#4a4390;--card:#181628;--line:#2e2a48}
+
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--acc);color:#fff;padding:28px max(4vw,16px) 30px}
+.top>*{max-width:1000px;margin-inline:auto}
+h1{font:400 clamp(32px,5vw,52px)/1.05 Righteous,system-ui,sans-serif;margin-block:0 8px}
+.top p{margin-block:0;font-size:17px;color:#e2defa}
+.wrap{overflow-x:auto;margin-top:22px}
+.dev{max-width:1000px;margin:0 auto;background:#0b0d10;border-radius:18px;padding:clamp(8px,2%,20px);box-shadow:0 22px 50px rgba(10,5,40,.5)}
+.dev canvas{display:block;width:100%;height:auto;aspect-ratio:var(--ar,3/2);border-radius:3px;background:#000}
+.dev.real{width:max-content;max-width:none}.dev.real canvas{width:var(--mm,74mm)}
+.cap{text-align:center;font-size:14px;color:#dcd8f6;margin-top:10px}
+.band{padding:26px max(4vw,16px)}
+.ctl{max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+.grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grp>b{margin-right:4px}
+.pill{position:relative;display:inline-flex}
+.pill input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.pill span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:var(--card);font-weight:600}
+.pill input:checked+span{background:var(--acc);border-color:var(--acc);color:#fff}
+.pill input:focus-visible+span,button:focus-visible{outline:3px solid #e0a020;outline-offset:2px}
+button{font:600 16px Outfit,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:var(--ink);color:var(--bg)}
+.tg{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500;cursor:pointer}
+.tg input{width:22px;height:22px;accent-color:var(--acc);margin:0}
+.facts{max-width:1000px;margin:6px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px 28px;border-top:2px solid var(--line);padding-top:22px}
+.facts b{display:block;font:400 32px/1.1 Righteous,system-ui,sans-serif;color:#b9b0ff}
+.facts p{margin:4px 0 0;color:var(--mut)}
+.note{max-width:1000px;margin:20px auto 0;font-size:14px;color:var(--mut)}
+
+/* oeffentliche Fassung */
+.pubnav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin:-16px auto 8px;font-size:15px}
+.pubnav a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600;opacity:.88}
+.pubnav a:hover,.pubnav a:focus-visible{opacity:1;text-decoration:underline}
+.pubnav .nx{margin-left:auto}
+@media (max-width:560px){.pubnav .nx{order:3;margin-left:0;flex-basis:100%}.pubnav .lang{margin-left:auto}}
+.lang{display:inline-flex;border:1px solid rgba(255,255,255,.6);border-radius:99px;overflow:hidden;flex:none}
+.lang button{border:0;border-radius:0;min-height:40px;padding:0 14px;background:transparent;color:#fff;font:600 13px/1 Outfit,system-ui,sans-serif;letter-spacing:.05em;cursor:pointer}
+.lang button:hover{background:rgba(255,255,255,.18);color:#fff}
+.lang button[aria-pressed=true]{background:#fff;color:#16121a}
+.lang button:focus-visible{outline:3px solid #ffd54a;outline-offset:-3px}
+.pubfoot{padding:0 max(4vw,16px) 34px}
+.pubfoot p{max-width:1000px;margin:0 auto;font-size:14px;color:var(--mut,#999)}
+.pubfoot a{color:inherit}
+</style>
+</head>
+<body>
+<header class="top">
+  <nav class="pubnav" aria-label="Clocks"><a href="./">← All clocks</a><a class="nx" href="cheerleader.html">Next: Cheer Clock →</a><div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="de" aria-pressed="false">DE</button></div></nav>
+  <h1>Cloud Chamber Clock</h1>
+  <p>The fourteenth clock for the same board: a real cloud chamber, seen from above. Every segment is a bundle of alpha particle tracks, and whatever else is around flies through in between.</p>
+  <div class="wrap"><div class="dev" id="dev"><canvas id="cv" role="img" aria-label="Cloud Chamber Clock"></canvas></div></div>
+  <div class="cap" id="cap">JC3248W535 · 3.5″ IPS · 480 × 320 pixels</div>
+</header>
+
+<section class="band">
+  <div class="ctl">
+    <div class="grp" role="radiogroup" aria-label="Display">
+      <b>Display</b>
+      <label class="pill"><input type="radio" name="dp" id="dp35" value="d35"><span>3.5″ · 480 × 320</span></label>
+      <label class="pill"><input type="radio" name="dp" id="dp7" value="d7"><span>7″ · 800 × 480</span></label>
+    </div>
+    <div class="grp" role="radiogroup" aria-label="Speed">
+      <b>Speed</b>
+      <label class="pill"><input type="radio" name="sp" id="sp0" value="0"><span>Real time</span></label>
+      <label class="pill"><input type="radio" name="sp" id="sp6" value="6"><span>1 min = 6 s</span></label>
+      <label class="pill"><input type="radio" name="sp" id="sp3" value="3"><span>1 min = 3 s</span></label>
+    </div>
+    <div class="grp">
+      <button id="plus" type="button">+1 minute</button>
+      <button id="hour" type="button">Show the hour change</button>
+    </div>
+    <div class="grp" role="radiogroup" aria-label="Mishaps">
+      <b>Mishaps</b>
+      <label class="pill"><input type="radio" name="ic" id="ic0" value="off"><span>Off</span></label>
+      <label class="pill"><input type="radio" name="ic" id="ic1" value="rare"><span>Rarely (≈ once an hour)</span></label>
+      <label class="pill"><input type="radio" name="ic" id="ic2" value="often"><span>Often (demo)</span></label>
+    </div>
+    <div class="grp">
+      <button id="gm" type="button">Magnet</button>
+      <button id="gr" type="button">Radium watch</button>
+      <button id="gt" type="button">Thoron</button>
+      <button id="gb" type="button">Banana</button>
+      <button id="gd" type="button">Dry ice</button>
+    </div>
+    <div class="grp">
+      <label class="tg"><input type="checkbox" id="snd">Sound</label>
+      <label class="tg"><input type="checkbox" id="mus">Chamber music</label>
+      <label class="tg"><input type="checkbox" id="h12">12-hour</label>
+      <label class="tg"><input type="checkbox" id="lead">Leading zero</label>
+      <label class="tg"><input type="checkbox" id="real">Actual size (approx.)</label>
+    </div>
+  </div>
+  <div class="facts">
+    <div><b>1 track bundle = 1 segment</b><p>Every segment has a small americium source with a slit. Its alpha particles all fly about 4 cm through the air before they are stopped. That’s why the tracks are all the same length and the digits look so tidy.</p></div>
+    <div><b>Paper as a switch</b><p>A sheet of paper stops alpha particles. Each source has a small paper flap in front of it: flap closed, segment off. The old tracks fade by themselves and are gone after a little over a second.</p></div>
+    <div><b>How tracks form</b><p>Under the floor there’s dry ice at −78 °C, and at the top isopropyl alcohol evaporates from a felt strip. Just above the floor the air is supersaturated. A charged particle leaves ions behind, and droplets grow on them right away, like a tiny contrail.</p></div>
+    <div><b>What else flies by</b><p>Muons from cosmic rays, about one per cm² per minute: thin, straight lines. Electrons: thin and squiggly. Radon from the room air: thick alpha tracks. Radon-222 flies almost exactly as far as the americium in the digits.</p></div>
+    <div><b>Colon</b><p>Two sources behind a thin foil. The foil slows the alpha particles down by different amounts, so you get short, uneven little stars. A small shutter opens once a second.</p></div>
+    <div><b>5 gags</b><p>The magnet under the floor bends electrons into spirals, while the heavy alpha particles of the digits keep flying straight. If a spiral curls the other way, it was a positron: that’s how Carl Anderson discovered the first antiparticle in 1932. An old radium watch sprays alpha tracks in all directions. Its luminous paint stopped glowing long ago, but it is still radioactive. Thoron from the squeeze bottle makes V-shaped tracks: each atom decays twice in quick succession, and with a half-life of 55.6 seconds you can watch them get fewer. A banana barely ruffles the Geiger counter, so it gets eaten. And when the dry ice runs low, the tracks grow pale. Fresh dry ice squeaks on the metal.</p></div>
+    <div><b>:00 Air shower</b><p>On the hour an air shower passes through the chamber: many parallel tracks at once, set off by a single particle from space hitting the top of the atmosphere. The Geiger counter makes just one click. Real showers come at random, though.</p></div>
+    <div><b>Night shift</b><p>From 10 pm to 6 am the physicist is at home. The chamber keeps running, and muons arrive at night just like during the day.</p></div>
+  </div>
+  <p class="note">Prototype: shapes, flow and readability. The ranges, track shapes, rates and half-lives are real. The paper flaps, the once-a-second shutter at the colon and the punctual air shower are staged, and a magnet this strong under the whole chamber would be very big in real life. A digit change takes just under 2 seconds; on the hour the time is unreadable for about 3 seconds. Chamber, table and instruments are a fixed background image, and tracks are lines with droplets. The ESP32 can draw that directly, with somewhat fewer tracks at a time. Sound: with “Sound” you hear the Geiger counter, flaps and gags; the tracks themselves are silent, as in real life. With “Chamber music” a string quartet plucks along.</p>
+</section>
+
+<script>
+{
+const W=800,H=480,PI=Math.PI,TAU=2*PI,DEG=PI/180;
+let S=.6,DY=0;
+const cv=document.getElementById('cv');let ctx=cv.getContext('2d');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SN='abcdefg',DIG={'0':'abcdef','1':'bc','2':'abdeg','3':'abcdg','4':'bcfg','5':'acdfg','6':'acdefg','7':'abc','8':'abcdefg','9':'abcdfg',' ':''};
+/* Kammer-Innenraum, Ziffern mit Knotenabstand SEG, Tischkante LIP */
+const CX0=12,CX1=788,CY0=-42,CY1=390,SEG=130,TOP=40,XS=[52,226,444,618],LIP=468;
+/* Massstab: 28,5 Pixel pro cm. Am-241 (5,49 MeV) fliegt in Luft etwa 4 cm */
+const PXCM=28.5,LAM=4*PXCM,RATE=3.4;
+/* Knoten: 0 oben links, 1 oben rechts, 2 Mitte links, 3 Mitte rechts, 4 unten links, 5 unten rechts */
+const SEGN=[[0,1],[1,3],[3,5],[4,5],[2,4],[0,2],[2,3]];
+/* Quelle jedes Segments: Startknoten und Richtung (0 nach rechts, 1 nach unten) */
+const SDIR=[[0,0],[1,1],[3,1],[4,0],[2,1],[0,1],[2,0]];
+let seed=7;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const gs=()=>(rnd()+rnd()+rnd()+rnd()-2)*1.732;
+const expR=r=>-Math.log(1-rnd()*.9999)/r;
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const ease=p=>p<.5?2*p*p:1-2*(1-p)*(1-p);
+const eout=p=>1-(1-p)*(1-p)*(1-p);
+const lerp=(a,b,u)=>a+(b-a)*u;
+function C(x,y,r){ctx.beginPath();ctx.arc(x,y,Math.max(.1,r),0,TAU);ctx.fill();}
+const K='#0c0e14';
+const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+const NXY=(d,n)=>[XS[d]+(n&1)*SEG,TOP+(n>>1)*SEG];
+const planOf=ch=>{const s=DIG[ch]||'';return [...SN].map(c=>s.includes(c));};
+function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);}
+function mkGlow(col){const [r,g,b]=hex(col),c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),q=x.createRadialGradient(64,64,2,64,64,64);
+  q.addColorStop(0,`rgba(${r},${g},${b},.9)`);q.addColorStop(.35,`rgba(${r},${g},${b},.32)`);q.addColorStop(1,`rgba(${r},${g},${b},0)`);x.fillStyle=q;x.fillRect(0,0,128,128);return c;}
+function glow(img,x,y,r,a){if(a<=.003)return;ctx.globalCompositeOperation='lighter';ctx.globalAlpha=Math.min(1,a);ctx.drawImage(img,x-r,y-r,2*r,2*r);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';}
+/* weicher Nebelfleck als vorgerendertes Bild */
+const BLOB=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),q=x.createRadialGradient(64,64,0,64,64,64);
+  q.addColorStop(0,'rgba(255,255,255,1)');q.addColorStop(.5,'rgba(255,255,255,.45)');q.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=q;x.fillRect(0,0,128,128);return c;})();
+const GLED=mkGlow('#ff4030'),GLAMP=mkGlow('#fff2d0'),GGRN=mkGlow('#7dff9a');
+function blob(x,y,r,a){if(a<=.003)return;ctx.globalAlpha=Math.min(1,a);ctx.drawImage(BLOB,x-r,y-r,2*r,2*r);ctx.globalAlpha=1;}
+
+/* Zustand */
+const TR=[],EV=[],DRZ=[],FOGW=[],PUFF=[];
+let NIGHT=false,LAST=0,INC=null,HOUR=null,SENS=1;
+const MAG={on:false,b:0,lev:0};
+function at(t,d,fn){EV.push({t,d,fn});}
+function runEV(T){for(let g=0;g<300;g++){let bi=-1,bt=Infinity;for(let i=0;i<EV.length;i++)if(EV[i].t<=T&&EV[i].t<bt){bt=EV[i].t;bi=i;}if(bi<0)return;EV.splice(bi,1)[0].fn(T);}}
+const once=(I,k,c,f)=>{if(c&&!I.ev[k]){I.ev[k]=1;f();}};
+/* Spuren. Alpha: dick, gerade, alle gleich lang, am Ende etwas dicker (Bragg-Peak). Myon: duenn und gerade. Elektron: duenn und krakelig, im Magnetfeld eine Spirale */
+const lampF=(x,y)=>1-.2*clamp(Math.hypot(x-80,y-440)/820,0,1);
+function addTrack(pts,kind,T,o){if(TR.length>720&&kind!=='a')return null;
+  const n=pts.length,mx=(pts[0]+pts[n-2])/2,my=(pts[1]+pts[n-1])/2;
+  const t={pts,kind,t0:T+(o.dl||0),life:(o.life||1.6)*(.55+.45*SENS),w:o.w,a:o.a*lampF(mx,my)*(.3+.7*SENS),br:o.br||1.2,dev:o.dev||.09,
+    vx:3*Math.sin(my*.013+1.7),vy:2.2+1.5*Math.cos(mx*.011),bragg:!!o.bragg,dr:null};
+  if(kind!=='e'){const k=kind==='a'?15:7,dr=[];for(let i=0;i<k;i++)dr.push(rnd(),gs(),.45+rnd()*.8);t.dr=dr;}
+  TR.push(t);return t;}
+function alpha(x,y,a,len,T,o){o=o||{};const c=Math.cos(a),s=Math.sin(a);let pts=[x,y,x+c*len,y+s*len];
+  /* selten: Stoss mit einem Atomkern kurz vor dem Ende, die Spur knickt */
+  if(rnd()<(o.kink===undefined?.06:o.kink)){const f=.78+rnd()*.14,kx=x+c*len*f,ky=y+s*len*f,b=a+(rnd()<.5?-1:1)*(.3+rnd()*.5),r=len*(1-f);pts=[x,y,kx,ky,kx+Math.cos(b)*r,ky+Math.sin(b)*r];}
+  return addTrack(pts,'a',T,{life:o.life||1.75,w:o.w||2.3,a:o.al||.92,br:1.25,dev:.08,bragg:1,dl:o.dl});}
+function muon(x0,y0,x1,y1,T,o){o=o||{};const t=addTrack([x0,y0,x1,y1],'m',T,{life:o.life||1.35,w:o.w||1.15,a:o.al||.5,br:1.5,dev:.07,dl:o.dl});
+  /* Delta-Elektron: das Myon schlaegt unterwegs ein Elektron aus einem Atom */
+  if(t&&!o.nod&&rnd()<.3){const f=.1+rnd()*.8,x=lerp(x0,x1,f),y=lerp(y0,y1,f),a=Math.atan2(y1-y0,x1-x0)+(rnd()<.5?1:-1)*(.5+rnd()*.9);electron(x,y,a,10+rnd()*20,T,{al:.4,curl:1,dl:o.dl});}
+  return t;}
+function electron(x,y,a,len,T,o){o=o||{};const pts=[x,y],ds=2.5,B=o.B===undefined?MAG.b:o.B,sg=o.pos?-1:1,r0=o.r0||14+rnd()*20;let s=0;
+  while(s<len){const f=s/len;let da=(rnd()-.5)*(o.curl?.8:.2+.85*f*f)*(1-.6*B);
+    /* im Magnetfeld eine Kreisbahn; der Radius schrumpft, weil das Elektron unterwegs Energie verliert */
+    if(B>.02)da+=sg*B*ds/(r0*Math.max(.18,1-.82*f));
+    a+=da;x+=Math.cos(a)*ds;y+=Math.sin(a)*ds;pts.push(x,y);s+=ds;
+    if(x<CX0+2||x>CX1-2||y<CY0+2||y>CY1-2)break;}
+  return addTrack(pts,'e',T,{life:o.life||1.25,w:o.w||1,a:o.al||.5,br:1.3,dev:.07,dl:o.dl});}
+function drawTracks(T){ctx.lineCap='round';ctx.lineJoin='round';
+  for(let i=TR.length-1;i>=0;i--){const t=TR[i],e=T-t.t0;if(e<0)continue;const u=e/t.life;if(u>=1){TR.splice(i,1);continue;}
+    const dv=Math.min(1,e/t.dev),fd=u<.12?1:Math.pow(1-(u-.12)/.88,1.25),A=t.a*dv*fd;if(A<.012)continue;
+    const p=t.pts,n=p.length,ox=t.vx*e,oy=t.vy*e,w=t.w*(.6+.4*dv)*(1+t.br*u),core=A*(1-.55*clamp((u-.45)/.55,0,1));
+    ctx.beginPath();ctx.moveTo(p[0]+ox,p[1]+oy);for(let k=2;k<n;k+=2)ctx.lineTo(p[k]+ox,p[k+1]+oy);
+    if(t.kind==='a'){ctx.strokeStyle=`rgba(215,225,245,${(A*.07).toFixed(3)})`;ctx.lineWidth=w*3.2;ctx.stroke();}
+    ctx.strokeStyle=`rgba(238,243,255,${core.toFixed(3)})`;ctx.lineWidth=w;ctx.stroke();
+    if(t.bragg){const x1=p[n-2]+ox,y1=p[n-1]+oy,f=n===4?.7:0,x0=lerp(p[n-4]+ox,x1,f),y0=lerp(p[n-3]+oy,y1,f);
+      ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.lineWidth=w*1.4;ctx.strokeStyle=`rgba(238,243,255,${(core*.55).toFixed(3)})`;ctx.stroke();}
+    /* mit der Zeit zerfaellt die Spur in einzelne Troepfchen */
+    if(t.dr&&u>.2){const b=Math.min(1,clamp((u-.2)/.35,0,1)*A*1.15),x0=p[0]+ox,y0=p[1]+oy,dx=p[n-2]-p[0],dy=p[n-1]-p[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,sp=w*.45+1.2*u;
+      ctx.fillStyle=`rgba(242,247,255,${b.toFixed(3)})`;ctx.beginPath();
+      for(let k=0;k<t.dr.length;k+=3){const f=t.dr[k],o=t.dr[k+1]*sp,r=t.dr[k+2]*(.6+.9*u)*(t.kind==='a'?1:.7),x=x0+dx*f+nx*o,y=y0+dy*f+ny*o;ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,TAU);}
+      ctx.fill();}}}
+
+/* Quellen: Halter an den Knoten, je Segment ein Spalt mit Papierklappe */
+const SRC=[0,1,2,3].map(()=>[0,1,2,3,4,5,6].map(()=>({tgt:0,v:0,next:0,burst:0})));
+function emitSeg(d,s,T){const [nd,dir]=SDIR[s],[x,y]=NXY(d,nd),j=(rnd()-.5)*9,a=(dir?PI/2:0)+gs()*.8*DEG,len=LAM*(.985+rnd()*.03);
+  alpha(dir?x-j:x+8,dir?y+8:y+j,a,len,T,{});}
+function flap(d,s,o,T){const Q=SRC[d][s];if(Q.tgt===o)return;Q.tgt=o;if(o){Q.burst=3;Q.next=T+.14;}sfxT('flap');}
+function stepSources(T,dt){for(let d=0;d<4;d++)for(let s=0;s<7;s++){const Q=SRC[d][s];Q.v=clamp(Q.v+(Q.tgt?dt:-dt)/.16,0,1);
+  if(Q.v<.8||T<Q.next)continue;emitSeg(d,s,T);/* etwas gleichmaessiger als reiner Zufall, damit kein Segment zu lange ohne frische Spur bleibt */
+  if(Q.burst>0){Q.burst--;Q.next=T+.05+rnd()*.04;}else Q.next=T+.35/RATE+expR(RATE/.65);}}
+/* neue Ziffer: erst Klappen zu, dann die neuen auf */
+function setDigit(d,ch,t0){for(let i=EV.length-1;i>=0;i--)if(EV[i].d===10+d)EV.splice(i,1);
+  const P=planOf(ch),off=[],on=[];for(let s=0;s<7;s++){const q=SRC[d][s].tgt;if(q&&!P[s])off.push(s);else if(!q&&P[s])on.push(s);}
+  off.forEach((s,i)=>at(t0+i*.06,10+d,T=>flap(d,s,0,T)));on.forEach((s,i)=>at(t0+.2+i*.08,10+d,T=>flap(d,s,1,T)));}
+function drawSources(T){ctx.lineCap='round';
+  for(let d=0;d<4;d++)for(let n=0;n<5;n++){const [x,y]=NXY(d,n);
+    for(let s=0;s<7;s++){if(SDIR[s][0]!==n)continue;const dir=SDIR[s][1];
+      ctx.fillStyle='#363d47';if(dir)ctx.fillRect(x-3.2,y,6.4,8.5);else ctx.fillRect(x,y-3.2,8.5,6.4);
+      /* Papierklappe: zu = quer vor dem Spalt, auf = schraeg zur Seite geklappt */
+      const v=ease(SRC[d][s].v),hx=dir?x+4.5:x+9.5,hy=dir?y+9.5:y-4.5,vx=dir?-9:0,vy=dir?0:9,th=-130*DEG*v,c=Math.cos(th),sn=Math.sin(th);
+      ctx.strokeStyle=NIGHT?'#b9b09a':'#e8dcc0';ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(hx,hy);ctx.lineTo(hx+vx*c-vy*sn,hy+vx*sn+vy*c);ctx.stroke();
+      ctx.fillStyle='#59616c';C(hx,hy,1.5);}
+    ctx.fillStyle='#2b313a';C(x,y,5.4);ctx.strokeStyle='#5a6470';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(x,y,5.4,0,TAU);ctx.stroke();ctx.fillStyle='#8d7a52';C(x,y,1.9);}
+  /* Doppelpunkt: Quelle, Folie, Verschluss */
+  const op=clamp(1-Math.abs(T-colT-.07)/.09,0,1);
+  for(const [x,y] of COL){ctx.fillStyle='#2b313a';C(x,y,4.4);ctx.fillStyle='#8d7a52';C(x,y,1.6);ctx.fillStyle='rgba(170,180,195,.28)';ctx.fillRect(x-5,y-5,10,10);
+    ctx.fillStyle='#3c434d';ctx.fillRect(x-6+op*9,y-6.5,5,13);}}
+/* Doppelpunkt: zwei Quellen hinter einer Folie, ein Verschluss oeffnet jede Sekunde kurz */
+const COL=[[400,TOP+SEG*.62],[400,TOP+SEG*1.38]];let colSec=-1,colT=-9;
+function stepColon(T){const sec=Math.floor(Date.now()/1000);if(sec===colSec)return;const first=colSec<0;colSec=sec;if(first||HOUR&&T-HOUR.t0<2.4)return;colT=T;
+  for(const [x,y] of COL){const n=5+(rnd()*3|0);for(let i=0;i<n;i++){const a=rnd()*TAU;alpha(x+Math.cos(a)*3,y+Math.sin(a)*3,a,PXCM*(.3+rnd()*.75),T,{w:2,kink:0,life:1.1,dl:.03+rnd()*.1});}}}
+
+/* Untergrund: Elektronen, Myonen (mittel, lang, steil von oben = kurz), Radon aus der Raumluft */
+const NX={e:0,m:0,ml:0,ms:0,rn:0};
+const inC=m=>[CX0+m+rnd()*(CX1-CX0-2*m),CY0+m+rnd()*(CY1-CY0-2*m)];
+const edgePt=s=>s===0?[CX0,CY0+rnd()*(CY1-CY0)]:s===1?[CX1,CY0+rnd()*(CY1-CY0)]:s===2?[CX0+rnd()*(CX1-CX0),CY0]:[CX0+rnd()*(CX1-CX0),CY1];
+function spawnE(T,o){const [x,y]=o&&o.at||inC(20),a=rnd()*TAU;o=o||{};
+  if(MAG.b>.05){const r0=o.r0||10+rnd()*20;electron(x,y,a,(1.3+rnd()*1.6)*TAU*r0*.6,T,Object.assign({r0},o));}else electron(x,y,a,50+rnd()*190,T,o);}
+function stepBG(T){if(T>NX.e){NX.e=T+expR(1.4);spawnE(T);}
+  if(T>NX.m){NX.m=T+expR(.6);const [x,y]=inC(10),a=rnd()*TAU,l=20+rnd()*70;muon(x-Math.cos(a)*l,y-Math.sin(a)*l,x+Math.cos(a)*l,y+Math.sin(a)*l,T);}
+  if(T>NX.ml){NX.ml=T+expR(.12);const s0=rnd()*4|0,s1=(s0+1+(rnd()*3|0))%4,[x0,y0]=edgePt(s0),[x1,y1]=edgePt(s1);muon(x0,y0,x1,y1,T,{life:1.5});}
+  if(T>NX.ms){NX.ms=T+expR(1.2);const [x,y]=inC(6),a=rnd()*TAU,l=3+rnd()*10;muon(x-Math.cos(a)*l,y-Math.sin(a)*l,x+Math.cos(a)*l,y+Math.sin(a)*l,T,{nod:1,al:.45});}
+  /* Radon-222 4,05 cm, Po-218 4,7 cm, Po-214 6,9 cm; schraeg nach oben fliegende wirken kuerzer */
+  if(T>NX.rn){NX.rn=T+expR(.12);const [x,y]=inC(30),k=rnd(),cm=k<.5?4.05:k<.8?4.7:6.9;alpha(x,y,rnd()*TAU,cm*PXCM*(.55+.45*Math.sqrt(rnd())),T,{al:.88});}}
+/* Thoron: Rn-220 zerfaellt mit 55,6 s Halbwertszeit, das Po-216 danach im Mittel 0,21 s spaeter (Halbwertszeit 0,145 s): zwei Spuren aus einem Punkt, ein V */
+const THN={dose:[],rate:0,inlet:[150,386]},LTH=Math.LN2/55.6,TPO=.145/Math.LN2;
+function vee(x,y,T){const pr=()=>.5+.5*Math.sqrt(rnd());alpha(x,y,rnd()*TAU,5.0*PXCM*pr(),T,{al:.9,kink:.03});alpha(x,y,rnd()*TAU,5.6*PXCM*pr(),T,{al:.9,kink:.03,dl:expR(1)*TPO});}
+function stepThoron(T,dt){let rate=0;
+  for(let i=THN.dose.length-1;i>=0;i--){const q=THN.dose[i],e=T-q.t,r=q.n*LTH*Math.exp(-LTH*e);if(r<.004){THN.dose.splice(i,1);continue;}rate+=r;
+    if(rnd()<r*dt){const sg=Math.min(320,25+48*Math.sqrt(e));vee(clamp(THN.inlet[0]+gs()*sg,CX0+10,CX1-10),clamp(THN.inlet[1]-8-Math.abs(gs())*sg*.8,CY0+10,CY1-10),T);}}
+  THN.rate=rate;}
+/* Radium-226 im Gleichgewicht mit seinen Toechtern: Alphaspuren mit 3,3 / 3,9 / 4,05 / 4,7 / 6,9 cm, dazu Betas */
+const RAL=[3.3,3.9,4.05,4.7,6.9],WATCH={on:false,x:118,y:350,next:0,ne:0};
+function stepWatch(T){const w=WATCH;if(!w.on)return;
+  if(T>w.next){w.next=T+expR(9);const cm=RAL[rnd()*5|0],a=rnd()*TAU;alpha(w.x+Math.cos(a)*9,w.y+Math.sin(a)*9,a,cm*PXCM*(.45+.55*Math.sqrt(rnd())),T,{al:.9,kink:.05});}
+  if(T>w.ne){w.ne=T+expR(2.5);const a=rnd()*TAU;electron(w.x+Math.cos(a)*10,w.y+Math.sin(a)*10,a,40+rnd()*150,T,{al:.45});}}
+/* Nieselregen aus Troepfchen und Nebelschwaden ueber dem Boden */
+for(let i=0;i<55;i++)DRZ.push({x:0,y:0,t0:-9,l:1});
+for(let i=0;i<7;i++)FOGW.push({x:CX0+rnd()*(CX1-CX0),y:CY0+30+rnd()*(CY1-CY0-60),r:60+rnd()*70,vx:(rnd()-.5)*7,ph:rnd()*TAU});
+function drawDrizzle(T){ctx.fillStyle='#e8f0ff';for(const p of DRZ){const u=(T-p.t0)/p.l;if(u<0)continue;if(u>=1){[p.x,p.y]=inC(4);p.t0=T+rnd()*.8;p.l=.6+rnd()*1.2;continue;}
+  ctx.globalAlpha=.32*Math.sin(PI*u)*(.35+.65*SENS)*lampF(p.x,p.y);ctx.fillRect(p.x,p.y+u*2.5,1.3,1.3);}ctx.globalAlpha=1;}
+function drawFog(T,dt){for(const f of FOGW){f.x+=f.vx*dt;if(f.x<CX0-70)f.x=CX1+60;if(f.x>CX1+70)f.x=CX0-60;blob(f.x,f.y+6*Math.sin(T*.2+f.ph),f.r,(.032+.014*Math.sin(T*.3+f.ph))*(NIGHT?.75:1));}}
+/* Geigerzaehler: etwa 30 Impulse pro Minute Untergrund, die Anzeige folgt der Rate */
+const GE={next:0,led:-9,cpm:31,shown:31,upd:0,wob:0,extra:0,ex:0};
+function stepGeiger(T,dt){GE.ex+=(GE.extra-GE.ex)*Math.min(1,dt/1.2);const r=.5+.035*Math.sin(T*.11)+.025*Math.sin(T*.047+2)+GE.ex;
+  if(T>GE.next){if(GE.next){GE.led=T;sfx('geiger');}GE.next=T+expR(r);}
+  GE.cpm+=(r*60-GE.cpm)*Math.min(1,dt/2.5);
+  if(T>GE.upd){GE.upd=T+1;GE.wob=clamp(GE.wob+(rnd()-.5)*1.6,-2.5,2.5);GE.shown=Math.max(0,Math.round(GE.cpm+GE.wob));}}
+function stepMag(T,dt){MAG.b=clamp(MAG.b+(MAG.on?dt:-dt)/.5,0,1);MAG.lev=clamp(MAG.lev+(MAG.on?dt:-dt)/.12,0,1);}
+/* Festes Hintergrundbild: Styroporkasten mit Kammer, Tisch, Geraete (wird nur bei Display- oder Tag/Nacht-Wechsel neu gemalt) */
+const bgc=document.createElement('canvas');let bgKey='';
+function paintBG(){const key=cv.width+'/'+NIGHT;if(key===bgKey)return;bgKey=key;bgc.width=cv.width;bgc.height=cv.height;
+  const main=ctx;ctx=bgc.getContext('2d');ctx.setTransform(S,0,0,S,0,DY*S);const N=NIGHT;let s3=11;const r3=()=>(s3=s3*16807%2147483647)/2147483647;
+  /* Tisch */
+  ctx.fillStyle=N?'#2a2018':'#6e4c30';ctx.fillRect(-2,398,W+4,90);ctx.strokeStyle=N?'#231a13':'#5f412a';ctx.lineWidth=1.2;ctx.beginPath();
+  for(let i=0;i<7;i++){const y=410+i*9+r3()*4;ctx.moveTo(0,y);ctx.bezierCurveTo(220,y+r3()*6-3,520,y+r3()*6-3,W,y+r3()*4-2);}ctx.stroke();
+  /* Styroporkasten mit Kuegelchen */
+  ctx.fillStyle=N?'#5d6168':'#dde1e6';ctx.fillRect(-2,-60,W+4,464);ctx.fillStyle=N?'rgba(0,0,0,.12)':'rgba(120,130,145,.16)';
+  for(let i=0;i<900;i++){const x=r3()*W,y=-58+r3()*460;if(x>CX0-2&&x<CX1+2&&y>CY0-2&&y<CY1+2)continue;C(x,y,.6+r3()*1.1);}
+  ctx.fillStyle=N?'rgba(0,0,0,.3)':'rgba(60,70,85,.28)';ctx.fillRect(-2,400,W+4,4);
+  /* Boden der Kammer: schwarzer Filz auf Aluminium, Rand mit Filzstreifen voll Isopropanol */
+  ctx.fillStyle='#05070a';ctx.fillRect(CX0,CY0,CX1-CX0,CY1-CY0);
+  const vg=ctx.createRadialGradient(400,170,80,400,170,520);vg.addColorStop(0,'rgba(30,36,48,.35)');vg.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=vg;ctx.fillRect(CX0,CY0,CX1-CX0,CY1-CY0);
+  ctx.fillStyle='rgba(120,130,150,.05)';for(let i=0;i<1400;i++)ctx.fillRect(CX0+r3()*(CX1-CX0),CY0+r3()*(CY1-CY0),1,1);
+  ctx.strokeStyle='#2a1619';ctx.lineWidth=7;ctx.strokeRect(CX0+3.5,CY0+3.5,CX1-CX0-7,CY1-CY0-7);
+  ctx.strokeStyle='rgba(90,40,48,.5)';ctx.lineWidth=1;ctx.strokeRect(CX0+7.5,CY0+7.5,CX1-CX0-15,CY1-CY0-15);
+  ctx.strokeStyle=N?'rgba(200,220,240,.18)':'rgba(220,236,250,.42)';ctx.lineWidth=1.6;ctx.strokeRect(CX0+.8,CY0+.8,CX1-CX0-1.6,CY1-CY0-1.6);
+  /* Licht der Taschenlampe ueber dem Boden */
+  ctx.save();ctx.beginPath();ctx.rect(CX0,CY0,CX1-CX0,CY1-CY0);ctx.clip();ctx.globalCompositeOperation='lighter';
+  const bm=ctx.createRadialGradient(96,404,10,96,404,720);bm.addColorStop(0,'rgba(255,240,205,.035)');bm.addColorStop(1,'rgba(255,240,205,0)');ctx.fillStyle=bm;
+  for(let k=0;k<4;k++){const a0=-.98+k*.07,a1=-.2-k*.07;ctx.beginPath();ctx.moveTo(96,404);ctx.lineTo(96+Math.cos(a0)*900,404+Math.sin(a0)*900);ctx.lineTo(96+Math.cos(a1)*900,404+Math.sin(a1)*900);ctx.closePath();ctx.fill();}
+  /* Spiegelung im Glasdeckel (nur bei Licht im Raum) */
+  if(!N){ctx.globalCompositeOperation='source-over';ctx.fillStyle='rgba(220,232,255,.035)';ctx.beginPath();ctx.moveTo(470,CY0);ctx.lineTo(560,CY0);ctx.lineTo(300,CY1);ctx.lineTo(210,CY1);ctx.fill();
+    ctx.fillStyle='rgba(220,232,255,.025)';ctx.beginPath();ctx.moveTo(600,CY0);ctx.lineTo(626,CY0);ctx.lineTo(366,CY1);ctx.lineTo(340,CY1);ctx.fill();}
+  ctx.restore();
+  /* Einlass fuer Gas */
+  ctx.fillStyle='#a8894a';ctx.fillRect(146,383,8,21);ctx.fillStyle='#6e5528';ctx.fillRect(146,383,8,3);
+  /* Taschenlampe */
+  ctx.save();ctx.translate(58,440);ctx.rotate(-.6);ctx.fillStyle=N?'#1e2024':'#2d3036';rr(-34,-9,52,18,5);ctx.fill();ctx.fillStyle=N?'#2a2d33':'#41464e';for(let i=0;i<4;i++)ctx.fillRect(-26+i*9,-9,4,18);
+  ctx.fillStyle=N?'#2e3238':'#4a5059';rr(16,-13,15,26,3);ctx.fill();ctx.fillStyle='#fff3d2';ctx.fillRect(30,-11,3,22);ctx.restore();
+  /* Kaffeebecher */
+  ctx.fillStyle=N?'#5c241c':'#c4493a';rr(186,420,26,30,4);ctx.fill();ctx.strokeStyle=N?'#5c241c':'#c4493a';ctx.lineWidth=4;ctx.beginPath();ctx.arc(214,435,7,-1.2,1.2);ctx.stroke();
+  ctx.fillStyle=N?'#1e130c':'#3b2416';ctx.beginPath();ctx.ellipse(199,422,11,3.4,0,0,TAU);ctx.fill();
+  /* Netzteil fuer den Elektromagneten */
+  ctx.fillStyle=N?'#30353c':'#5b6470';rr(232,410,90,48,6);ctx.fill();ctx.fillStyle=N?'#3a4048':'#717b88';rr(236,414,82,40,4);ctx.fill();
+  ctx.fillStyle=N?'#9aa2ad':'#f1f4f8';ctx.font='700 9px Outfit,system-ui,sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText('MAGNET',242,424);
+  ctx.fillStyle='#22262c';C(300,436,6);ctx.strokeStyle='#22262c';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(276,410);ctx.bezierCurveTo(276,404,262,404,262,400);ctx.stroke();
+  /* Kiste mit Trockeneis */
+  ctx.fillStyle=N?'#7c8088':'#f2f4f6';rr(470,414,78,44,4);ctx.fill();ctx.fillStyle=N?'#666a72':'#d9dde3';rr(466,410,86,9,3);ctx.fill();
+  ctx.fillStyle=N?'#3b4f6a':'#2f6fb8';ctx.font='700 11px Outfit,system-ui,sans-serif';ctx.textAlign='center';ctx.fillText('CO₂',509,431);ctx.font='600 8.5px Outfit,system-ui,sans-serif';ctx.fillText('−78 °C',509,445);
+  /* Geigerzaehler */
+  ctx.fillStyle=N?'#6a5320':'#e3b23c';rr(560,408,140,54,9);ctx.fill();ctx.strokeStyle=N?'#3a2c0c':'#8a6414';ctx.lineWidth=2;rr(560,408,140,54,9);ctx.stroke();
+  ctx.fillStyle='#22262c';rr(572,416,84,32,4);ctx.fill();ctx.fillStyle=N?'#4d3c14':'#a37a1e';for(let i=0;i<4;i++)for(let j=0;j<4;j++)C(668+i*6.5,420+j*6.5,1.6);
+  ctx.fillStyle='#2b2f35';C(683,452,4);
+  ctx=main;}
+function drawInstr(T){const N=NIGHT;
+  /* Hebel am Magnet-Netzteil */
+  const a=lerp(-125,-55,ease(MAG.lev))*DEG,lx=300+Math.cos(a)*16,ly=436+Math.sin(a)*16;ctx.strokeStyle='#b8c0ca';ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(300,436);ctx.lineTo(lx,ly);ctx.stroke();
+  ctx.fillStyle='#d8453a';C(lx,ly,4);ctx.fillStyle=MAG.b>.02?'#ff4a38':'#4a1a16';C(252,446,3.2);if(MAG.b>.02)glow(GLED,252,446,13,.8*MAG.b);
+  /* Anzeige des Geigerzaehlers */
+  ctx.fillStyle=N?'#4f5e45':'#a9c48f';ctx.fillRect(575,419,78,26);ctx.fillStyle='#1d2a16';ctx.textBaseline='middle';
+  ctx.font='700 8px Outfit,system-ui,sans-serif';ctx.textAlign='left';ctx.fillText('CPM',579,426);
+  ctx.font='700 18px ui-monospace,Consolas,monospace';ctx.textAlign='right';ctx.fillText(String(GE.shown),649,434);
+  const on=T-GE.led<.07;ctx.fillStyle=on?'#ff5040':'#5a1c16';C(683,452,2.6);if(on)glow(GLED,683,452,14,.9);
+  /* Zaehlrohr am Kabel */
+  const P=SCI.R.it==='probe'&&SCI.R.on>.5?[SCI.R.x-6,SCI.R.y-20]:[726,440],ang=SCI.R.it==='probe'&&SCI.R.on>.5?-1.2:0;
+  ctx.strokeStyle='#22262c';ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(700,440);ctx.bezierCurveTo(712,456,P[0]+Math.cos(ang)*24+14,P[1]+30,P[0]+Math.cos(ang)*22,P[1]+Math.sin(ang)*22);ctx.stroke();
+  ctx.save();ctx.translate(P[0],P[1]);ctx.rotate(ang);ctx.fillStyle='#c9cdd3';rr(-2,-5,46,10,4);ctx.fill();ctx.fillStyle='#7c838c';ctx.fillRect(38,-5,6,10);ctx.fillStyle='#e9ecf0';ctx.fillRect(4,-3.5,30,2);ctx.restore();}
+
+/* Physikerin: spaeht ueber die Tischkante wie Kilroy, Haende auf der Kante */
+const SCI={vis:0,tv:0,up:0,tu:0,lk:0,tl:0,ly:0,tly:0,ex:'o',bl:0,nb:2,sh:0,tsh:0,chew:0,ban:1,
+  L:{x:356,y:478,tx:356,ty:478,on:0,ton:0,it:''},R:{x:444,y:478,tx:444,ty:478,on:0,ton:0,it:''}};
+const SKIN='#f0c4a0',HAIR='#4a2c1c',COAT='#f3f5f8';
+function sciStep(T,dt){const k=Math.min(1,dt*9),k2=Math.min(1,dt*7);SCI.vis+=(SCI.tv-SCI.vis)*k;SCI.up+=(SCI.tu-SCI.up)*k;SCI.lk+=(SCI.tl-SCI.lk)*k2;SCI.ly+=(SCI.tly-SCI.ly)*k2;SCI.sh+=(SCI.tsh-SCI.sh)*k;
+  for(const h of[SCI.L,SCI.R]){h.x+=(h.tx-h.x)*k2;h.y+=(h.ty-h.y)*k2;h.on+=(h.ton-h.on)*k;}
+  if(T>SCI.nb){SCI.bl=T;SCI.nb=T+2+rnd()*3.5;}}
+const headY=()=>lerp(530,458,SCI.vis)-44*SCI.up;
+function hand(h,glv){const x=h.x,y=h.y;if(glv){ctx.fillStyle=K;C(x,y,10.5);ctx.fillStyle='#3e638f';C(x,y,9);ctx.fillStyle='#5a82b0';C(x-3,y-3,3);}else{ctx.fillStyle=K;C(x,y,8);ctx.fillStyle=SKIN;C(x,y,6.6);}}
+function drawSci(T){if(SCI.vis<.02)return;const hx=400,hy=headY(),N=NIGHT,glv=SCI.L.it==='glove';
+  /* Arme und Kittel, nur wenn sie steht oder etwas haelt */
+  const shY=hy+34-6*SCI.sh;
+  for(const [h,sx] of [[SCI.L,hx-40],[SCI.R,hx+40]])if(h.on>.05){ctx.strokeStyle=K;ctx.lineWidth=15;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(sx,shY+8);ctx.lineTo(h.x,h.y);ctx.stroke();ctx.strokeStyle=COAT;ctx.lineWidth=12;ctx.stroke();}
+  if(SCI.up>.05){ctx.fillStyle=K;ctx.fillRect(hx-10,hy+16,20,shY-hy-10);ctx.fillStyle=SKIN;ctx.fillRect(hx-8.5,hy+16,17,shY-hy-10);ctx.fillStyle=K;rr(hx-50,shY-2,100,70,24);ctx.fill();ctx.fillStyle=COAT;rr(hx-48,shY,96,68,22);ctx.fill();ctx.fillStyle='#5b7fc4';ctx.beginPath();ctx.moveTo(hx-11,shY);ctx.lineTo(hx,shY+16);ctx.lineTo(hx+11,shY);ctx.fill();}
+  /* Kopf: Dutt mit Bleistift, Gesicht, Brille */
+  ctx.strokeStyle='#e8b830';ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(hx-8,hy-48);ctx.lineTo(hx+20,hy-30);ctx.stroke();
+  ctx.fillStyle=K;C(hx+5,hy-36,12.5);ctx.fillStyle=HAIR;C(hx+5,hy-36,11);
+  ctx.fillStyle=K;C(hx,hy,31.5);ctx.fillStyle=SKIN;C(hx,hy,30);
+  ctx.fillStyle=HAIR;ctx.beginPath();ctx.arc(hx,hy,30,PI*1.02,PI*1.98);ctx.quadraticCurveTo(hx+8,hy-12,hx-4,hy-20);ctx.quadraticCurveTo(hx-18,hy-14,hx-30,hy-6);ctx.fill();
+  const ex=SCI.ex,bl=T-SCI.bl<.12||ex==='happy',ex0=SCI.lk*2.8,ey0=SCI.ly*2.4,ew=ex==='wow'?7.6:6.6;
+  for(const s of[-1,1]){const x=hx+12*s,y=hy-4;
+    if(bl){ctx.strokeStyle=K;ctx.lineWidth=2;ctx.beginPath();if(ex==='happy')ctx.arc(x,y+2,4.5,PI*1.1,PI*1.9);else{ctx.moveTo(x-5,y);ctx.lineTo(x+5,y);}ctx.stroke();}
+    else{ctx.fillStyle='#fff';C(x,y,ew);ctx.fillStyle=K;C(x+ex0,y+ey0,ex==='wow'?2.4:3);}
+    ctx.strokeStyle='#3a2a20';ctx.lineWidth=2.2;ctx.beginPath();ctx.arc(x,y,10,0,TAU);ctx.stroke();
+    /* Augenbrauen */
+    const lift=ex==='wow'?5:ex==='shrug'&&s>0?5:0,tilt=ex==='worry'?-s*3:0;ctx.strokeStyle=HAIR;ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(x-6,y-15-lift+tilt);ctx.quadraticCurveTo(x,y-18-lift,x+6,y-15-lift-tilt);ctx.stroke();}
+  ctx.strokeStyle='#3a2a20';ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(hx-2,hy-5);ctx.lineTo(hx+2,hy-5);ctx.stroke();
+  /* Mund (nur sichtbar, wenn sie hochkommt) */
+  const my=hy+20;ctx.strokeStyle=K;ctx.fillStyle='#8a2f2a';ctx.lineWidth=2.2;ctx.beginPath();
+  if(ex==='wow'){ctx.ellipse(hx,my,4.5,6,0,0,TAU);ctx.fill();ctx.stroke();}
+  else if(ex==='happy'){ctx.moveTo(hx-11,my-3);ctx.quadraticCurveTo(hx,my+10,hx+11,my-3);ctx.closePath();ctx.fill();ctx.stroke();}
+  else if(ex==='chew'){const c=Math.abs(Math.sin(T*11));ctx.ellipse(hx,my,6,1.5+3*c,0,0,TAU);ctx.fill();ctx.stroke();}
+  else if(ex==='worry'){ctx.moveTo(hx-8,my+1);ctx.quadraticCurveTo(hx-4,my-3,hx,my+1);ctx.quadraticCurveTo(hx+4,my+4,hx+8,my);ctx.stroke();}
+  else if(ex==='shrug'){ctx.moveTo(hx-7,my+2);ctx.lineTo(hx+7,my-1);ctx.stroke();}
+  else{ctx.moveTo(hx-5,my);ctx.quadraticCurveTo(hx,my+2.5,hx+5,my);ctx.stroke();}
+  if(hy>466){nose(hx,hy);}}
+function nose(hx,hy){ctx.fillStyle=K;ctx.beginPath();ctx.ellipse(hx,hy+9,6.6,10.5,0,0,TAU);ctx.fill();ctx.fillStyle=SKIN;ctx.beginPath();ctx.ellipse(hx,hy+9,5.2,9,0,0,TAU);ctx.fill();ctx.fillStyle='rgba(255,255,255,.5)';C(hx-1.8,hy+5,1.6);}
+/* Tischkante vorne verdeckt alles darunter; Nase, Finger und Dinge in der Hand liegen darueber */
+function drawLip(){ctx.fillStyle=NIGHT?'#1f1812':'#5a3c25';ctx.fillRect(-2,LIP,W+4,20);ctx.fillStyle=NIGHT?'#30251b':'#82593a';ctx.fillRect(-2,LIP,W+4,2.5);}
+function drawSciFront(T){if(SCI.vis<.02)return;const hx=400,hy=headY();if(hy<=466&&SCI.up<.5)nose(hx,hy);
+  for(const [h,s] of [[SCI.L,-1],[SCI.R,1]]){if(h.on<.5&&SCI.vis>.6&&SCI.up<.4){/* Finger auf der Kante */
+      for(let i=0;i<4;i++){const x=hx+s*(30+i*6.5);ctx.fillStyle=K;rr(x-3.6,LIP-6,7.2,12,3.4);ctx.fill();ctx.fillStyle=SKIN;rr(x-2.4,LIP-4.8,4.8,9.6,2.4);ctx.fill();}}
+    else if(h.on>.05){drawItem(h,T);hand(h,h.it==='glove'||h.it==='ice');}}}
+function drawItem(h,T){const x=h.x,y=h.y;
+  if(h.it==='tongs'){const tx=x-34,ty=y-50,op=h.open||0;ctx.strokeStyle='#9aa3ad';ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(tx-3-op*3,ty+2);ctx.moveTo(x,y);ctx.lineTo(tx+3+op*3,ty-2);ctx.stroke();if(h.carry)watchAt(tx,ty,.8);}
+  else if(h.it==='bottle'){const sq=h.sq||0,bw=12*(1+.25*sq),bh=20*(1-.14*sq),cy=y-14;ctx.strokeStyle='#d8dde4';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,cy-bh-8);ctx.bezierCurveTo(x,cy-70,190,372,150,404);ctx.stroke();
+    ctx.fillStyle=K;rr(x-bw-1.5,cy-bh-1.5,2*bw+3,2*bh+3,7);ctx.fill();ctx.fillStyle='#f4f6f8';rr(x-bw,cy-bh,2*bw,2*bh,6);ctx.fill();ctx.fillStyle='#c33';ctx.fillRect(x-4,cy-bh-8,8,8);
+    ctx.fillStyle='#3a3f48';ctx.font='700 11px Outfit,system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('Th',x,cy-4);}
+  else if(h.it==='banana'){const L=SCI.ban;ctx.save();ctx.translate(x,y-6);ctx.rotate(-.5);ctx.fillStyle=K;ctx.beginPath();ctx.ellipse(0,-14*L,6.5,17*L+2,0,0,TAU);ctx.fill();ctx.fillStyle='#ffd83a';ctx.beginPath();ctx.ellipse(0,-14*L,5,17*L,0,0,TAU);ctx.fill();
+    ctx.fillStyle='#8a6a1a';ctx.fillRect(-1.5,-2,3,5);if(L<.95){ctx.fillStyle='#fff6cc';ctx.beginPath();ctx.ellipse(0,-14*L-16*L,4,3,0,0,TAU);ctx.fill();}ctx.restore();}
+  else if(h.it==='ice'){ctx.fillStyle='#f6fbff';for(const [ox,oy] of [[-6,-9],[3,-11],[-1,-4],[6,-5]]){ctx.fillRect(x+ox-3,y+oy-3,6,6);}}}
+function watchAt(x,y,k){ctx.fillStyle=K;C(x,y-22*k,4*k);ctx.fillStyle='#c8a85a';C(x,y-22*k,2.6*k);ctx.fillStyle=K;C(x,y,23*k);ctx.fillStyle='#c8a85a';C(x,y,21.5*k);
+  ctx.fillStyle='#cfc5a0';C(x,y,17*k);ctx.fillStyle='#8f7f52';for(let i=0;i<12;i++){const a=i*TAU/12;C(x+Math.cos(a)*13.5*k,y+Math.sin(a)*13.5*k,(i%3?1.2:2)*k);}
+  ctx.strokeStyle='#3a3226';ctx.lineWidth=1.8*k;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+7*k,y-6*k);ctx.moveTo(x,y);ctx.lineTo(x-2*k,y-11*k);ctx.stroke();}
+/* Nebel vom Trockeneis vorne ueber den Tisch */
+function drawPuff(T){for(let i=PUFF.length-1;i>=0;i--){const p=PUFF[i],e=T-p.t0;if(e<0)continue;const u=e/p.life;if(u>=1){PUFF.splice(i,1);continue;}
+  blob(p.x+p.vx*e,p.y+p.vy*e,p.r0+(p.r1-p.r0)*eout(u),.8*Math.sin(PI*Math.min(1,u*1.6))*(1-u*.6));}}
+/* Ablaeufe der Physikerin: [Sekunden, Aktion] */
+function sci(list,T){for(const [dt,fn] of list)at(T+dt,-2,fn);}
+function handOff(h,keep){h.ton=0;h.tx=h===SCI.L?356:444;h.ty=500;h.carry=0;h.open=0;h.sq=0;if(!keep)at(LAST+.5,-3,()=>{if(h.ton===0)h.it='';});}
+function sciReset(){for(let i=EV.length-1;i>=0;i--)if(EV[i].d===-2)EV.splice(i,1);Object.assign(SCI,{tv:0,tu:0,tl:0,tly:0,tsh:0,ex:'o'});handOff(SCI.L);handOff(SCI.R);}
+const reach=(h,it,x,y,x0,y0)=>{h.it=it;h.ton=1;if(x0!==undefined){h.x=x0;h.y=y0;}h.tx=x;h.ty=y;};
+/* ab und zu schaut sie einfach nach */
+function visit(T){if(INC||HOUR||NIGHT||SCI.tv>0)return;const lr=rnd()<.5?-1:1;
+  sci([[0,()=>{SCI.tv=1;SCI.ex='o';SCI.tly=-1;}],[.7,()=>{SCI.tl=lr;}],[1.6,()=>{SCI.tl=-lr;}],[2.5,()=>{SCI.tl=0;SCI.ex=rnd()<.5?'happy':'o';}],[3.4,()=>{SCI.tv=0;SCI.ex='o';SCI.tly=0;}]],T);}
+
+/* Zwischenfaelle */
+let lastInc='',incNext=0,gagReq=null;
+const bump=(e,t,d)=>e>t&&e<t+d?Math.sin((e-t)/d*PI):0;
+const GAGS={
+ magnet:{dur:10,
+  /* Elektromagnet unter dem Boden: Elektronen werden zu Spiralen, die Alphaspuren der Ziffern bleiben gerade; manchmal ein Elektron-Positron-Paar */
+  init(T){const L=SCI.L;sci([[0,()=>{SCI.tv=1;SCI.tly=-1;SCI.tl=-.8;SCI.ex='o';}],[.5,()=>reach(L,'',291,423,330,500)],
+    [1.0,TT=>{MAG.on=true;L.tx=309;sfx('lever');sfx('hum',0,7.1);}],[1.5,()=>{handOff(L);SCI.tl=0;}],[3.1,()=>{SCI.ex='wow';}],[5.4,()=>{SCI.ex='happy';}],
+    [7.6,()=>{reach(L,'',309,423,330,500);SCI.ex='o';}],[8.1,()=>{MAG.on=false;L.tx=291;sfx('lever');}],[8.6,()=>handOff(L)],[9.4,()=>{SCI.tv=0;SCI.tly=0;}]],T);
+   return {pos:rnd()<.5};},
+  step(I,e,T){once(I,'pair',I.pos&&e>=3.3,()=>{const x=300,y=352,a=-PI/2+gs()*.5;electron(x,y,a-.18,2.3*TAU*25*.6,T,{r0:25,pos:1,life:1.9,al:.62,B:1});electron(x,y,a+.18,2.1*TAU*22*.6,T,{r0:22,life:1.9,al:.62,B:1});});},
+  end(){MAG.on=false;}},
+ radium:{dur:12.4,
+  /* alte Taschenuhr mit Radium-Leuchtfarbe, das Glas ist ab: Alphaspuren in alle Richtungen, Radium strahlt auch Gamma, also tickt der Geigerzaehler schneller */
+  init(T){const L=SCI.L;sci([[0,()=>{SCI.tv=1;SCI.tly=-1;SCI.tl=-.9;SCI.ex='o';}],[.4,()=>{reach(L,'tongs',200,432,300,510);L.carry=1;}],[1.2,()=>{L.tx=152;L.ty=400;}],
+    [1.9,TT=>{L.carry=0;L.open=1;WATCH.on=true;WATCH.next=TT+.15;WATCH.ne=TT+.4;GE.extra=2.2;sfx('clink');}],[2.4,()=>{L.tx=214;L.ty=446;}],[2.9,()=>{handOff(L,1);SCI.ex='wow';SCI.tl=-.5;}],
+    [4.6,()=>{SCI.ex='worry';}],[6.6,()=>{SCI.ex='o';}],[8.9,()=>{reach(L,'tongs',152,400,300,510);L.open=1;}],[9.8,()=>{L.carry=1;L.open=0;WATCH.on=false;GE.extra=0;sfx('clink');}],
+    [10.4,()=>{L.tx=230;L.ty=462;}],[11.0,()=>handOff(L)],[11.7,()=>{SCI.tv=0;SCI.tly=0;SCI.tl=0;}]],T);return {tk:0,tc:0};},
+  step(I,e,T){if(WATCH.on&&T>I.tk){I.tk=T+.2;sfx('tick',0,I.tc++);}},
+  end(){WATCH.on=false;GE.extra=0;}},
+ thoron:{dur:9,
+  /* Quetschflasche mit einem alten Gasglühstrumpf (Thorium): dreimal pusten, dann V-Spuren, die mit 55,6 s Halbwertszeit weniger werden */
+  init(T){const L=SCI.L;sci([[0,()=>{SCI.tv=1;SCI.tly=-1;SCI.tl=-.6;SCI.ex='o';}],[.4,()=>reach(L,'bottle',336,440,330,510)],
+    [1.3,TT=>{sfx('squeeze');THN.dose.push({t:TT+.25,n:24});}],[2.2,TT=>{sfx('squeeze');THN.dose.push({t:TT+.25,n:24});}],[3.1,TT=>{sfx('squeeze');THN.dose.push({t:TT+.25,n:24});}],
+    [3.8,()=>{SCI.ex='wow';SCI.tl=-.3;}],[6.6,()=>{handOff(L);SCI.ex='happy';}],[8.3,()=>{SCI.tv=0;SCI.tly=0;SCI.tl=0;}]],T);return {};},
+  step(I,e){SCI.L.sq=Math.max(bump(e,1.3,.4),bump(e,2.2,.4),bump(e,3.1,.4));}},
+ banana:{dur:9.2,
+  /* Banane: etwa 15 Becquerel Kalium-40, der Geigerzaehler zeigt kaum mehr an, also wird sie gegessen */
+  init(T){const L=SCI.L,R=SCI.R;sci([[0,()=>{SCI.tv=1;SCI.tu=1;SCI.ex='o';SCI.ban=1;}],[.4,()=>reach(R,'banana',500,440,470,510)],[1.0,()=>{R.tx=556;R.ty=428;SCI.tl=1;SCI.tly=.4;}],
+    [1.5,()=>{GE.extra=.035;}],[4.6,()=>{SCI.ex='shrug';SCI.tsh=1;reach(L,'',318,450,340,510);SCI.tl=0;SCI.tly=0;}],[5.5,()=>{SCI.tsh=0;handOff(L);GE.extra=0;R.tx=416;R.ty=450;}],
+    [6.0,()=>{SCI.ex='chew';sfx('munch');SCI.ban=.72;}],[6.6,()=>{sfx('munch');SCI.ban=.5;}],[7.2,()=>{sfx('munch');SCI.ban=.3;}],[7.8,()=>{handOff(R);SCI.ex='happy';}],[8.6,()=>{SCI.tv=0;SCI.tu=0;}]],T);return {};},
+  step(){},end(){GE.extra=0;SCI.ban=1;}},
+ dryice:{dur:12,
+  /* das Trockeneis laesst nach, die Spuren werden blass; frisches quietscht auf dem Metall und dampft */
+  init(T){const L=SCI.L,R=SCI.R;sci([[1.0,()=>{SCI.tv=1;SCI.tly=-1;SCI.ex='worry';}],[2.6,()=>{reach(L,'glove',494,430,340,510);reach(R,'glove',522,430,460,510);SCI.tl=.6;SCI.tly=.3;}],
+    [3.4,()=>{R.it='ice';sfx('rattle');}],[4.0,()=>{L.tx=474;L.ty=408;R.tx=522;R.ty=405;}],
+    [4.5,TT=>{R.it='glove';sfx('rattle');sfx('squeal');sfx('fog');for(let i=0;i<24;i++)PUFF.push({x:430+rnd()*190,y:402+rnd()*8,vx:(rnd()-.5)*36,vy:8+rnd()*16,r0:14,r1:45+rnd()*35,t0:TT+rnd()*1.4,life:2.8+rnd()*1.8});}],
+    [5.4,()=>{handOff(L);handOff(R);SCI.tl=0;SCI.tly=-1;}],[6.6,()=>{SCI.ex='happy';}],[7.4,TT=>{for(let i=0;i<8;i++)PUFF.push({x:440+rnd()*170,y:405,vx:(rnd()-.5)*24,vy:5+rnd()*10,r0:10,r1:30+rnd()*20,t0:TT+rnd()*2,life:2.4+rnd()*1.4});}],
+    [10.8,()=>{SCI.tv=0;SCI.tly=0;SCI.ex='o';}]],T);return {};},
+  step(I,e){SENS=e<4.7?lerp(1,.5,eout(clamp(e/3.5,0,1))):lerp(.5,1,clamp((e-4.9)/1.8,0,1));},
+  end(){SENS=1;}}
+};
+function startGag(type,T){if(HOUR||INC)return false;const G=GAGS[type];if(!G)return false;for(let i=EV.length-1;i>=0;i--)if(EV[i].d===-2)EV.splice(i,1);
+  const o=G.init(T);if(!o)return false;INC=Object.assign({type,t0:T,dur:G.dur,ev:{}},o);return true;}
+function stepGag(T,dt){if(gagReq&&!INC&&!HOUR){if(startGag(gagReq.type,T)||T>gagReq.until)gagReq=null;}
+  if(!INC)return;const G=GAGS[INC.type],e=T-INC.t0;if(e>=INC.dur){if(G.end)G.end(INC,T);INC=null;return;}G.step(INC,e,T,dt);}
+function clearGags(T){gagReq=null;if(INC){const G=GAGS[INC.type];if(G.end)G.end(INC,T);INC=null;}sciReset();}
+function schedInc(T){if(opt.inc==='off'){incNext=0;return;}const often=opt.inc==='often';if(!incNext){incNext=T+(often?14+rnd()*10:1500+rnd()*2400);return;}
+  if(T<incNext||INC||HOUR)return;if(NIGHT){incNext=T+60;return;}
+  const pool=['magnet','radium','thoron','banana','dryice'];let tp=pool[rnd()*pool.length|0];if(tp===lastInc)tp=pool[(pool.indexOf(tp)+1)%pool.length];
+  if(startGag(tp,T)){lastInc=tp;incNext=T+(often?26+rnd()*16:2400+rnd()*2400);}else incNext=T+3;}
+
+/* Stundenschauer: viele parallele Spuren auf einmal, der Geigerzaehler macht ein Tack; danach bauen sich die neuen Ziffern auf */
+function shower(T){const a=rnd()*TAU,nx=-Math.sin(a),ny=Math.cos(a),c=Math.cos(a),s=Math.sin(a);
+  for(let i=0;i<46;i++){const o=(rnd()-.5)*960,ox=400+nx*o,oy=174+ny*o,aa=a+gs()*.012,cc=Math.cos(aa)*1000,ss=Math.sin(aa)*1000;
+    muon(ox-cc,oy-ss,ox+cc,oy+ss,T,{life:2.4,al:.62,w:1.2,dl:rnd()*.02,nod:rnd()<.7});}
+  for(let i=0;i<8;i++){const [x,y]=inC(30);electron(x,y,a+gs()*.4,40+rnd()*90,T,{al:.5,life:2});}}
+function startHour(str,T){clearGags(T);HOUR={t0:T,str,ev:{}};for(let d=0;d<4;d++)setDigit(d,' ',T+d*.03);shower(T);GE.led=T;sfx('tack');}
+function applyNow(s,T){for(let d=0;d<4;d++)setDigit(d,s[d],T+d*.12);shown=s;}
+function stepHour(T){const H_=HOUR;if(!H_)return;const q=T-H_.t0,L=SCI.L,R=SCI.R;
+  once(H_,'sci',q>=.3,()=>{if(!NIGHT)sci([[0,()=>{SCI.tv=1;SCI.tu=0;SCI.ex='wow';SCI.tly=-1;SCI.tl=0;}],[.6,()=>{SCI.tu=1;sfx('wow');}],
+    [1.6,()=>{SCI.ex='happy';reach(L,'',334,380,356,500);reach(R,'',466,380,444,500);sfx('cheer');}],[2.2,()=>{L.ty=R.ty=394;}],[2.5,()=>{L.ty=R.ty=376;}],[2.8,()=>{L.ty=R.ty=392;}],
+    [3.6,()=>{handOff(L);handOff(R);SCI.tu=0;SCI.ex='o';}],[4.6,()=>{SCI.tv=0;SCI.tly=0;}]],T);});
+  once(H_,'open',q>=2.3,()=>applyNow(H_.str,T));
+  if(q>=5.2)HOUR=null;}
+/* Ton: Geigerzaehler, Klappen, Gags; die Spuren selbst sind lautlos wie in echt. Dazu Kammermusik */
+let AC=null,MS=null,NB=null,MG=null,mStep=0,mT=0,lastMV=-1;
+const SFXL={},NF=m=>440*Math.pow(2,(m-69)/12);
+const musVol=()=>opt.mus?(NIGHT?.2:.34)*(HOUR?0:1):0;
+function audioInit(){if(AC)return true;const A=window.AudioContext||window.webkitAudioContext;if(!A)return false;
+  try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
+  AC=new A();MS=AC.createGain();MS.gain.value=.5;MS.connect(AC.destination);MG=AC.createGain();MG.gain.value=0;MG.connect(MS);lastMV=-1;
+  NB=AC.createBuffer(1,AC.sampleRate*1.5|0,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return true;}
+function unlock(){if(!opt.snd||!audioInit())return;if(AC.state!=='running')AC.resume();}
+['pointerdown','keydown','touchend'].forEach(ev=>addEventListener(ev,unlock,{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC&&opt.snd)AC.resume();});
+function filt(type,f,q,out){const b=AC.createBiquadFilter();b.type=type;b.frequency.value=f;b.Q.value=q||.7;b.connect(out||MS);return b;}
+function env(g,t,a,d,v){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d);}
+function osc(type,f,t,a,d,v,f2,out){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+a+d);env(g,t,a,d,v);o.connect(g);g.connect(out||MS);o.start(t);o.stop(t+a+d+.05);}
+function nz(t,a,d,v,type,f,q,f2,out){const s=AC.createBufferSource();s.buffer=NB;const b=AC.createBiquadFilter();b.type=type;b.frequency.setValueAtTime(f,t);if(f2)b.frequency.exponentialRampToValueAtTime(f2,t+a+d);b.Q.value=q||.7;
+  const g=AC.createGain();env(g,t,a,d,v);s.connect(b);b.connect(g);g.connect(out||MS);s.start(t,Math.random()*.4);s.stop(t+a+d+.05);}
+function hold(type,f,t,dur,v,out,f2){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.linearRampToValueAtTime(f2,t+dur);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.08);g.gain.setValueAtTime(v,t+dur-.12);g.gain.linearRampToValueAtTime(0,t+dur);o.connect(g);g.connect(out||MS);o.start(t);o.stop(t+dur+.05);}
+function sfxT(n){const t=performance.now();if(t-(SFXL[n]||0)<50)return;SFXL[n]=t;sfx(n);}
+function sfx(n,dl,i){if(!opt.snd||!AC||(AC.state!=='running'&&!AC.startRendering))return;const t=AC.currentTime+(dl||0)+.01;i=i||0;
+  switch(n){
+   case 'geiger':nz(t,.0005,.01,.26,'highpass',2800);osc('square',2200,t,.0005,.004,.025);break;
+   case 'tack':nz(t,.0005,.03,.9,'highpass',1800);osc('square',1500,t,.0005,.012,.12);osc('sine',140,t,.001,.09,.3,60);break;
+   case 'flap':osc('square',2600,t,.001,.008,.025);nz(t,.001,.012,.06,'bandpass',4200,2);break;
+   case 'lever':nz(t,.001,.05,.35,'lowpass',1200);osc('square',420,t,.001,.03,.08,200);break;
+   case 'hum':{const f=filt('lowpass',700);hold('sawtooth',100,t,i||7,.028,f);hold('sine',50,t,i||7,.05);break;}
+   case 'clink':osc('sine',2900,t,.001,.25,.08,2600);osc('sine',4100,t,.001,.15,.04);break;
+   case 'tick':osc('square',i%2?3600:3100,t,.0005,.006,.03);break;
+   case 'squeeze':nz(t,.02,.25,.25,'bandpass',1400,1.2,700);break;
+   case 'munch':nz(t,.005,.09,.2,'lowpass',900);osc('sine',120,t,.005,.07,.1,80);break;
+   case 'rattle':for(let k=0;k<7;k++)nz(t+k*.045+Math.random()*.02,.001,.03,.18,'bandpass',2200+Math.random()*1500,3);break;
+   case 'squeal':hold('sine',1850,t+.1,1.1,.055,MS,2050);hold('sine',3720,t+.15,.9,.02,MS,4080);break;
+   case 'fog':nz(t,.3,1.6,.26,'lowpass',500);break;
+   case 'wow':osc('sine',380,t,.02,.35,.12,720);break;
+   case 'cheer':osc('sine',520,t,.01,.18,.12,780);osc('sine',660,t+.2,.01,.3,.12,990);break;}}
+/* Kammermusik: Menuett im 3/4-Takt, 100 BPM, Streichquartett pizzicato. Cello auf 1, Bratsche und 2. Geige auf 2 und 3, die 1. Geige spielt die Melodie */
+const MBASS=[45,50,43,48,41,50,40,45,48,43,45,40,41,48,40,45];
+const MCH=[[57,60,64],[57,62,65],[55,59,62],[55,60,64],[57,60,65],[57,62,65],[56,59,64],[57,60,64],[55,60,64],[55,59,62],[57,60,64],[55,59,64],[57,60,65],[55,60,64],[56,59,64],[57,60,64]];
+const MMEL=[[76,0,72,74,76,0],[77,76,74,0,69,0],[71,72,74,0,67,0],[72,0,76,0,79,0],[81,79,77,76,77,0],[74,0,77,0,74,72],[71,72,71,68,64,0],[69,0,0,0,0,0],
+  [79,0,76,0,72,0],[74,76,74,71,67,0],[72,74,76,0,81,0],[79,0,76,0,71,0],[77,0,81,0,77,76],[76,74,72,0,79,0],[76,74,71,0,68,0],[69,0,0,0,0,0]];
+function pizz(f,t,v,d,out){osc('triangle',f,t,.003,d,v,0,out);osc('sine',f*2,t,.002,d*.35,v*.35,0,out);nz(t,.001,.012,v*.25,'bandpass',Math.min(9000,f*3),2,0,out);}
+function music(){if(!AC||AC.state!=='running'||!opt.snd||!opt.mus){mT=0;return;}const now=AC.currentTime;if(mT<now)mT=now+.05;
+  while(mT<now+.12){const st=mStep%96,bar=st/6|0,pos=st%6,t=mT;
+    if(pos===0)pizz(NF(MBASS[bar]),t,.3,.6,MG);
+    if(pos===2||pos===4)for(const m of MCH[bar])pizz(NF(m),t,.07,.22,MG);
+    const m=MMEL[bar][pos];if(m)pizz(NF(m),t,.13,.3,MG);
+    mT+=.3;mStep++;}}
+/* Zeit, Bedienung, Hauptschleife */
+const KEY='nebelkammeruhr1',$=id=>document.getElementById(id);
+const opt=Object.assign({sp:0,h12:false,lead:true,real:false,disp:'d35',inc:'often',snd:false,mus:true},(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return {};}})());
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(opt));}catch(e){}};
+let VB=Date.now(),VR=performance.now(),VK=opt.sp?60/opt.sp:1,shown=null,forceHourAt=0,ariaT=0;
+const vnow=()=>VB+(performance.now()-VR)*VK;
+function setSpeed(sp){forceHourAt=0;const v=vnow();VR=performance.now();VB=sp?v:Date.now();VK=sp?60/sp:1;}
+function timeStr(){const d=new Date(vnow());let h=d.getHours();if(opt.h12){h%=12;if(!h)h=12;}let hs=String(h).padStart(2,'0');if(!opt.lead&&hs[0]==='0')hs=' '+hs[1];return hs+String(d.getMinutes()).padStart(2,'0');}
+function update(T){const s=timeStr();
+  if(shown===null){shown=s;for(let d=0;d<4;d++)setDigit(d,s[d],T+.4+d*.3);return;}
+  if(HOUR&&!HOUR.ev.open){HOUR.str=s;return;}
+  if(s===shown)return;
+  if(!HOUR&&s.slice(0,2)!==shown.slice(0,2)&&s.slice(2)==='00'){startHour(s,T);return;}
+  let k=0;for(let d=0;d<4;d++)if(s[d]!==shown[d]){setDigit(d,s[d],T+k*.25);k++;}
+  shown=s;if(k&&rnd()<.3)at(T+1.8,-1,visit);}
+function showHour(){if(HOUR)return;const d=new Date(vnow());d.setMinutes(59,0,0);VB+=d.getTime()-vnow();forceHourAt=performance.now()/1000+5.2;}
+function setDisp(){const d7=opt.disp==='d7';S=d7?1:.6;DY=d7?0:320/.6-480;cv.width=d7?800:480;cv.height=d7?480:320;
+  $('dev').style.setProperty('--ar',d7?'5/3':'3/2');$('dev').style.setProperty('--mm',d7?'154.2mm':'74mm');
+  $('cap').textContent=d7?'Bigger screen for later, e.g. 7″ · 800 × 480 pixels':'JC3248W535 · 3.5″ IPS · 480 × 320 pixels';bgKey='';}
+function draw(T,dt){paintBG();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(bgc,0,0);ctx.setTransform(S,0,0,S,0,DY*S);
+  ctx.save();ctx.beginPath();ctx.rect(CX0,CY0,CX1-CX0,CY1-CY0);ctx.clip();
+  drawFog(T,dt);drawDrizzle(T);if(WATCH.on)watchAt(WATCH.x,WATCH.y,1);drawSources(T);drawTracks(T);
+  ctx.restore();
+  drawInstr(T);drawSci(T);drawLip();drawSciFront(T);drawPuff(T);}
+function frame(){const T=performance.now()/1000,dt=Math.min(.05,Math.max(0,T-LAST));LAST=T;
+  const hh=new Date(vnow()).getHours();NIGHT=hh>=22||hh<6;
+  if(forceHourAt&&T>forceHourAt){forceHourAt=0;const d=new Date(vnow());if(!HOUR&&d.getMinutes()===59){d.setMinutes(60,0,500);VB+=d.getTime()-vnow();}}
+  update(T);runEV(T);stepHour(T);stepGag(T,dt);schedInc(T);stepSources(T,dt);stepColon(T);stepBG(T);stepThoron(T,dt);stepWatch(T);stepGeiger(T,dt);stepMag(T,dt);sciStep(T,dt);
+  if(AC&&MG){const v=opt.snd?musVol():0;if(v!==lastMV){lastMV=v;MG.gain.setTargetAtTime(v,AC.currentTime,.25);}music();}
+  draw(T,dt);
+  if(T>ariaT&&shown){ariaT=T+1;cv.setAttribute('aria-label',(window.LANG==='de'?'Cloud Chamber Clock zeigt ':'Cloud Chamber Clock showing ')+shown.slice(0,2).trim()+':'+shown.slice(2));}
+  requestAnimationFrame(frame);}
+$('dp35').checked=opt.disp!=='d7';$('dp7').checked=opt.disp==='d7';
+for(const v of[0,6,3])$('sp'+v).checked=opt.sp===v;
+$('ic0').checked=opt.inc==='off';$('ic1').checked=opt.inc==='rare';$('ic2').checked=opt.inc==='often';
+for(const k of['snd','mus','h12','lead','real'])$(k).checked=!!opt[k];
+document.querySelectorAll('input[name=dp]').forEach(r=>r.addEventListener('change',()=>{opt.disp=r.value;save();setDisp();}));
+/* click statt nur change: auch ein schon gewaehlter Knopf (z. B. Echtzeit nach dem Stundenwechsel) setzt die Zeit zurueck */
+document.querySelectorAll('input[name=sp]').forEach(r=>{const f=()=>{const v=+r.value;setSpeed(v);opt.sp=v;save();};r.addEventListener('click',f);r.addEventListener('change',f);});
+document.querySelectorAll('input[name=ic]').forEach(r=>r.addEventListener('change',()=>{opt.inc=r.value;incNext=0;save();}));
+$('snd').addEventListener('change',e=>{opt.snd=e.target.checked;save();if(opt.snd&&audioInit())AC.resume();});
+$('mus').addEventListener('change',e=>{opt.mus=e.target.checked;save();});
+$('h12').addEventListener('change',e=>{opt.h12=e.target.checked;save();});
+$('lead').addEventListener('change',e=>{opt.lead=e.target.checked;save();});
+$('real').addEventListener('change',e=>{opt.real=e.target.checked;save();$('dev').classList.toggle('real',opt.real);});
+$('plus').addEventListener('click',()=>{VB+=60000;});
+$('hour').addEventListener('click',showHour);
+for(const [id,tp] of [['gm','magnet'],['gr','radium'],['gt','thoron'],['gb','banana'],['gd','dryice']])$(id).addEventListener('click',()=>{gagReq={type:tp,until:LAST+4};});
+setDisp();$('dev').classList.toggle('real',!!opt.real);
+window.NKdbg={TR,SRC,EV,SCI,GE,MAG,THN,WATCH,get INC(){return INC;},get HOUR(){return HOUR;},get AC(){return AC;},get SENS(){return SENS;},start:t=>startGag(t,LAST),hour:showHour,addOff:ms=>{VB+=ms;},vnow,timeStr,opt,
+  /* Pegelmessung eines Geraeuschs offline (nur zum Testen) */
+  renderSfx:async(n,i,dur)=>{const sv=[AC,MS,NB],s0=opt.snd,O=new OfflineAudioContext(1,44100*(dur||2),44100);AC=O;MS=O.createGain();MS.gain.value=.5;MS.connect(O.destination);
+    NB=O.createBuffer(1,66150,44100);const nd=NB.getChannelData(0);for(let k=0;k<nd.length;k++)nd[k]=Math.random()*2-1;opt.snd=true;try{sfx(n,0,i);}finally{opt.snd=s0;[AC,MS,NB]=sv;}
+    const x=(await O.startRendering()).getChannelData(0);let pk=0,ss=0;for(let k=0;k<x.length;k++){const v=x[k];if(Math.abs(v)>pk)pk=Math.abs(v);ss+=v*v;}return n+' '+pk.toFixed(3)+' '+Math.sqrt(ss/x.length).toFixed(4);}};
+requestAnimationFrame(frame);
+}
+</script>
+<footer class="pubfoot"><p><a href="./">All fourteen clocks</a> · <a href="molecules.html">← Molecule Clock</a> · <a href="cheerleader.html">Cheer Clock →</a> · <a href="./#impressum">Imprint</a> · <a href="./#datenschutz">Privacy policy</a></p></footer>
+<script>window.CC_DE={"Clocks":"Uhren","← All clocks":"← Alle Uhren","Next: Cheer Clock →":"Nächste: Cheer Clock →","The fourteenth clock for the same board: a real cloud chamber, seen from above. Every segment is a bundle of alpha particle tracks, and whatever else is around flies through in between.":"Die vierzehnte Uhr fürs selbe Board: eine echte Nebelkammer, von oben gesehen. Jedes Segment ist ein Bündel aus Spuren von Alphateilchen, dazwischen fliegt durch, was sonst so unterwegs ist.","JC3248W535 · 3.5″ IPS · 480 × 320 pixels":"JC3248W535 · 3,5″ IPS · 480 × 320 Pixel","3.5″ · 480 × 320":"3,5″ · 480 × 320","Speed":"Tempo","Real time":"Echtzeit","1 min = 6 s":"1 Min = 6 s","1 min = 3 s":"1 Min = 3 s","+1 minute":"+1 Minute","Show the hour change":"Stundenwechsel zeigen","Mishaps":"Zwischenfälle","Off":"Aus","Rarely (≈ once an hour)":"Selten (≈ 1× pro Std.)","Often (demo)":"Oft (Demo)","Radium watch":"Radium-Uhr","Banana":"Banane","Dry ice":"Trockeneis","Sound":"Ton","Chamber music":"Kammermusik","12-hour":"12 Stunden","Leading zero":"Führende Null","Actual size (approx.)":"Echtgröße (ca.)","1 track bundle = 1 segment":"1 Spurbündel = 1 Segment","Every segment has a small americium source with a slit. Its alpha particles all fly about 4 cm through the air before they are stopped. That’s why the tracks are all the same length and the digits look so tidy.":"Jedes Segment hat eine kleine Americium-Quelle mit Spalt. Ihre Alphateilchen fliegen alle etwa 4 cm weit durch die Luft, dann sind sie abgebremst. Deshalb sind die Spuren gleich lang und die Ziffern so ordentlich.","Paper as a switch":"Papier als Schalter","A sheet of paper stops alpha particles. Each source has a small paper flap in front of it: flap closed, segment off. The old tracks fade by themselves and are gone after a little over a second.":"Ein Blatt Papier hält Alphateilchen auf. Vor jeder Quelle sitzt eine kleine Papierklappe: Klappe zu, Segment aus. Die alten Spuren verblassen von selbst, nach gut einer Sekunde sind sie weg.","How tracks form":"Wie Spuren entstehen","Under the floor there’s dry ice at −78 °C, and at the top isopropyl alcohol evaporates from a felt strip. Just above the floor the air is supersaturated. A charged particle leaves ions behind, and droplets grow on them right away, like a tiny contrail.":"Unter dem Boden liegt Trockeneis mit −78 °C, oben verdunstet Isopropanol aus einem Filzstreifen. Knapp über dem Boden ist die Luft übersättigt. Ein geladenes Teilchen hinterlässt Ionen, an denen sofort Tröpfchen wachsen, wie ein winziger Kondensstreifen.","What else flies by":"Was sonst vorbeifliegt","Muons from cosmic rays, about one per cm² per minute: thin, straight lines. Electrons: thin and squiggly. Radon from the room air: thick alpha tracks. Radon-222 flies almost exactly as far as the americium in the digits.":"Myonen aus der kosmischen Strahlung, etwa eins pro cm² und Minute: dünne, gerade Striche. Elektronen: dünn und krakelig. Radon aus der Raumluft: dicke Alphaspuren. Radon-222 fliegt fast genau so weit wie das Americium der Ziffern.","Colon":"Doppelpunkt","Two sources behind a thin foil. The foil slows the alpha particles down by different amounts, so you get short, uneven little stars. A small shutter opens once a second.":"Zwei Quellen hinter einer dünnen Folie. Die Folie bremst die Alphateilchen verschieden stark, deshalb gibt es kurze, ungleiche Sternchen. Ein kleiner Verschluss öffnet einmal pro Sekunde.","5 gags":"5 Gags","The magnet under the floor bends electrons into spirals, while the heavy alpha particles of the digits keep flying straight. If a spiral curls the other way, it was a positron: that’s how Carl Anderson discovered the first antiparticle in 1932. An old radium watch sprays alpha tracks in all directions. Its luminous paint stopped glowing long ago, but it is still radioactive. Thoron from the squeeze bottle makes V-shaped tracks: each atom decays twice in quick succession, and with a half-life of 55.6 seconds you can watch them get fewer. A banana barely ruffles the Geiger counter, so it gets eaten. And when the dry ice runs low, the tracks grow pale. Fresh dry ice squeaks on the metal.":"Der Magnet unter dem Boden biegt Elektronen zu Spiralen, die schweren Alphateilchen der Ziffern fliegen weiter gerade. Krümmt sich eine Spirale andersherum, war es ein Positron: So hat Carl Anderson 1932 das erste Antiteilchen entdeckt. Eine alte Radium-Uhr sprüht Alphaspuren in alle Richtungen. Ihre Leuchtfarbe leuchtet längst nicht mehr, strahlen tut sie noch. Thoron aus der Quetschflasche macht V-Spuren: Jedes Atom zerfällt zweimal kurz hintereinander, und bei 55,6 Sekunden Halbwertszeit werden es zusehends weniger. Eine Banane bringt den Geigerzähler kaum aus der Ruhe, also wird sie gegessen. Und wenn das Trockeneis nachlässt, werden die Spuren blass. Frisches quietscht auf dem Metall.",":00 Air shower":":00 Luftschauer","On the hour an air shower passes through the chamber: many parallel tracks at once, set off by a single particle from space hitting the top of the atmosphere. The Geiger counter makes just one click. Real showers come at random, though.":"Zur vollen Stunde fliegt ein Luftschauer durch die Kammer: viele parallele Spuren auf einmal, ausgelöst von einem einzigen Teilchen aus dem All, das hoch oben auf die Atmosphäre trifft. Der Geigerzähler macht nur ein Tack. Echte Schauer kommen allerdings zufällig.","Night shift":"Nachtschicht","From 10 pm to 6 am the physicist is at home. The chamber keeps running, and muons arrive at night just like during the day.":"Von 22 bis 6 Uhr ist die Physikerin zu Hause. Die Kammer läuft weiter, und Myonen kommen nachts genauso wie am Tag.","Prototype: shapes, flow and readability. The ranges, track shapes, rates and half-lives are real. The paper flaps, the once-a-second shutter at the colon and the punctual air shower are staged, and a magnet this strong under the whole chamber would be very big in real life. A digit change takes just under 2 seconds; on the hour the time is unreadable for about 3 seconds. Chamber, table and instruments are a fixed background image, and tracks are lines with droplets. The ESP32 can draw that directly, with somewhat fewer tracks at a time. Sound: with “Sound” you hear the Geiger counter, flaps and gags; the tracks themselves are silent, as in real life. With “Chamber music” a string quartet plucks along.":"Prototyp: Formen, Ablauf und Lesbarkeit. Echt sind Reichweiten, Spurformen, Raten und Halbwertszeiten. Inszeniert sind die Papierklappen, der Sekundenverschluss am Doppelpunkt und der pünktliche Luftschauer, und ein so starker Magnet unter der ganzen Kammer wäre in echt sehr groß. Ein Ziffernwechsel dauert knapp 2 Sekunden. Zur vollen Stunde ist die Uhrzeit etwa 3 Sekunden lang nicht lesbar. Kammer, Tisch und Geräte sind ein festes Hintergrundbild, Spuren sind Linien mit Tröpfchen. Das kann der ESP32 direkt zeichnen, dort gibt es etwas weniger Spuren auf einmal. Ton: Mit „Ton“ hörst du Geigerzähler, Klappen und Gags, die Spuren selbst sind lautlos wie in echt. Mit „Kammermusik“ zupft dazu ein Streichquartett.","Bigger screen for later, e.g. 7″ · 800 × 480 pixels":"Größerer Screen für später, z. B. 7″ · 800 × 480 Pixel","All fourteen clocks":"Alle vierzehn Uhren","Imprint":"Impressum","Privacy policy":"Datenschutz"};</script>
+<script>
+/* i18n.js - Sprachknopf EN/DE der oeffentlichen Galerie, von build.js in jede Seite eingebettet (am Ende von <body>).
+   Das HTML ist englisch (Standard). window.CC_DE haelt fuer genau diese Seite: englischer Text -> deutscher Text.
+   Die Wahl steht in localStorage 'cc-lang' und wird nur nach einem Klick gespeichert.
+   Texte, die die Seite spaeter selbst setzt (Display-Unterschrift), zieht ein MutationObserver nach;
+   ins Bild gezeichnete Woerter und das Vorlese-Etikett der Uhr fragen window.LANG. */
+(function () {
+  'use strict';
+  var KEY = 'cc-lang', DE = window.CC_DE || {}, EN = {}, cur = 'en', has = Object.prototype.hasOwnProperty, k;
+  for (k in DE) if (has.call(DE, k)) EN[DE[k]] = k;
+  var ATTRS = ['aria-label', 'title', 'alt'];
+
+  function tr(s, map) {
+    var t = s.replace(/\s+/g, ' ').trim();
+    if (!t || !has.call(map, t)) return null;
+    return /^\s*/.exec(s)[0] + map[t] + /\s*$/.exec(s)[0];
+  }
+  function apply(root, map) {
+    var v, i, j;
+    if (root.nodeType === 3) { if ((v = tr(root.nodeValue, map)) !== null) root.nodeValue = v; return; }
+    if (root.nodeType !== 1) return;
+    var w = document.createTreeWalker(root, 4 /* nur Text */), n;
+    while ((n = w.nextNode())) {
+      var p = n.parentNode ? n.parentNode.nodeName : '';
+      if (p === 'SCRIPT' || p === 'STYLE') continue;
+      if ((v = tr(n.nodeValue, map)) !== null) n.nodeValue = v;
+    }
+    var els = [root].concat(Array.prototype.slice.call(root.querySelectorAll('[aria-label],[title],[alt]')));
+    for (i = 0; i < els.length; i++) for (j = 0; j < ATTRS.length; j++) {
+      var a = els[i].getAttribute(ATTRS[j]);
+      if (a !== null && (v = tr(a, map)) !== null) els[i].setAttribute(ATTRS[j], v);
+    }
+  }
+  function set(l, save) {
+    if (l !== cur) {
+      var map = l === 'de' ? DE : EN, t;
+      apply(document.body, map);
+      if ((t = tr(document.title, map)) !== null) document.title = t;
+      cur = l;
+    }
+    window.LANG = l;
+    document.documentElement.lang = l;
+    var b = document.querySelectorAll('.lang button[data-lang]');
+    for (var i = 0; i < b.length; i++) b[i].setAttribute('aria-pressed', String(b[i].getAttribute('data-lang') === l));
+    if (save) try { localStorage.setItem(KEY, l); } catch (e) { /* privates Fenster: dann eben nur fuer diese Seite */ }
+    document.documentElement.classList.remove('cc-wait');
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('.lang button[data-lang]') : null;
+    if (b) set(b.getAttribute('data-lang') === 'de' ? 'de' : 'en', true);
+  });
+  if (window.MutationObserver) new MutationObserver(function (ms) {
+    if (cur !== 'de') return;
+    for (var i = 0; i < ms.length; i++) for (var j = 0; j < ms[i].addedNodes.length; j++) apply(ms[i].addedNodes[j], DE);
+  }).observe(document.body, { childList: true, subtree: true });
+  addEventListener('storage', function (e) { if (e.key === KEY) set(e.newValue === 'de' ? 'de' : 'en', false); });
+
+  var want = 'en';
+  try { if (localStorage.getItem(KEY) === 'de') want = 'de'; } catch (e) { /* kein Speicher: Englisch */ }
+  set(want, false);
+})();
+</script>
+</body>
+</html>
