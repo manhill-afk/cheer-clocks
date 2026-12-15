@@ -1,6 +1,6 @@
 # Cheer Clock & Co.
 
-Ten animated digital clocks where every digit is made of figures. The figures re-form whenever the minute changes; on the hour there’s a show, and little mishaps happen in between.
+Twelve animated digital clocks where every digit is made of figures. The figures re-form whenever the minute changes; on the hour there’s a show, and little mishaps happen in between.
 
 **Try them:** https://manhill-afk.github.io/cheer-clocks/
 
@@ -18,9 +18,11 @@ The pages run right in your browser, on your phone too. Turn on the sound on any
 | 8 | [Breakdance Clock](https://manhill-afk.github.io/cheer-clocks/breakdance.html) | A block party at night: every dancer is a segment and everything grooves to a funk beat. On the hour there’s a battle. |
 | 9 | [Octopus Clock](https://manhill-afk.github.io/cheer-clocks/octopus.html) | An aquarium: four octopuses form the digits with seven glowing arms each, the eighth arm is off duty. On the hour a cat’s paw reaches into the tank. |
 | 10 | [Metal Clock](https://manhill-afk.github.io/cheer-clocks/metal.html) | A metal concert seen from above: every segment is a crowdsurfer carried by the crowd. On the hour, a wall of death with pyro. |
+| 11 | [Synchro Clock](https://manhill-afk.github.io/cheer-clocks/synchro.html) | Synchronized swimming in an outdoor pool, seen from above: every swimmer is a segment and they all swim in waltz time. On the hour, a belly flop from the 10-metre board. |
+| 12 | [Crop Circle Clock](https://manhill-afk.github.io/cheer-clocks/cropcircles.html) | A wheat field at night: four little UFOs press the time into the field as crop circles. On the hour the mothership arrives and beams up the cow. |
 
 The faces are meant for a small desk clock: an ESP32-S3 board with a 3.5″ display (480 × 320 pixels) and a speaker. The clock is in the works.
 
-**Deutsch:** Zehn animierte Digitaluhren, bei denen jede Ziffer aus Figuren besteht. Die Seiten laufen direkt im Browser, auch auf dem Handy. Der Knopf EN/DE oben auf jeder Seite schaltet auf Deutsch um.
+**Deutsch:** Zwölf animierte Digitaluhren, bei denen jede Ziffer aus Figuren besteht. Die Seiten laufen direkt im Browser, auch auf dem Handy. Der Knopf EN/DE oben auf jeder Seite schaltet auf Deutsch um.
 
 © 2026 Torsten Hillmann · Funktronix. Built with Claude, an AI by Anthropic. Imprint and privacy policy (Impressum, Datenschutz) are at the bottom of the gallery page.

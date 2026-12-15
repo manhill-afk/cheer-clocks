@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synchro Clock · Cheer Clock &amp; Co.</title>
+<meta name="description" content="Synchronized swimming in an outdoor pool, seen from above: every swimmer is a segment and they all swim in waltz time. On the hour, a belly flop from the 10-metre board.">
+<meta name="theme-color" content="#0b6f86">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cheer Clock &amp; Co.">
+<meta property="og:title" content="Synchro Clock">
+<meta property="og:description" content="Synchronized swimming in an outdoor pool, seen from above: every swimmer is a segment and they all swim in waltz time. On the hour, a belly flop from the 10-metre board.">
+<meta property="og:url" content="https://manhill-afk.github.io/cheer-clocks/synchro.html">
+<meta property="og:image" content="https://manhill-afk.github.io/cheer-clocks/img/synchro.jpg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="480">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>try{window.LANG=localStorage.getItem('cc-lang')==='de'?'de':'en'}catch(e){window.LANG='en'}if(window.LANG==='de'){document.documentElement.classList.add('cc-wait');setTimeout(function(){document.documentElement.classList.remove('cc-wait')},1500)}</script>
+<style>.cc-wait body{visibility:hidden}</style>
+<!-- Besucherzaehler ohne Cookies und ohne gespeicherte IP (GoatCounter) -->
+<script>window.goatcounter={path:function(){return location.pathname;}};</script>
+<script data-goatcounter="https://cheerclocks.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0c1518;--ink:#e8f4f7;--mut:#a9c6ce;--acc:#0b6f86;--card:#13232a;--line:#28414a}
+
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--acc);color:#fff;padding:28px max(4vw,16px) 30px}
+.top>*{max-width:1000px;margin-inline:auto}
+h1{font:400 clamp(32px,5vw,52px)/1.05 Righteous,system-ui,sans-serif;margin-block:0 8px}
+.top p{margin-block:0;font-size:17px;color:#dff4f9}
+.wrap{overflow-x:auto;margin-top:22px}
+.dev{max-width:1000px;margin:0 auto;background:#0b0d10;border-radius:18px;padding:clamp(8px,2%,20px);box-shadow:0 22px 50px rgba(0,30,45,.5)}
+.dev canvas{display:block;width:100%;height:auto;aspect-ratio:var(--ar,3/2);border-radius:3px;background:#000}
+.dev.real{width:max-content;max-width:none}.dev.real canvas{width:var(--mm,74mm)}
+.cap{text-align:center;font-size:14px;color:#d3eef5;margin-top:10px}
+.band{padding:26px max(4vw,16px)}
+.ctl{max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+.grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grp>b{margin-right:4px}
+.pill{position:relative;display:inline-flex}
+.pill input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.pill span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:var(--card);font-weight:600}
+.pill input:checked+span{background:var(--acc);border-color:var(--acc);color:#fff}
+.pill input:focus-visible+span,button:focus-visible{outline:3px solid #e0a020;outline-offset:2px}
+button{font:600 16px Outfit,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:var(--ink);color:var(--bg)}
+.tg{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500;cursor:pointer}
+.tg input{width:22px;height:22px;accent-color:var(--acc);margin:0}
+.facts{max-width:1000px;margin:6px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px 28px;border-top:2px solid var(--line);padding-top:22px}
+.facts b{display:block;font:400 32px/1.1 Righteous,system-ui,sans-serif;color:#7fd8ec}
+.facts p{margin:4px 0 0;color:var(--mut)}
+.note{max-width:1000px;margin:20px auto 0;font-size:14px;color:var(--mut)}
+
+/* oeffentliche Fassung */
+.pubnav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin:-16px auto 8px;font-size:15px}
+.pubnav a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600;opacity:.88}
+.pubnav a:hover,.pubnav a:focus-visible{opacity:1;text-decoration:underline}
+.pubnav .nx{margin-left:auto}
+@media (max-width:560px){.pubnav .nx{order:3;margin-left:0;flex-basis:100%}.pubnav .lang{margin-left:auto}}
+.lang{display:inline-flex;border:1px solid rgba(255,255,255,.6);border-radius:99px;overflow:hidden;flex:none}
+.lang button{border:0;border-radius:0;min-height:40px;padding:0 14px;background:transparent;color:#fff;font:600 13px/1 Outfit,system-ui,sans-serif;letter-spacing:.05em;cursor:pointer}
+.lang button:hover{background:rgba(255,255,255,.18);color:#fff}
+.lang button[aria-pressed=true]{background:#fff;color:#16121a}
+.lang button:focus-visible{outline:3px solid #ffd54a;outline-offset:-3px}
+.pubfoot{padding:0 max(4vw,16px) 34px}
+.pubfoot p{max-width:1000px;margin:0 auto;font-size:14px;color:var(--mut,#999)}
+.pubfoot a{color:inherit}
+</style>
+</head>
+<body>
+<header class="top">
+  <nav class="pubnav" aria-label="Clocks"><a href="./">← All clocks</a><a class="nx" href="cropcircles.html">Next: Crop Circle Clock →</a><div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="de" aria-pressed="false">DE</button></div></nav>
+  <h1>Synchro Clock</h1>
+  <p>The eleventh clock for the same board: synchronized swimming in an outdoor pool, seen from above. Four teams, every swimmer is a segment, and they all move in waltz time.</p>
+  <div class="wrap"><div class="dev" id="dev"><canvas id="cv" role="img" aria-label="Synchro Clock"></canvas></div></div>
+  <div class="cap" id="cap">JC3248W535 · 3.5″ IPS · 480 × 320 pixels</div>
+</header>
+
+<section class="band">
+  <div class="ctl">
+    <div class="grp" role="radiogroup" aria-label="Display">
+      <b>Display</b>
+      <label class="pill"><input type="radio" name="dp" id="dp35" value="d35"><span>3.5″ · 480 × 320</span></label>
+      <label class="pill"><input type="radio" name="dp" id="dp7" value="d7"><span>7″ · 800 × 480</span></label>
+    </div>
+    <div class="grp" role="radiogroup" aria-label="Speed">
+      <b>Speed</b>
+      <label class="pill"><input type="radio" name="sp" id="sp0" value="0"><span>Real time</span></label>
+      <label class="pill"><input type="radio" name="sp" id="sp6" value="6"><span>1 min = 6 s</span></label>
+      <label class="pill"><input type="radio" name="sp" id="sp3" value="3"><span>1 min = 3 s</span></label>
+    </div>
+    <div class="grp">
+      <button id="plus" type="button">+1 minute</button>
+      <button id="hour" type="button">Show the hour change</button>
+    </div>
+    <div class="grp" role="radiogroup" aria-label="Mishaps">
+      <b>Mishaps</b>
+      <label class="pill"><input type="radio" name="ic" id="ic0" value="off"><span>Off</span></label>
+      <label class="pill"><input type="radio" name="ic" id="ic1" value="rare"><span>Rarely (≈ once an hour)</span></label>
+      <label class="pill"><input type="radio" name="ic" id="ic2" value="often"><span>Often (demo)</span></label>
+    </div>
+    <div class="grp">
+      <button id="ge" type="button">Rubber duck</button>
+      <button id="gt" type="button">Off the beat</button>
+      <button id="gb" type="button">Beach ball</button>
+      <button id="gn" type="button">Nose clip</button>
+    </div>
+    <div class="grp">
+      <label class="tg"><input type="checkbox" id="snd">Sound</label>
+      <label class="tg"><input type="checkbox" id="mus">Waltz</label>
+      <label class="tg"><input type="checkbox" id="h12">12-hour</label>
+      <label class="tg"><input type="checkbox" id="lead">Leading zero</label>
+      <label class="tg"><input type="checkbox" id="real">Actual size (approx.)</label>
+    </div>
+  </div>
+  <div class="facts">
+    <div><b>1 swimmer = 1 segment</b><p>Four teams of up to 7 swimmers each, seen from above, each team in its own swimsuit colour. They all swim in sync: sculling, ballet leg, wave, roll and star.</p></div>
+    <div><b>150 BPM</b><p>A waltz in three-four time, generated live in the browser. Every four bars brings the next figure, and the underwater lights flash on the downbeat.</p></div>
+    <div><b>Diving under</b><p>Swimmers who drop out dive under and glide away underwater. New swimmers approach underwater and pop up in their spot.</p></div>
+    <div><b>:00 Belly flop</b><p>Whistle, drum roll, then a diver jumps off the 10-metre board and lands flat on his belly. The wave washes everyone away and the judges show 1, 0, 2. Then the new hour surfaces and gets 9, 10, 9.</p></div>
+    <div><b>4 gags</b><p>A rubber duck drifts through the pool. One swimmer is off the beat and the lifeguard blows the whistle. A beach ball hits one on the head. One loses her nose clip and sneezes out a fountain.</p></div>
+    <div><b>Colon</b><p>Two underwater lights in the pool floor that flash to the beat.</p></div>
+  </div>
+  <p class="note">Prototype: shapes, flow and readability. A digit change takes about 2 seconds; on the hour the time is unreadable for about 4 seconds. The swimmers are stick figures with joint angles and the background is a fixed image, which the ESP32 can draw directly. Sound: with “Sound” you hear the effects (plop, bubbling, whistle, splash, squeaking, applause), with “Waltz” the music as well, generated live in the browser.</p>
+</section>
+
+<script>
+{
+const W=800,H=480,PI=Math.PI,TAU=2*PI;
+let S=.6,DY=0;
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SN='abcdefg',DIG={'0':'abcdef','1':'bc','2':'abdeg','3':'abcdg','4':'bcfg','5':'acdfg','6':'acdefg','7':'abc','8':'abcdefg','9':'abcdfg',' ':''};
+const SH=150,SW=120,TOP=30,XS=[40,226,454,640],HOR=[1,0,0,1,0,0,1];
+const BPM=150,BEAT=60/BPM,FIG=12;          // Walzer; eine Figur = 4 Takte = 12 Schlaege
+let seed=11;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const ease=p=>p<.5?2*p*p:1-2*(1-p)*(1-p);
+const nextBeat=T=>Math.ceil(T/BEAT+.02)*BEAT;
+function seg(d,s){const x=XS[d],y=TOP;
+  return [[x,y,x+SW,y],[x+SW,y,x+SW,y+SH],[x+SW,y+SH,x+SW,y+2*SH],[x,y+2*SH,x+SW,y+2*SH],[x,y+SH,x,y+2*SH],[x,y,x,y+SH],[x,y+SH,x+SW,y+SH]][s];}
+function C(x,y,r){ctx.beginPath();ctx.arc(x,y,Math.max(.1,r),0,TAU);ctx.fill();}
+function shade(h,k){const n=parseInt(h.slice(1),16);return 'rgb('+((n>>16)*k|0)+','+((n>>8&255)*k|0)+','+((n&255)*k|0)+')';}
+
+/* Schwimmerin von oben: lokale Achse u zeigt zum Kopf, v quer dazu.
+   Arme: 0 = gestreckt ueber dem Kopf, PI/2 = seitlich, PI = am Koerper. Beine: Spreizwinkel,
+   up = Ballettbein (0..1, senkrecht aus dem Wasser). roll: 1 = Rueckenlage (Gesicht oben), -1 = Bauchlage */
+const KEYS=['aL','aR','sL','sR','uL','uR','roll'];
+const STREAM={aL:.1,aR:.1,sL:.02,sR:.02,uL:0,uR:0,roll:1};
+function lerpP(a,b,u){const o={};for(const k of KEYS)o[k]=a[k]+(b[k]-a[k])*u;return o;}
+const CHOREO=['scull','ballet','kanon','roll','stern','balletL'];
+const trap=t=>t<.22?ease(t/.22):t<.7?1:t<.92?1-ease((t-.7)/.22):0;
+function poseFor(mv,lb,ph){const sc=.16*Math.sin(TAU*lb);
+  switch(mv){
+    case 'scull':return {aL:2.7+sc,aR:2.7+sc,sL:.04,sR:.04,uL:0,uR:0,roll:1};
+    case 'ballet':{const u=trap(lb/FIG);return {aL:2.65+sc,aR:2.65+sc,sL:.04,sR:.04+.06*u,uL:0,uR:u,roll:1};}
+    case 'balletL':{const u=trap(lb/FIG);return {aL:2.65+sc,aR:2.65+sc,sL:.04+.06*u,sR:.04,uL:u,uR:0,roll:1};}
+    case 'kanon':{const a=PI/2-PI/2*Math.cos(TAU*lb/6-ph);return {aL:a,aR:a,sL:.04,sR:.04,uL:0,uR:0,roll:1};}
+    case 'roll':return {aL:.14,aR:.14,sL:.03,sR:.03,uL:0,uR:0,roll:Math.cos(PI*lb/3)};
+    default:{const p=Math.abs(Math.sin(PI*lb));return {aL:.62+.2*p,aR:.62+.2*p,sL:.22+.1*p,sR:.22+.1*p,uL:0,uR:0,roll:1};}
+  }}
+/* alle zusammen: Figur wechselt alle 12 Schlaege, Uebergang ueber einen Schlag; lag = noch die alte Figur */
+function choreo(b,ph,lag){const fi=Math.floor(b/FIG),lb=b-fi*FIG,m=k=>CHOREO[((k%6)+6)%6];
+  if(lag)return poseFor(m(fi-1),lb+FIG,ph);
+  const P=poseFor(m(fi),lb,ph);
+  return lb<1?lerpP(poseFor(m(fi-1),lb+FIG,ph),P,ease(lb)):P;}
+const CREW=['#ff3d7f','#ffb21a','#8a63ff','#1fcf86'];
+const SKINS=['#f1c7a3','#d9a27a','#a8714d','#6e4428','#f6d7bf'];
+function mkLook(d){const suit=CREW[d],cw=rnd()<.5,skin=SKINS[rnd()*5|0];
+  return {suit,cap:cw?'#ffffff':suit,capS:cw?suit:'#ffffff',skin,skd:shade(skin,.8)};}
+const DIVER={suit:'#1d3557',cap:'#3b2416',capS:'#3b2416',skin:'#e9b48f',skd:shade('#e9b48f',.8),hair:1};
+const K='#0a2530',SHC='#0d6f8c';
+function drawSwimmer(x,y,ang,P,L,o){o=o||{};const sc=o.sc||1,sink=o.sink||0,al=o.al==null?1:o.al;
+  const k=sc*(1-.14*sink),wv=Math.max(.45,Math.abs(P.roll)),back=P.roll>=0,hip=-10,shU=18,hU=31;
+  const leg=(s,sp,up)=>{const l=40*(1-.8*up);return [[hip,s*4],[hip-l*Math.cos(sp),s*(4+l*Math.sin(sp))]];};
+  const arm=(s,a)=>[[shU,s*8],[shU+34*Math.cos(a),s*(8+34*Math.sin(a))]];
+  const LG=[leg(-1,P.sL,P.uL),leg(1,P.sR,P.uR)],UP=[P.uL,P.uR],AR=[arm(-1,P.aL),arm(1,P.aR)];
+  const body=mode=>{const g=mode===1?2.1:0,col=c=>mode===0?SHC:mode===1?K:c;
+    const pl=(a,b,w,c)=>{ctx.strokeStyle=col(c);ctx.lineWidth=w+2*g;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();};
+    const dot=(p,r,c)=>{ctx.fillStyle=col(c);ctx.beginPath();ctx.arc(p[0],p[1],r+g,0,TAU);ctx.fill();};
+    for(let i=0;i<2;i++){pl(LG[i][0],LG[i][1],7,L.skin);dot(LG[i][1],3.4+1.8*UP[i],L.skd);}
+    for(let i=0;i<2;i++){pl(AR[i][0],AR[i][1],5.5,L.skin);dot(AR[i][1],3,L.skin);}
+    pl([hip-3,0],[shU+1,0],18,L.suit);
+    dot([hU,0],8.5,L.skin);};
+  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+  const shd=(o.sh||1)*k;
+  ctx.save();ctx.globalAlpha=al*(1-.65*sink);ctx.translate(x+7*shd,y+9*shd);ctx.rotate(ang);ctx.scale(k,k*wv);body(0);ctx.restore();
+  ctx.translate(x,y);ctx.rotate(ang);ctx.scale(k,k*wv);ctx.globalAlpha=al*(1-.8*sink);
+  body(1);body(2);
+  for(let i=0;i<2;i++)if(UP[i]>.45){ctx.strokeStyle='rgba(255,255,255,'+(.8*(UP[i]-.45)).toFixed(2)+')';ctx.lineWidth=2;ctx.beginPath();ctx.arc(LG[i][1][0],LG[i][1][1],7,0,TAU);ctx.stroke();}
+  ctx.fillStyle='rgba(255,255,255,.75)';C(shU-5,-4,1.1);C(shU-11,3,1);
+  if(back){ctx.fillStyle=L.cap;ctx.beginPath();ctx.arc(hU,0,8.7,-PI/2,PI/2);ctx.closePath();ctx.fill();
+    if(!L.hair){ctx.strokeStyle=L.capS;ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(hU+1.5,0);ctx.lineTo(hU+8.3,0);ctx.stroke();}
+    ctx.fillStyle=K;C(hU-2,-3.2,1.15);C(hU-2,3.2,1.15);
+    if(!o.noClip&&!L.hair)ctx.fillRect(hU-4.8,-1.4,1.5,2.8);
+    ctx.strokeStyle='#c8143f';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(hU-4,0,3,PI*.72,PI*1.28);ctx.stroke();}
+  else{ctx.fillStyle=L.cap;C(hU,0,8.7);if(!L.hair){ctx.strokeStyle=L.capS;ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(hU-8,0);ctx.lineTo(hU+8,0);ctx.stroke();}}
+  ctx.restore();
+  return [x+Math.cos(ang)*hU*k,y+Math.sin(ang)*hU*k];}
+
+/* Wellenringe, Blasen, Tropfen */
+const RINGS=[],BUB=[],DROPS=[];
+function ring(x,y,r0,r1,dur,a,t0,w){RINGS.push({x,y,r0,r1,dur,a,w:w||2,t0:t0==null?NOWT:t0});}
+function drops(x,y,n,v0,v1,life){for(let i=0;i<n;i++){const a=Math.random()*TAU,v=v0+Math.random()*(v1-v0);DROPS.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t0:NOWT,life:life*(.7+Math.random()*.6),r:1.6+Math.random()*2});}}
+function drawFx(T){
+  for(let i=RINGS.length-1;i>=0;i--){const R=RINGS[i],u=(T-R.t0)/R.dur;if(u>=1){RINGS.splice(i,1);continue;}if(u<0)continue;
+    ctx.strokeStyle='rgba(255,255,255,'+(R.a*(1-u)).toFixed(3)+')';ctx.lineWidth=R.w;ctx.beginPath();ctx.arc(R.x,R.y,R.r0+(R.r1-R.r0)*Math.sqrt(u),0,TAU);ctx.stroke();}
+  ctx.lineWidth=1.2;
+  for(let i=BUB.length-1;i>=0;i--){const B=BUB[i],u=(T-B.t0)/.6;if(u>=1){BUB.splice(i,1);continue;}if(u<0)continue;
+    ctx.strokeStyle='rgba(255,255,255,'+(.7*(1-u)).toFixed(2)+')';ctx.beginPath();ctx.arc(B.x,B.y,B.r*(.5+u),0,TAU);ctx.stroke();}}
+function drawDrops(T){for(let i=DROPS.length-1;i>=0;i--){const D=DROPS[i],u=(T-D.t0)/D.life;if(u>=1){DROPS.splice(i,1);continue;}
+  const s=1-(1-u)*(1-u),x=D.x+D.vx*D.life*s*.6,y=D.y+D.vy*D.life*s*.6;ctx.fillStyle='rgba(255,255,255,'+(.9*(1-u)).toFixed(2)+')';C(x,y,D.r*(1-.5*u));}}
+
+/* Schwimmerinnen */
+const SWIM=[],OCC=[0,1,2,3].map(()=>Array(7).fill(null));
+const HEADA=[0,PI/2,PI/2,PI,-PI/2,-PI/2,0];   // Kopf im Uhrzeigersinn um die Ziffer
+function slot(d,s){const q=seg(d,s);return {x:(q[0]+q[2])/2,y:(q[1]+q[3])/2,ang:HEADA[s],sc:HOR[s]?1:1.12};}
+function goIn(d,s,t){const sp=slot(d,s),a=rnd()*TAU,D={d,s,look:mkLook(d),st:'in',t0:t,ph:(sp.x-40)/760*TAU*.9,lag:null,wob:0,noClip:0,
+    fx:sp.x+Math.cos(a)*120,fy:sp.y+Math.sin(a)*80,pl:0,dv:0,lx:sp.x,ly:sp.y,la:sp.ang,hx:sp.x,hy:sp.y};
+  SWIM.push(D);OCC[d][s]=D;sfx('blubb',t-NOWT+.1);return D;}
+function goOut(D,t,wave){D.st='out';D.t0=t;D.dv=0;const sp=slot(D.d,D.s);
+  if(wave){const dx=sp.x-400,dy=sp.y-205,l=Math.hypot(dx,dy)||1;D.gx=dx/l*170;D.gy=dy/l*170;}
+  else{const a=rnd()*TAU;D.gx=Math.cos(a)*110;D.gy=Math.sin(a)*70;sfx('blubb',t-NOWT);}
+  if(OCC[D.d][D.s]===D)OCC[D.d][D.s]=null;}
+function sState(D,T){if(D.st==='in'&&T<D.t0)return null;
+  const sp=slot(D.d,D.s),b=bv(T),lagOn=!!(D.lag&&T>=D.lag.t0&&T<D.lag.fixT);
+  /* aus dem Takt: macht den Stern auf dem falschen Schlag und dreht sich dabei weg */
+  const wrong=()=>poseFor('stern',b+.5,0);
+  let P=lagOn?lerpP(choreo(b,D.ph),wrong(),ease(clamp((T-D.lag.t0)/BEAT,0,1))):choreo(b,D.ph);
+  if(D.lag&&T>=D.lag.fixT&&T<D.lag.fixT+BEAT)P=lerpP(wrong(),P,ease((T-D.lag.fixT)/BEAT));
+  let x=sp.x,y=sp.y,ang=sp.ang,sink=0,al=1;
+  if(D.lag&&T>=D.lag.t0&&T<D.lag.fixT+BEAT){const u=T<D.lag.fixT?ease(clamp((T-D.lag.t0)/(2*BEAT),0,1)):1-ease((T-D.lag.fixT)/BEAT);ang+=.55*u*Math.sin((T-D.lag.t0)*1.6);}
+  const bob=Math.sin(T*1.3+D.ph*2)*1.5;x-=Math.sin(ang)*bob;y+=Math.cos(ang)*bob;
+  if(D.wob>T)ang+=.22*Math.sin(T*13)*Math.min(1,D.wob-T);
+  if(D.st==='in'){const e=(T-D.t0)/BEAT;if(e<3.2){const g=ease(clamp(e/2.2,0,1));x=D.fx+(x-D.fx)*g;y=D.fy+(y-D.fy)*g;ang+=(1-g)*.9;
+      sink=e<2.2?1:1-ease(clamp(e-2.2,0,1));P=lerpP(STREAM,P,clamp(e-2.2,0,1));}}
+  else if(D.st==='out'&&T>=D.t0){const e=(T-D.t0)/BEAT,g=ease(clamp((e-.6)/2.6,0,1));sink=ease(clamp(e,0,1));
+    x+=D.gx*g;y+=D.gy*g;al=1-clamp((e-1.8)/1.6,0,1);P=lerpP(P,STREAM,clamp(e,0,1));}
+  return {x,y,ang,sc:sp.sc,P,sink,al};}
+
+/* Zeit, Takt und Shows */
+let HOUR=null,INC=null,DUCK=null,BALL=null,LG=null,KL=null,FOAM=null,CHEER=-9,nextInc=0,SHOWS=[],lastBar=null;
+function bv(T){let b=T/BEAT;if(HOUR&&T>=HOUR.t0&&T<HOUR.imp)b=HOUR.t0/BEAT;return b;}
+function cards(t0,dur,c){SHOWS.push({t0,end:t0+dur,c});}
+function setDigits(str,T){const t=nextBeat(T);
+  for(let d=0;d<4;d++){if(str[d]===shown[d])continue;const n=DIG[str[d]]||'';let i=0,j=0;
+    for(let s=0;s<7;s++){const w=n.includes(SN[s]),D=OCC[d][s];
+      if(D&&!w)goOut(D,t+(i++)*.5*BEAT);else if(!D&&w)goIn(d,s,t+.5*BEAT+(j++)*.5*BEAT);}}}
+function bringAll(str,t,gap){let k=0;for(let d=0;d<4;d++){const n=DIG[str[d]]||'';for(let s=0;s<7;s++)if(n.includes(SN[s])&&!OCC[d][s])goIn(d,s,t+(k++)*gap);}}
+function hourShow(str,T){const t0=nextBeat(T),imp=t0+3*BEAT;HOUR={t0,imp,end:imp+9*BEAT,hit:0};
+  sfx('whistle',t0-T);sfx('drumroll',t0+.25-T);sfx('splash',imp-T);sfx('uuh',imp+.2-T);
+  for(let i=SWIM.length-1;i>=0;i--){const D=SWIM[i];if(D.st==='out')continue;
+    if(D.st==='in'&&D.t0+2.2*BEAT>imp){SWIM.splice(i,1);if(OCC[D.d][D.s]===D)OCC[D.d][D.s]=null;continue;}  /* noch unter Wasser: einfach weg */
+    goOut(D,imp+rnd()*.1*BEAT,true);}
+  bringAll(str,imp+2.6*BEAT,.14*BEAT);
+  cards(imp+1.2*BEAT,2.6*BEAT,['1','0','2']);cards(imp+7*BEAT,3*BEAT,['9','10','9']);
+  CHEER=imp+7*BEAT;sfx('applause',imp+7*BEAT-T);}
+function idleList(){const T=NOWT;return SWIM.filter(D=>D.st==='idle'&&!D.lag&&!(D.wob>T)&&!(D.noClip>T));}
+function startInc(type,T){if(INC||HOUR||RM||!shown.trim())return false;
+  if(type==='ente'){DUCK={t0:T,dir:rnd()<.5?1:-1,y:TOP+SH+(rnd()-.5)*24,dur:10,lr:-1};sfx('quack',1.3);sfx('quack',4.7);sfx('quack',7.6);INC={type,end:T+10};return true;}
+  if(type==='takt'){const c=idleList();if(!c.length)return false;const D=c[rnd()*c.length|0],t=nextBeat(T);
+    D.lag={t0:t,fixT:t+5*BEAT};LG={t0:t+2.6*BEAT,end:t+5.6*BEAT,D};sfx('whistle',t+2.6*BEAT-T);cards(t+3.4*BEAT,3*BEAT,[null,'5',null]);INC={type,end:t+7*BEAT};return true;}
+  if(type==='ball'){const c=idleList().filter(D=>D.hy<TOP+SH+30);if(!c.length)return false;const D=c[rnd()*c.length|0];
+    BALL={t0:T,D,x0:clamp(D.hx+(rnd()-.5)*240,40,760),y0:-DY-40,x2:D.hx+(D.hx<400?1:-1)*(140+rnd()*120),hit:0};INC={type,end:T+3};return true;}
+  if(type==='klammer'){const c=idleList();if(!c.length)return false;const D=c[rnd()*c.length|0];D.noClip=T+3;KL={D,t0:T};sfx('sneeze',.35);INC={type,end:T+3.2};return true;}
+  return false;}
+function incSchedule(T){
+  if(opt.inc==='off'||RM){nextInc=0;return;}
+  if(!nextInc){nextInc=T+(opt.inc==='often'?14+rnd()*14:1800+rnd()*3600);return;}
+  if(T>nextInc&&!INC&&!HOUR)nextInc=startInc(['ente','takt','ball','klammer'][rnd()*4|0],T)?0:T+3;}
+
+/* Kulisse: Becken von oben (festes Bild) */
+const bgc=document.createElement('canvas');let bgKey='';
+function paintBg(){bgc.width=cv.width;bgc.height=cv.height;const b=bgc.getContext('2d');b.setTransform(S,0,0,S,0,DY*S);bgKey=cv.width+'x'+cv.height;
+  let r=3;const R=()=>(r=r*16807%2147483647)/2147483647;
+  const g=b.createLinearGradient(0,-DY,0,384);g.addColorStop(0,'#1189b0');g.addColorStop(1,'#19a9c9');b.fillStyle=g;b.fillRect(0,-DY,W,384+DY);
+  for(let i=0;i<46;i++){b.fillStyle='rgba(0,50,80,'+(.025+R()*.04)+')';b.fillRect((R()*25|0)*32,384-(1+(R()*14|0))*32,32,32);}
+  b.strokeStyle='rgba(255,255,255,.08)';b.lineWidth=1.2;
+  for(let x=0;x<=W;x+=32){b.beginPath();b.moveTo(x,-DY);b.lineTo(x,384);b.stroke();}
+  for(let y=384;y>=-DY;y-=32){b.beginPath();b.moveTo(0,y);b.lineTo(W,y);b.stroke();}
+  for(const wy of[TOP+SH*.6,TOP+SH*1.4]){b.fillStyle='#0b4f66';b.beginPath();b.arc(400,wy,15,0,TAU);b.fill();b.fillStyle='#9fc7d3';b.beginPath();b.arc(400,wy,12.5,0,TAU);b.fill();
+    b.fillStyle='#e9fbff';b.beginPath();b.arc(400,wy,9.5,0,TAU);b.fill();}
+  b.fillStyle='#ffffff';b.fillRect(0,379,W,5);b.fillStyle='#0d566c';b.fillRect(0,384,W,7);
+  b.fillStyle='#e8dfca';b.fillRect(0,391,W,95);b.strokeStyle='rgba(120,100,70,.18)';b.lineWidth=1;
+  for(let x=0;x<=W;x+=24){b.beginPath();b.moveTo(x,391);b.lineTo(x,486);b.stroke();}
+  for(let y=391;y<=486;y+=24){b.beginPath();b.moveTo(0,y);b.lineTo(W,y);b.stroke();}
+  const towel=(x,y,w,h,c)=>{for(let i=0;i<8;i++){b.fillStyle=c[i%2];b.fillRect(x+i*w/8,y,w/8+.5,h);}b.strokeStyle='rgba(0,0,0,.15)';b.strokeRect(x,y,w,h);};
+  towel(222,416,74,36,['#ff6b6b','#ffffff']);towel(318,426,66,32,['#4dabf7','#ffe066']);
+  for(const[fx,fy,c]of[[412,446,'#ff4fa0'],[428,450,'#ff4fa0'],[480,420,'#2b7de9'],[495,416,'#2b7de9']]){b.fillStyle=c;b.beginPath();b.ellipse(fx,fy,4.5,9,.2,0,TAU);b.fill();b.strokeStyle='#ffffff';b.lineWidth=1.2;b.beginPath();b.moveTo(fx,fy-4);b.lineTo(fx-3,fy+1);b.moveTo(fx,fy-4);b.lineTo(fx+3,fy+1);b.stroke();}
+  b.fillStyle='#bdb29a';b.fillRect(74,456,4,20);b.fillRect(122,456,4,20);b.fillStyle='#f8f8f8';b.fillRect(70,414,60,44);b.strokeStyle='#9a9180';b.lineWidth=2;b.strokeRect(70,414,60,44);
+  b.fillStyle='#ffffff';b.fillRect(560,406,210,15);b.strokeStyle='#b5aa90';b.lineWidth=1.5;b.strokeRect(560,406,210,15);
+  if(DY>24){b.fillStyle='#e8dfca';b.fillRect(0,-DY,W,15);b.fillStyle='#0d566c';b.fillRect(0,-DY+15,W,5);b.fillStyle='#ffffff';b.fillRect(0,-DY+20,W,3);
+    b.font='700 11px Outfit, system-ui, sans-serif';b.textAlign='center';b.textBaseline='middle';
+    for(let i=0;i<6;i++){const x=56+i*135;b.fillStyle='#fdfdfd';b.fillRect(x,-DY+1,48,14);b.strokeStyle='#8a8f96';b.lineWidth=1;b.strokeRect(x,-DY+1,48,14);b.fillStyle='#1d4e89';b.fillText(String(i+1),x+24,-DY+8.5);}}}
+const glow=document.createElement('canvas');glow.width=glow.height=160;
+{const g=glow.getContext('2d'),r=g.createRadialGradient(80,80,4,80,80,80);r.addColorStop(0,'rgba(230,255,255,.95)');r.addColorStop(.35,'rgba(140,240,255,.35)');r.addColorStop(1,'rgba(140,240,255,0)');g.fillStyle=r;g.fillRect(0,0,160,160);}
+function caustics(T){ctx.strokeStyle='rgba(255,255,255,.07)';ctx.lineWidth=3;
+  for(let i=0;i<11;i++){const y0=-DY+18+i*(366+DY)/11;ctx.beginPath();
+    for(let x=-10;x<=W+10;x+=20){const y=y0+6*Math.sin(x/47+T*.7+i*1.7)+3*Math.sin(x/19-T*1.2+i);if(x===-10)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();}}
+function drawLights(T,b){const fr=b/3-Math.floor(b/3),frz=HOUR&&T>=HOUR.t0&&T<HOUR.imp,k=frz?.35:.4+.6*Math.exp(-fr*3*BEAT*4);
+  ctx.globalCompositeOperation='lighter';ctx.globalAlpha=k;for(const wy of[TOP+SH*.6,TOP+SH*1.4])ctx.drawImage(glow,330,wy-70,140,140);
+  ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';}
+function drawRope(T){if(DY<=24)return;const y0=-DY+36;ctx.strokeStyle='#dfe8ea';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,y0);ctx.lineTo(W,y0);ctx.stroke();
+  for(let x=6,i=0;x<W;x+=15,i++){const y=y0+Math.sin(x/60+T*1.4)*1.4;ctx.fillStyle=K;ctx.beginPath();ctx.ellipse(x,y,7.6,5.6,0,0,TAU);ctx.fill();
+    ctx.fillStyle=i%8<2?'#ffffff':i%2?'#e63946':'#2b7de9';ctx.beginPath();ctx.ellipse(x,y,6.3,4.4,0,0,TAU);ctx.fill();}}
+function stars(h,T){for(let i=0;i<3;i++){const a=T*6+i*2.1,x=h[0]+Math.cos(a)*16,y=h[1]-18+Math.sin(a)*5;ctx.fillStyle='#ffe14a';ctx.beginPath();
+  for(let k=0;k<8;k++){const rr=k%2?1.6:5,an=k*PI/4;ctx.lineTo(x+Math.cos(an)*rr,y+Math.sin(an)*rr);}ctx.closePath();ctx.fill();}}
+function bang(x,y){ctx.fillStyle=K;C(x,y,9.5);ctx.fillStyle='#e8322e';C(x,y,8);ctx.fillStyle='#fff';ctx.fillRect(x-1.3,y-5.2,2.6,6.4);C(x,y+3.6,1.4);}
+/* Beckenrand: Bademeister und Kampfrichter */
+function drawDeck(T){const lg=LG&&T>=LG.t0&&T<LG.end;
+  ctx.fillStyle=K;ctx.beginPath();ctx.ellipse(100,442,17,10.5,0,0,TAU);ctx.fill();ctx.fillStyle='#e2342b';ctx.beginPath();ctx.ellipse(100,442,15.5,9,0,0,TAU);ctx.fill();
+  ctx.strokeStyle=K;ctx.lineWidth=7;ctx.lineCap='round';
+  const hand=lg?[118,410+Math.sin(T*18)*2]:[116,452];ctx.beginPath();ctx.moveTo(112,440);ctx.lineTo(hand[0],hand[1]);ctx.stroke();ctx.strokeStyle='#d9a27a';ctx.lineWidth=4.5;ctx.stroke();
+  ctx.fillStyle=K;C(100,438,9.5);ctx.fillStyle='#d9a27a';C(100,438,8);ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(100,438,8.3,PI*.05,PI*.95);ctx.closePath();ctx.fill();
+  if(lg){bang(124,394);ctx.fillStyle='#ffd21f';C(hand[0]+2,hand[1]-3,2.6);}
+  for(let j=0;j<3;j++){const x=595+j*70,c=SHOWS.find(s=>T>=s.t0&&T<s.end&&s.c[j]),up=c?Math.min(1,(T-c.t0)/.18):0;
+    ctx.fillStyle=K;ctx.beginPath();ctx.ellipse(x,450,17,10,0,0,TAU);ctx.fill();ctx.fillStyle='#24324f';ctx.beginPath();ctx.ellipse(x,450,15.5,8.5,0,0,TAU);ctx.fill();
+    ctx.fillStyle=K;C(x,446,9);ctx.fillStyle=['#e0b089','#8d5a3b','#f1c7a3'][j];C(x,446,7.6);ctx.fillStyle=['#5a3a22','#1a120c','#c9c9c9'][j];ctx.beginPath();ctx.arc(x,446,7.9,0,PI);ctx.closePath();ctx.fill();
+    if(c){const y=420-12*up;ctx.strokeStyle='#24324f';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(x+10,446);ctx.lineTo(x+6,y+12);ctx.stroke();
+      ctx.fillStyle=K;ctx.fillRect(x-18,y-14,36,27);ctx.fillStyle='#ffffff';ctx.fillRect(x-16.5,y-12.5,33,24);
+      ctx.fillStyle='#1b2a44';ctx.font='700 17px Outfit, system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(c.c[j],x,y);}}}
+/* Gags */
+function drawDuck(T){if(!DUCK)return;const k=(T-DUCK.t0)/DUCK.dur;if(k>=1){DUCK=null;return;}
+  const x=DUCK.dir>0?-40+880*k:840-880*k,y=DUCK.y+Math.sin(T*1.7)*4;
+  if(Math.floor(T*1.6)!==DUCK.lr){DUCK.lr=Math.floor(T*1.6);ring(x,y,12,30,1,.3);}
+  ctx.save();ctx.translate(x,y);ctx.scale(1.4*DUCK.dir,1.4);ctx.rotate(Math.sin(T*1.3)*.15);
+  ctx.fillStyle=SHC;ctx.beginPath();ctx.ellipse(7,9,17,12,0,0,TAU);ctx.fill();
+  ctx.fillStyle=K;ctx.beginPath();ctx.ellipse(0,0,17,12.5,0,0,TAU);ctx.fill();C(13,0,9);ctx.beginPath();ctx.ellipse(21,0,6,4.5,0,0,TAU);ctx.fill();
+  ctx.fillStyle='#ffd21f';ctx.beginPath();ctx.ellipse(0,0,15.5,11,0,0,TAU);ctx.fill();ctx.fillStyle='#f2b600';ctx.beginPath();ctx.ellipse(-3,0,8,6.5,0,0,TAU);ctx.fill();
+  ctx.fillStyle='#ffd21f';C(13,0,7.5);ctx.fillStyle='#ff8a1f';ctx.beginPath();ctx.ellipse(21,0,4.6,3.2,0,0,TAU);ctx.fill();
+  ctx.fillStyle=K;C(14.5,-3.4,1.3);C(14.5,3.4,1.3);ctx.restore();}
+function drawBall(T){if(!BALL)return;const k=T-BALL.t0,D=BALL.D;let x,y,sc;
+  if(k<1){x=BALL.x0+(D.hx-BALL.x0)*k;y=BALL.y0+(D.hy-BALL.y0)*k;sc=1+.9*(1-k);}
+  else{if(!BALL.hit){BALL.hit=1;sfx('boing',0);D.wob=T+1.6;ring(D.hx,D.hy,6,30,.7,.6);drops(D.hx,D.hy,8,40,90,.5);}
+    const u=(k-1)/1.3;if(u>=1){BALL=null;return;}x=D.hx+(BALL.x2-D.hx)*u;y=D.hy+(530-D.hy)*u;sc=1+.9*Math.sin(u*PI);}
+  ctx.fillStyle=SHC;C(x+10*sc,y+12*sc,11);
+  ctx.save();ctx.translate(x,y);ctx.scale(sc,sc);ctx.rotate(T*5);ctx.fillStyle=K;C(0,0,12.5);
+  const cols=['#e83a3a','#ffffff','#2b7de9','#ffffff','#ffd21f','#ffffff'];
+  for(let i=0;i<6;i++){ctx.fillStyle=cols[i];ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,11,i*TAU/6,(i+1)*TAU/6);ctx.closePath();ctx.fill();}
+  ctx.fillStyle='#ffffff';C(0,0,3);ctx.restore();}
+function drawKlammer(T){if(!KL)return;const k=T-KL.t0,D=KL.D;if(k>3){KL=null;return;}
+  if(k<.9){const u=k/.9,a=D.la+.7,x=D.hx+Math.cos(a)*95*u,y=D.hy+Math.sin(a)*95*u-40*Math.sin(u*PI),s=1+.8*Math.sin(u*PI);
+    ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.rotate(u*14);ctx.fillStyle=K;ctx.fillRect(-7,-3,14,6);ctx.fillStyle='#f4f4f4';ctx.fillRect(-5.5,-1.6,11,3.2);ctx.restore();}
+  if(k>.38&&k<1.2){const u=(k-.38)/.82;ctx.fillStyle='rgba(255,255,255,'+(.85*(1-u)).toFixed(2)+')';C(D.hx,D.hy,8+30*Math.sqrt(u));
+    if(Math.random()<.9)drops(D.hx,D.hy,4,70,190,.6);}
+  if(k>.38&&!KL.r){KL.r=1;ring(D.hx,D.hy,6,50,.9,.7,null,3);drops(D.hx,D.hy,24,90,230,.7);D.wob=T+1.4;}}
+function drawDiver(T){if(!HOUR)return;const ts=HOUR.t0+.6*BEAT;if(T<ts)return;
+  if(T<HOUR.imp){const u=clamp((T-ts)/(HOUR.imp-ts),0,1),uu=u*u;
+    drawSwimmer(400+Math.sin(u*PI)*30,525+(205-525)*uu,-PI/2+u*1.3,{aL:1.45,aR:1.45,sL:.5,sR:.5,uL:0,uR:0,roll:-1},DIVER,{sc:2.6-1.6*uu,sh:1+5*(1-uu)});}
+  else if(T<HOUR.imp+8*BEAT){const e=(T-HOUR.imp)/BEAT,g=ease(clamp((e-4)/4,0,1));
+    const h=drawSwimmer(400,205+40*g,PI/2+Math.sin(T*2)*.2+.8*g,{aL:2.3,aR:2.3,sL:.3,sR:.3,uL:0,uR:0,roll:1},DIVER,{sink:.15+.85*g,al:1-g});
+    if(e<4.5)stars(h,T);}}
+
+/* Ton */
+let AC=null,MS=null,NB=null,nextStep=null;
+function audioInit(){const A=window.AudioContext||window.webkitAudioContext;if(!A)return Promise.resolve();
+  try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
+  if(!AC){AC=new A();MS=AC.createGain();MS.gain.value=.5;MS.connect(AC.destination);
+    NB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}
+  return AC.resume();}
+const audOK=()=>opt.snd&&AC&&AC.state==='running';
+function sfx(k,w=0){if(!audOK())return;const t=AC.currentTime+Math.max(0,w);
+  const f={plop,blubb,splash,quack,sneeze,applause,uuh,drumroll,whistle,boing}[k];if(f)f(t);}
+function env(g,t,pk,at,de){g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(pk,t+at);g.gain.exponentialRampToValueAtTime(.0001,t+at+de);}
+function noise(t,dur){const n=AC.createBufferSource();n.buffer=NB;n.loop=true;n.start(t);n.stop(t+dur+.1);return n;}
+function filt(type,f,q){const b=AC.createBiquadFilter();b.type=type;b.frequency.value=f;if(q)b.Q.value=q;return b;}
+function osc(t,dur,type,f0,f1,pk){const o=AC.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);const g=AC.createGain();env(g,t,pk,Math.min(.01,dur/4),dur);o.connect(g);g.connect(MS);o.start(t);o.stop(t+dur+.1);}
+function nz(t,dur,type,f,pk,q){const n=noise(t,dur),b=filt(type,f,q),g=AC.createGain();env(g,t,pk,.003,dur);n.connect(b);b.connect(g);g.connect(MS);return b;}
+const NF=n=>440*Math.pow(2,(n-69)/12);
+function bassN(t,n){const o=AC.createOscillator();o.type='triangle';o.frequency.value=NF(n);const g=AC.createGain();env(g,t,.3,.01,.45);o.connect(g);g.connect(MS);o.start(t);o.stop(t+.6);}
+function pah(t,ch){for(const n of ch){const o=AC.createOscillator();o.type='square';o.frequency.value=NF(n);const lp=filt('lowpass',1300,.7),g=AC.createGain();env(g,t,.017,.008,.16);o.connect(lp);lp.connect(g);g.connect(MS);o.start(t);o.stop(t+.25);}}
+function bell(t,n,v){const f=NF(n);for(const[m,a,d]of[[1,.07,.75],[2.76,.016,.25],[5.4,.007,.12]]){const o=AC.createOscillator();o.frequency.value=f*m;const g=AC.createGain();env(g,t,a*(v||1),.004,d);o.connect(g);g.connect(MS);o.start(t);o.stop(t+d+.1);}}
+function harp(t){[65,69,72,77,81,84,89,93].forEach((n,i)=>bell(t+i*.045,n,.5));}
+function brush(t){nz(t,.06,'highpass',6500,.012);}
+function plop(t){osc(t,.12,'sine',720,180,.13);nz(t,.05,'lowpass',900,.05);}
+function blubb(t){for(let i=0;i<5;i++)osc(t+i*.06+Math.random()*.03,.07,'sine',300+Math.random()*200,900+Math.random()*400,.045);}
+function splash(t){nz(t,1.4,'lowpass',2600,.24);const b=nz(t,1.1,'bandpass',900,.13,.6);b.frequency.exponentialRampToValueAtTime(240,t+1.1);osc(t,.35,'sine',110,45,.35);}
+function quack(t){const o=AC.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(820,t);o.frequency.linearRampToValueAtTime(1250,t+.06);o.frequency.exponentialRampToValueAtTime(700,t+.22);
+  const b=filt('bandpass',1400,2.5),g=AC.createGain();env(g,t,.1,.01,.22);o.connect(b);b.connect(g);g.connect(MS);o.start(t);o.stop(t+.3);}
+function sneeze(t){const b=nz(t,.25,'bandpass',1200,.06,1.5);b.frequency.exponentialRampToValueAtTime(2600,t+.2);nz(t+.28,.22,'highpass',2500,.2);}
+function applause(t){for(let i=0;i<70;i++)nz(t+Math.random()*2.4,.03,'bandpass',1200+Math.random()*1800,.03+Math.random()*.03,1.2);}
+function uuh(t){for(const f of[190,240,300]){const o=AC.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.8,t+1.1);
+  const lp=filt('lowpass',700,1),g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.035,t+.25);g.gain.exponentialRampToValueAtTime(.0001,t+1.2);o.connect(lp);lp.connect(g);g.connect(MS);o.start(t);o.stop(t+1.3);}}
+function drumroll(t){for(let i=0;i<22;i++)nz(t+i*.055,.05,'bandpass',1800,.02+i*.004,.8);}
+function whistle(t){for(const[o0,d]of[[0,.16],[.24,.5]]){const o=AC.createOscillator();o.frequency.value=2700;const l=AC.createOscillator();l.frequency.value=28;const lg=AC.createGain();lg.gain.value=180;l.connect(lg);lg.connect(o.frequency);
+  const g=AC.createGain();env(g,t+o0,.07,.01,d);o.connect(g);g.connect(MS);o.start(t+o0);o.stop(t+o0+d+.05);l.start(t+o0);l.stop(t+o0+d+.05);}}
+function boing(t){const o=AC.createOscillator();o.frequency.setValueAtTime(320,t);o.frequency.exponentialRampToValueAtTime(110,t+.6);const l=AC.createOscillator();l.frequency.value=12;const lg=AC.createGain();lg.gain.value=40;l.connect(lg);lg.connect(o.frequency);
+  const g=AC.createGain();env(g,t,.12,.02,.6);o.connect(g);g.connect(MS);o.start(t);o.stop(t+.7);l.start(t);l.stop(t+.7);}
+/* eigener Walzer in F-Dur: Bass auf der Eins, Begleitung auf zwei und drei, Glockenspiel-Melodie */
+const CH={F:[65,69,72],C7:[64,67,70,72],Bb:[62,65,70]},ROOT={F:41,C7:36,Bb:34};
+const PROG=['F','F','C7','C7','C7','C7','F','F','F','F','Bb','Bb','C7','C7','F','F'];
+const MEL=[[72,77,81],[79,77,0],[76,79,84],[82,81,79],[76,72,76],[79,0,0],[81,79,77],[77,0,0],[72,77,81],[84,81,77],[86,82,77],[74,77,82],[84,82,79],[76,79,82],[81,84,81],[77,0,0]];
+function playStep(n,ac,ts){if(HOUR&&ts>=HOUR.t0&&ts<HOUR.imp+2*BEAT)return;
+  const i=((n%3)+3)%3,bar=Math.floor(n/3),b16=((bar%16)+16)%16,ch=PROG[b16];
+  if(i===0)bassN(ac,ROOT[ch]);else{pah(ac,CH[ch]);brush(ac);}
+  const m=MEL[b16][i];if(m)bell(ac,m);
+  if(b16===15&&i===2)harp(ac);}
+function music(T){if(!audOK()||!opt.mus){nextStep=null;return;}if(nextStep===null)nextStep=Math.ceil(T/BEAT);
+  while(nextStep*BEAT<T+.12){const ts=nextStep*BEAT;playStep(nextStep,AC.currentTime+Math.max(0,ts-T),ts);nextStep++;}}
+
+/* Uhrzeit */
+const opt={sp:0,h12:false,lead:true,real:false,disp:'d35',inc:'often',snd:false,mus:true};
+try{Object.assign(opt,JSON.parse(localStorage.getItem('synchronuhr1')||'{}'));}catch(e){}
+const save=()=>{try{localStorage.setItem('synchronuhr1',JSON.stringify(opt));}catch(e){}};
+let spd=0,fs=0,fv=0,off=0;
+function vnow(){const r=Date.now();return new Date(spd?fv+Math.floor((r-fs)/1000/spd)*60000+off:r+off);}
+function setSpeed(s){const d=vnow();fv=d.getTime()-d.getSeconds()*1000-d.getMilliseconds();fs=Date.now();spd=s;off=0;}
+function timeStr(){const d=vnow();let h=d.getHours();if(opt.h12)h=h%12||12;const n=d.getMinutes();
+  return (h<10?(opt.lead?'0':' '):''+(h/10|0))+h%10+(n/10|0)+n%10;}
+let shown='    ',startT=null,NOWT=0,LAST=null;
+function update(T){
+  if(startT===null)startT=T+.3;
+  if(T<startT)return;
+  const s=timeStr();if(s===shown)return;
+  const first=shown==='    ',hr=!first&&s.slice(0,2)!==shown.slice(0,2)&&s.slice(2)==='00';
+  if(first)bringAll(s,nextBeat(T),.15*BEAT);else if(hr&&!RM)hourShow(s,T);else setDigits(s,T);
+  shown=s;
+  cv.setAttribute('aria-label',(window.LANG==='de'?'Synchro Clock zeigt ':'Synchro Clock showing ')+s.trim().replace(/^(\d{1,2})(\d\d)$/,'$1:$2'));
+}
+
+function frame(ms){
+  const T=ms/1000,dt=LAST===null?0:Math.min(.1,T-LAST);LAST=T;NOWT=T;
+  update(T);
+  if(INC&&T>INC.end)INC=null;
+  if(HOUR&&T>HOUR.end)HOUR=null;
+  if(LG&&T>LG.end)LG=null;
+  for(let i=SHOWS.length-1;i>=0;i--)if(T>SHOWS[i].end)SHOWS.splice(i,1);
+  incSchedule(T);music(T);
+  for(const D of SWIM){if(D.st==='in'&&T>=D.t0+3.2*BEAT)D.st='idle';if(D.lag&&T>D.lag.fixT+BEAT)D.lag=null;}
+  for(let i=SWIM.length-1;i>=0;i--){const D=SWIM[i];if(D.st==='out'&&T>D.t0+3.4*BEAT)SWIM.splice(i,1);}
+  const b=bv(T),bar=Math.floor(b/3);
+  if(bar!==lastBar){lastBar=bar;for(const D of SWIM)if(D.st==='idle')ring(D.lx,D.ly,14,40,1.1,.2);}
+  if(HOUR&&!HOUR.hit&&T>=HOUR.imp){HOUR.hit=1;FOAM={t0:T};for(let i=0;i<6;i++)ring(400,205,20,560,2.6,.55,T+i*.16,3);drops(400,205,70,150,420,1.2);}
+  if(bgKey!==cv.width+'x'+cv.height)paintBg();
+  ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(bgc,0,0);
+  let jx=0,jy=0;if(HOUR&&T>=HOUR.imp&&T<HOUR.imp+.35){jx=(Math.random()-.5)*8;jy=(Math.random()-.5)*8;}
+  ctx.setTransform(S,0,0,S,jx*S,(DY+jy)*S);
+  caustics(T);drawLights(T,b);drawRope(T);drawFx(T);
+  if(FOAM){const u=(T-FOAM.t0)/1.3;if(u>=1)FOAM=null;else{ctx.fillStyle='rgba(255,255,255,'+(.75*(1-u)).toFixed(2)+')';C(400,205,40+90*Math.sqrt(u));}}
+  const list=[];for(const D of SWIM){const s=sState(D,T);if(s)list.push([D,s]);}
+  list.sort((a,c)=>c[1].sink-a[1].sink);
+  for(const[D,s]of list){const h=drawSwimmer(s.x,s.y,s.ang,s.P,D.look,{sc:s.sc,sink:s.sink,al:s.al,noClip:D.noClip>T});
+    D.lx=s.x;D.ly=s.y;D.la=s.ang;D.hx=h[0];D.hy=h[1];
+    if(s.sink>.5&&Math.random()<dt*7)BUB.push({x:s.x+(Math.random()-.5)*40,y:s.y+(Math.random()-.5)*40,t0:T,r:2+Math.random()*2});
+    if(D.st==='in'&&!D.pl&&T>=D.t0+2.2*BEAT){D.pl=1;ring(s.x,s.y,10,44,.9,.55);drops(s.x,s.y,6,40,90,.45);sfx('plop',0);}
+    if(D.st==='out'&&!D.dv&&T>=D.t0){D.dv=1;ring(s.x,s.y,10,38,.9,.45);for(let i=0;i<6;i++)BUB.push({x:s.x+(Math.random()-.5)*50,y:s.y+(Math.random()-.5)*50,t0:T+i*.06,r:2+Math.random()*2.5});}
+    if(LG&&LG.D===D&&T>=LG.t0&&T<LG.end)bang(h[0],h[1]-20);}
+  drawKlammer(T);drawDuck(T);drawDrops(T);drawDeck(T);drawBall(T);drawDiver(T);
+  requestAnimationFrame(frame);
+}
+
+/* Bedienung */
+const dev=document.getElementById('dev');
+const applyReal=()=>dev.classList.toggle('real',!!opt.real);
+const DISP={
+  d35:{w:480,h:320,mm:'74mm',cap:'JC3248W535 · 3.5″ IPS · 480 × 320 pixels'},
+  d7:{w:800,h:480,mm:'154.2mm',cap:'Bigger screen for later, e.g. 7″ · 800 × 480 pixels'}};
+function setDisp(id){const d=DISP[id]||DISP.d35;S=d.w/W;DY=d.h/S-H;cv.width=d.w;cv.height=d.h;
+  dev.style.setProperty('--ar',d.w+'/'+d.h);dev.style.setProperty('--mm',d.mm);document.getElementById('cap').textContent=d.cap;}
+document.querySelectorAll('input[name=dp]').forEach(r=>{r.checked=r.value===opt.disp;
+  r.addEventListener('change',()=>{opt.disp=r.value;setDisp(opt.disp);save();});});
+setDisp(opt.disp);
+for(const id of['h12','lead','real','mus']){const el=document.getElementById(id);el.checked=!!opt[id];
+  el.addEventListener('change',()=>{opt[id]=el.checked;save();applyReal();});}
+const sndEl=document.getElementById('snd');sndEl.checked=!!opt.snd;
+sndEl.addEventListener('change',()=>{opt.snd=sndEl.checked;save();if(opt.snd)audioInit().then(()=>sfx('plop'));});
+if(opt.snd){const E=['pointerdown','pointerup','touchend','click','keydown'],f=()=>{audioInit().then(()=>{if(AC&&AC.state==='running')E.forEach(e=>removeEventListener(e,f,true));}).catch(()=>{});};E.forEach(e=>addEventListener(e,f,true));}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&opt.snd&&AC&&AC.state!=='running')AC.resume().catch(()=>{});});
+document.querySelectorAll('input[name=sp]').forEach(r=>{r.checked=+r.value===opt.sp;
+  r.addEventListener('change',()=>{opt.sp=+r.value;setSpeed(opt.sp);save();});});
+document.getElementById('plus').addEventListener('click',()=>{off+=60000;});
+document.getElementById('hour').addEventListener('click',()=>{
+  const d=vnow();const t=new Date(d);t.setMinutes(59,0,0);off+=t-d;
+  setTimeout(()=>{const e=vnow();if(e.getMinutes()===59)off+=60000-(e.getSeconds()*1000+e.getMilliseconds());},5200);
+});
+document.querySelectorAll('input[name=ic]').forEach(r=>{r.checked=r.value===opt.inc;
+  r.addEventListener('change',()=>{opt.inc=r.value;nextInc=0;save();});});
+for(const[id,t]of[['ge','ente'],['gt','takt'],['gb','ball'],['gn','klammer']])
+  document.getElementById(id).addEventListener('click',()=>startInc(t,performance.now()/1000));
+window.SYdbg={SWIM,OCC,start:t=>startInc(t,performance.now()/1000),get HOUR(){return HOUR;}};
+applyReal();
+setSpeed(opt.sp);
+requestAnimationFrame(frame);
+}
+</script>
+<footer class="pubfoot"><p><a href="./">All twelve clocks</a> · <a href="metal.html">← Metal Clock</a> · <a href="cropcircles.html">Crop Circle Clock →</a> · <a href="./#impressum">Imprint</a> · <a href="./#datenschutz">Privacy policy</a></p></footer>
+<script>window.CC_DE={"Clocks":"Uhren","← All clocks":"← Alle Uhren","Next: Crop Circle Clock →":"Nächste: Crop Circle Clock →","The eleventh clock for the same board: synchronized swimming in an outdoor pool, seen from above. Four teams, every swimmer is a segment, and they all move in waltz time.":"Die elfte Uhr fürs selbe Board: Synchronschwimmen im Freibad, von oben gesehen. Vier Teams, jede Schwimmerin ist ein Segment, und alle bewegen sich im Walzertakt.","JC3248W535 · 3.5″ IPS · 480 × 320 pixels":"JC3248W535 · 3,5″ IPS · 480 × 320 Pixel","3.5″ · 480 × 320":"3,5″ · 480 × 320","Speed":"Tempo","Real time":"Echtzeit","1 min = 6 s":"1 Min = 6 s","1 min = 3 s":"1 Min = 3 s","+1 minute":"+1 Minute","Show the hour change":"Stundenwechsel zeigen","Mishaps":"Zwischenfälle","Off":"Aus","Rarely (≈ once an hour)":"Selten (≈ 1× pro Std.)","Often (demo)":"Oft (Demo)","Rubber duck":"Quietscheente","Off the beat":"Aus dem Takt","Beach ball":"Wasserball","Nose clip":"Nasenklammer","Sound":"Ton","Waltz":"Walzer","12-hour":"12 Stunden","Leading zero":"Führende Null","Actual size (approx.)":"Echtgröße (ca.)","1 swimmer = 1 segment":"1 Schwimmerin = 1 Segment","Four teams of up to 7 swimmers each, seen from above, each team in its own swimsuit colour. They all swim in sync: sculling, ballet leg, wave, roll and star.":"Vier Teams mit je bis zu 7 Schwimmerinnen, von oben gesehen, jedes Team in seiner Badeanzug-Farbe. Alle schwimmen synchron: Paddeln, Ballettbein, Welle, Rolle und Stern.","A waltz in three-four time, generated live in the browser. Every four bars brings the next figure, and the underwater lights flash on the downbeat.":"Ein Walzer im Dreivierteltakt, live im Browser erzeugt. Alle vier Takte kommt die nächste Figur, die Unterwasser-Scheinwerfer leuchten auf der Eins.","Diving under":"Abtauchen","Swimmers who drop out dive under and glide away underwater. New swimmers approach underwater and pop up in their spot.":"Wer wegfällt, taucht ab und gleitet unter Wasser davon. Neue Schwimmerinnen kommen unter Wasser heran und tauchen mit einem Plopp an ihrem Platz auf.",":00 Belly flop":":00 Bauchklatscher","Whistle, drum roll, then a diver jumps off the 10-metre board and lands flat on his belly. The wave washes everyone away and the judges show 1, 0, 2. Then the new hour surfaces and gets 9, 10, 9.":"Pfiff, Trommelwirbel, dann springt ein Turmspringer vom Zehner und landet flach auf dem Bauch. Die Welle spült alle weg, die Kampfrichter zeigen 1, 0, 2. Dann taucht die neue Stunde auf und bekommt 9, 10, 9.","4 gags":"4 Gags","A rubber duck drifts through the pool. One swimmer is off the beat and the lifeguard blows the whistle. A beach ball hits one on the head. One loses her nose clip and sneezes out a fountain.":"Eine Quietscheente treibt durchs Becken. Eine Schwimmerin ist aus dem Takt, der Bademeister pfeift. Ein Wasserball trifft eine am Kopf. Einer fliegt die Nasenklammer weg, und sie niest eine Fontäne.","Colon":"Doppelpunkt","Two underwater lights in the pool floor that flash to the beat.":"Zwei Unterwasser-Scheinwerfer im Beckenboden, die im Takt aufleuchten.","Prototype: shapes, flow and readability. A digit change takes about 2 seconds; on the hour the time is unreadable for about 4 seconds. The swimmers are stick figures with joint angles and the background is a fixed image, which the ESP32 can draw directly. Sound: with “Sound” you hear the effects (plop, bubbling, whistle, splash, squeaking, applause), with “Waltz” the music as well, generated live in the browser.":"Prototyp: Formen, Ablauf und Lesbarkeit. Ein Ziffernwechsel dauert etwa 2 Sekunden, zur vollen Stunde ist die Uhrzeit etwa 4 Sekunden lang nicht lesbar. Die Schwimmerinnen sind Strichfiguren mit Gelenkwinkeln, der Hintergrund ist ein festes Bild, das kann der ESP32 direkt zeichnen. Ton: Mit „Ton“ hörst du die Effekte (Plopp, Blubbern, Pfiff, Platsch, Quietschen, Applaus), mit „Walzer“ zusätzlich die Musik, live im Browser erzeugt.","Bigger screen for later, e.g. 7″ · 800 × 480 pixels":"Größerer Screen für später, z. B. 7″ · 800 × 480 Pixel","All twelve clocks":"Alle zwölf Uhren","Imprint":"Impressum","Privacy policy":"Datenschutz"};</script>
+<script>
+/* i18n.js - Sprachknopf EN/DE der oeffentlichen Galerie, von build.js in jede Seite eingebettet (am Ende von <body>).
+   Das HTML ist englisch (Standard). window.CC_DE haelt fuer genau diese Seite: englischer Text -> deutscher Text.
+   Die Wahl steht in localStorage 'cc-lang' und wird nur nach einem Klick gespeichert.
+   Texte, die die Seite spaeter selbst setzt (Display-Unterschrift), zieht ein MutationObserver nach;
+   ins Bild gezeichnete Woerter und das Vorlese-Etikett der Uhr fragen window.LANG. */
+(function () {
+  'use strict';
+  var KEY = 'cc-lang', DE = window.CC_DE || {}, EN = {}, cur = 'en', has = Object.prototype.hasOwnProperty, k;
+  for (k in DE) if (has.call(DE, k)) EN[DE[k]] = k;
+  var ATTRS = ['aria-label', 'title', 'alt'];
+
+  function tr(s, map) {
+    var t = s.replace(/\s+/g, ' ').trim();
+    if (!t || !has.call(map, t)) return null;
+    return /^\s*/.exec(s)[0] + map[t] + /\s*$/.exec(s)[0];
+  }
+  function apply(root, map) {
+    var v, i, j;
+    if (root.nodeType === 3) { if ((v = tr(root.nodeValue, map)) !== null) root.nodeValue = v; return; }
+    if (root.nodeType !== 1) return;
+    var w = document.createTreeWalker(root, 4 /* nur Text */), n;
+    while ((n = w.nextNode())) {
+      var p = n.parentNode ? n.parentNode.nodeName : '';
+      if (p === 'SCRIPT' || p === 'STYLE') continue;
+      if ((v = tr(n.nodeValue, map)) !== null) n.nodeValue = v;
+    }
+    var els = [root].concat(Array.prototype.slice.call(root.querySelectorAll('[aria-label],[title],[alt]')));
+    for (i = 0; i < els.length; i++) for (j = 0; j < ATTRS.length; j++) {
+      var a = els[i].getAttribute(ATTRS[j]);
+      if (a !== null && (v = tr(a, map)) !== null) els[i].setAttribute(ATTRS[j], v);
+    }
+  }
+  function set(l, save) {
+    if (l !== cur) {
+      var map = l === 'de' ? DE : EN, t;
+      apply(document.body, map);
+      if ((t = tr(document.title, map)) !== null) document.title = t;
+      cur = l;
+    }
+    window.LANG = l;
+    document.documentElement.lang = l;
+    var b = document.querySelectorAll('.lang button[data-lang]');
+    for (var i = 0; i < b.length; i++) b[i].setAttribute('aria-pressed', String(b[i].getAttribute('data-lang') === l));
+    if (save) try { localStorage.setItem(KEY, l); } catch (e) { /* privates Fenster: dann eben nur fuer diese Seite */ }
+    document.documentElement.classList.remove('cc-wait');
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('.lang button[data-lang]') : null;
+    if (b) set(b.getAttribute('data-lang') === 'de' ? 'de' : 'en', true);
+  });
+  if (window.MutationObserver) new MutationObserver(function (ms) {
+    if (cur !== 'de') return;
+    for (var i = 0; i < ms.length; i++) for (var j = 0; j < ms[i].addedNodes.length; j++) apply(ms[i].addedNodes[j], DE);
+  }).observe(document.body, { childList: true, subtree: true });
+  addEventListener('storage', function (e) { if (e.key === KEY) set(e.newValue === 'de' ? 'de' : 'en', false); });
+
+  var want = 'en';
+  try { if (localStorage.getItem(KEY) === 'de') want = 'de'; } catch (e) { /* kein Speicher: Englisch */ }
+  set(want, false);
+})();
+</script>
+</body>
+</html>
