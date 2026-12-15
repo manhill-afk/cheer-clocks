@@ -1,0 +1,26 @@
+# Cheer Clock & Co.
+
+Ten animated digital clocks where every digit is made of figures. The figures re-form whenever the minute changes; on the hour there’s a show, and little mishaps happen in between.
+
+**Try them:** https://manhill-afk.github.io/cheer-clocks/
+
+The pages run right in your browser, on your phone too. Turn on the sound on any page with the “Sound” checkbox. The pages are in English; the EN/DE button switches to German.
+
+| No. | Clock | In short |
+|---|---|---|
+| 1 | [Cheer Clock](https://manhill-afk.github.io/cheer-clocks/cheerleader.html) | Every cheerleader is a segment. When a digit changes, new ones are thrown into the gap with a basket toss. On the hour the whole squad does a twist, with confetti. |
+| 2 | [Pigeon Clock](https://manhill-afk.github.io/cheer-clocks/pigeons.html) | Grandpa scatters breadcrumbs in the shape of digits and the pigeons land on them. On the hour a dachshund chases up the whole flock. |
+| 3 | [Graffiti Clock](https://manhill-afk.github.io/cheer-clocks/graffiti.html) | A crew of sprayers paints the time on the wall while the roller covers old segments. On the hour there’s a new piece in new colours. |
+| 4 | [Air Show Clock](https://manhill-afk.github.io/cheer-clocks/airshow.html) | Four biplanes write the time in the sky with smoke. On the hour there’s a dogfight followed by formation flying. |
+| 5 | [Freefall Clock](https://manhill-afk.github.io/cheer-clocks/freefall.html) | Four teams of skydivers, seen from above, form the digits and keep re-forming. On the hour they all join up into a sun. |
+| 6 | [Paintball Clock](https://manhill-afk.github.io/cheer-clocks/paintball.html) | Paintball in the pixel look of old 2D shooters: opponents who get hit crawl across the field and their paint trails form the digits. On the hour a tank rolls up. |
+| 7 | [Bowling Clock](https://manhill-afk.github.io/cheer-clocks/bowling.html) | Four bowling lanes, one per digit: with a trick shot the bowlers knock down exactly the pins that have to go. On the hour, a strike on every lane. |
+| 8 | [Breakdance Clock](https://manhill-afk.github.io/cheer-clocks/breakdance.html) | A block party at night: every dancer is a segment and everything grooves to a funk beat. On the hour there’s a battle. |
+| 9 | [Octopus Clock](https://manhill-afk.github.io/cheer-clocks/octopus.html) | An aquarium: four octopuses form the digits with seven glowing arms each, the eighth arm is off duty. On the hour a cat’s paw reaches into the tank. |
+| 10 | [Metal Clock](https://manhill-afk.github.io/cheer-clocks/metal.html) | A metal concert seen from above: every segment is a crowdsurfer carried by the crowd. On the hour, a wall of death with pyro. |
+
+The faces are meant for a small desk clock: an ESP32-S3 board with a 3.5″ display (480 × 320 pixels) and a speaker. The clock is in the works.
+
+**Deutsch:** Zehn animierte Digitaluhren, bei denen jede Ziffer aus Figuren besteht. Die Seiten laufen direkt im Browser, auch auf dem Handy. Der Knopf EN/DE oben auf jeder Seite schaltet auf Deutsch um.
+
+© 2026 Torsten Hillmann · Funktronix. Built with Claude, an AI by Anthropic. Imprint and privacy policy (Impressum, Datenschutz) are at the bottom of the gallery page.

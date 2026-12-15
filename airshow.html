@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Air Show Clock · Cheer Clock &amp; Co.</title>
+<meta name="description" content="Four biplanes write the time in the sky with smoke. On the hour there’s a dogfight followed by formation flying.">
+<meta name="theme-color" content="#1b63a8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cheer Clock &amp; Co.">
+<meta property="og:title" content="Air Show Clock">
+<meta property="og:description" content="Four biplanes write the time in the sky with smoke. On the hour there’s a dogfight followed by formation flying.">
+<meta property="og:url" content="https://manhill-afk.github.io/cheer-clocks/airshow.html">
+<meta property="og:image" content="https://manhill-afk.github.io/cheer-clocks/img/airshow.jpg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="480">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>try{window.LANG=localStorage.getItem('cc-lang')==='de'?'de':'en'}catch(e){window.LANG='en'}if(window.LANG==='de'){document.documentElement.classList.add('cc-wait');setTimeout(function(){document.documentElement.classList.remove('cc-wait')},1500)}</script>
+<style>.cc-wait body{visibility:hidden}</style>
+<!-- Besucherzaehler ohne Cookies und ohne gespeicherte IP (GoatCounter) -->
+<script>window.goatcounter={path:function(){return location.pathname;}};</script>
+<script data-goatcounter="https://cheerclocks.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0d131b;--ink:#e8f0f8;--mut:#aebdcc;--acc:#1b63a8;--card:#16212d;--line:#26384a}
+
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--acc);color:#fff;padding:28px max(4vw,16px) 30px}
+.top>*{max-width:1000px;margin-inline:auto}
+h1{font:400 clamp(32px,5vw,50px)/1.05 Graduate,Georgia,serif;margin-block:0 8px}
+.top p{margin-block:0;font-size:17px;color:#e2f0ff}
+.wrap{overflow-x:auto;margin-top:22px}
+.dev{max-width:1000px;margin:0 auto;background:#0b0d10;border-radius:18px;padding:clamp(8px,2%,20px);box-shadow:0 22px 50px rgba(0,20,50,.55)}
+.dev canvas{display:block;width:100%;height:auto;aspect-ratio:var(--ar,3/2);border-radius:3px;background:#000}
+.dev.px canvas{image-rendering:pixelated}
+.dev.real{width:max-content;max-width:none}.dev.real canvas{width:var(--mm,74mm)}
+.cap{text-align:center;font-size:14px;color:#d6e9ff;margin-top:10px}
+.band{padding:26px max(4vw,16px)}
+.ctl{max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+.grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grp>b{margin-right:4px}
+.pill{position:relative;display:inline-flex}
+.pill input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.pill span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:var(--card);font-weight:600}
+.pill input:checked+span{background:var(--acc);border-color:var(--acc);color:#fff}
+.pill input:focus-visible+span,button:focus-visible{outline:3px solid #e0a020;outline-offset:2px}
+button{font:600 16px Outfit,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:var(--ink);color:var(--bg)}
+.tg{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500;cursor:pointer}
+.tg input{width:22px;height:22px;accent-color:var(--acc);margin:0}
+.facts{max-width:1000px;margin:6px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px 28px;border-top:2px solid var(--line);padding-top:22px}
+.facts b{display:block;font:400 34px/1.1 Graduate,Georgia,serif;color:#7fb8f0}
+.facts p{margin:4px 0 0;color:var(--mut)}
+.note{max-width:1000px;margin:20px auto 0;font-size:14px;color:var(--mut)}
+
+/* oeffentliche Fassung */
+.pubnav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin:-16px auto 8px;font-size:15px}
+.pubnav a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600;opacity:.88}
+.pubnav a:hover,.pubnav a:focus-visible{opacity:1;text-decoration:underline}
+.pubnav .nx{margin-left:auto}
+@media (max-width:560px){.pubnav .nx{order:3;margin-left:0;flex-basis:100%}.pubnav .lang{margin-left:auto}}
+.lang{display:inline-flex;border:1px solid rgba(255,255,255,.6);border-radius:99px;overflow:hidden;flex:none}
+.lang button{border:0;border-radius:0;min-height:40px;padding:0 14px;background:transparent;color:#fff;font:600 13px/1 Outfit,system-ui,sans-serif;letter-spacing:.05em;cursor:pointer}
+.lang button:hover{background:rgba(255,255,255,.18);color:#fff}
+.lang button[aria-pressed=true]{background:#fff;color:#16121a}
+.lang button:focus-visible{outline:3px solid #ffd54a;outline-offset:-3px}
+.pubfoot{padding:0 max(4vw,16px) 34px}
+.pubfoot p{max-width:1000px;margin:0 auto;font-size:14px;color:var(--mut,#999)}
+.pubfoot a{color:inherit}
+</style>
+</head>
+<body>
+<header class="top">
+  <nav class="pubnav" aria-label="Clocks"><a href="./">← All clocks</a><a class="nx" href="freefall.html">Next: Freefall Clock →</a><div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="de" aria-pressed="false">DE</button></div></nav>
+  <h1>Air Show Clock</h1>
+  <p>The fourth clock for the same board. Four biplanes write the time in the sky with smoke. Old segments drift away, new ones are written. On the hour there’s a dogfight followed by formation flying.</p>
+  <div class="wrap"><div class="dev" id="dev"><canvas id="cv" role="img" aria-label="Air Show Clock"></canvas></div></div>
+  <div class="cap" id="cap">JC3248W535 · 3.5″ IPS · 480 × 320 pixels</div>
+</header>
+
+<section class="band">
+  <div class="ctl">
+    <div class="grp" role="radiogroup" aria-label="Display">
+      <b>Display</b>
+      <label class="pill"><input type="radio" name="dp" id="dp35" value="d35"><span>3.5″ · 480 × 320</span></label>
+      <label class="pill"><input type="radio" name="dp" id="dp7" value="d7"><span>7″ · 800 × 480</span></label>
+    </div>
+    <div class="grp" role="radiogroup" aria-label="Speed">
+      <b>Speed</b>
+      <label class="pill"><input type="radio" name="sp" id="sp0" value="0"><span>Real time</span></label>
+      <label class="pill"><input type="radio" name="sp" id="sp6" value="6"><span>1 min = 6 s</span></label>
+      <label class="pill"><input type="radio" name="sp" id="sp3" value="3"><span>1 min = 3 s</span></label>
+    </div>
+    <div class="grp">
+      <button id="plus" type="button">+1 minute</button>
+      <button id="hour" type="button">Show the hour change</button>
+    </div>
+    <div class="grp" role="radiogroup" aria-label="Mishaps">
+      <b>Mishaps</b>
+      <label class="pill"><input type="radio" name="ic" id="ic0" value="off"><span>Off</span></label>
+      <label class="pill"><input type="radio" name="ic" id="ic1" value="rare"><span>Rarely (≈ once an hour)</span></label>
+      <label class="pill"><input type="radio" name="ic" id="ic2" value="often"><span>Often (demo)</span></label>
+    </div>
+    <div class="grp">
+      <button id="ij" type="button">Jet</button>
+      <button id="ir" type="button">Out of smoke (+1 min)</button>
+      <button id="ib" type="button">Balloon</button>
+      <button id="ia" type="button">Show-off</button>
+      <button id="iw" type="button">Jet writes</button>
+    </div>
+    <div class="grp">
+      <label class="tg"><input type="checkbox" id="snd">Sound</label>
+      <label class="tg"><input type="checkbox" id="h12">12-hour</label>
+      <label class="tg"><input type="checkbox" id="lead">Leading zero</label>
+      <label class="tg"><input type="checkbox" id="real">Actual size (approx.)</label>
+    </div>
+  </div>
+  <div class="facts">
+    <div><b>4 biplanes</b><p>Red, yellow, blue and green. Each plane writes one digit and flies tight aerobatic turns at the corners.</p></div>
+    <div><b>1–3 s</b><p>per digit change. Dropped segments drift away in the wind, new ones are written with smoke.</p></div>
+    <div><b>35–45 s</b><p>is how long the smoke lasts. It gets much paler and wider and drifts off, then the digit is written again.</p></div>
+    <div><b>Jet</b><p>sometimes writes a digit too: it can’t fly tight turns, so it draws each segment in one pass right across the sky.</p></div>
+    <div><b>:00</b><p>Dogfight: Red chases Blue through a loop and blows the old time away. Then they all write the new hour and fly in formation with coloured smoke.</p></div>
+    <div><b>4 gags</b><p>A jet shreds segments, the smoke runs out of puff, a hot-air balloon drifts by, a show-off flies a loop.</p></div>
+  </div>
+  <p class="note">Prototype: shapes, flow and readability. On the hour the time is unreadable for about 4 seconds because the dogfight blows the old time away. The sky changes with the time of day (morning, day, evening, night). Tick “Sound” to turn on the sound: propellers, smoke, jet, machine-gun rattle, engine coughs and burner are generated live in the browser. The frame rate on the ESP32 has to be measured on the board.</p>
+</section>
+
+<script>
+{
+const W=800,H=480,PI=Math.PI,TAU=2*PI;
+let K=1,S=1,DY=0;
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SN='abcdefg',DIG={'0':'abcdef','1':'bc','2':'abdeg','3':'abcdg','4':'bcfg','5':'acdfg','6':'acdefg','7':'abc','8':'abcdefg','9':'abcdfg',' ':''};
+const SH=150,SW=120,TOP=30,XS=[40,226,454,640],SPW=RM?1e5:330,SPF=RM?1e5:430;
+let seed=11;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const ease=p=>p<.5?2*p*p:1-2*(1-p)*(1-p);
+function seg(d,s){if(d===4){const y=TOP+SH*(s?1.4:.6);return [400,y,400,y];}
+  const x=XS[d],y=TOP;
+  return [[x,y,x+SW,y],[x+SW,y,x+SW,y+SH],[x+SW,y+SH,x+SW,y+2*SH],[x,y+2*SH,x+SW,y+2*SH],[x,y+SH,x,y+2*SH],[x,y,x,y+SH],[x,y+SH,x+SW,y+SH]][s];}
+
+/* smoke puff sprites */
+function mkPuff(a,b,c){const cn=document.createElement('canvas');cn.width=cn.height=64;const g=cn.getContext('2d');
+  const gr=g.createRadialGradient(27,25,2,32,32,32),f=(q,al)=>'rgba('+q.join(',')+','+al+')';
+  gr.addColorStop(0,f(a,1));gr.addColorStop(.55,f(b,.96));gr.addColorStop(.8,f(c,.6));gr.addColorStop(1,f(c,0));
+  g.fillStyle=gr;g.fillRect(0,0,64,64);return cn;}
+const SPR={
+  day:mkPuff([255,255,255],[236,242,248],[192,206,226]),
+  eve:mkPuff([255,244,238],[255,214,200],[214,150,168]),
+  nig:mkPuff([236,241,255],[200,212,238],[140,158,200]),
+  sh:mkPuff([30,50,85],[30,50,85],[30,50,85]),
+  dark:mkPuff([90,90,96],[60,60,66],[34,34,38]),
+  r:mkPuff([255,120,110],[240,70,60],[200,40,40]),y:mkPuff([255,236,120],[250,206,50],[220,170,20]),
+  b:mkPuff([140,190,255],[70,140,250],[40,100,220]),g:mkPuff([150,240,140],[80,210,90],[40,160,60])};
+
+/* smoke layers: puffs with birth times; they dissipate from tEnd on */
+const LAY=[],SEGL=[0,1,2,3,4].map(()=>[0,1,2,3,4,5,6].map(()=>[]));
+const ON=[0,1,2,3].map(()=>Array(7).fill(0));
+function mkLayer(sp,fd,sh){const L={puffs:[],tEnd:Infinity,sp,fd,sh,t0:Infinity,t1:0,kick:1};LAY.push(L);return L;}
+function addLine(L,a,b,t0,t1,o={}){const len=Math.hypot(b[0]-a[0],b[1]-a[1])||1,n=Math.max(2,Math.round(len/(o.step||5))),nx=-(b[1]-a[1])/len,ny=(b[0]-a[0])/len;
+  for(let i=0;i<n;i++){const u=i/(n-1);if(o.sputter&&i%6>1&&i%6<5)continue;const j=(rnd()-.5)*(o.jit??4);
+    L.puffs.push({x:a[0]+(b[0]-a[0])*u+nx*j,y:a[1]+(b[1]-a[1])*u+ny*j,tb:t0+u*(t1-t0),r:(o.r||12.5)+rnd()*3,ph:rnd()*TAU});}
+  L.t0=Math.min(L.t0,t0);L.t1=Math.max(L.t1,t1);}
+function addCurve(L,g,o={}){const n=Math.max(4,Math.round((g.t1-g.t0)*(o.v||SPF)/(o.step||6)));
+  for(let i=0;i<=n;i++){const u=i/n,q=bez(g,u);L.puffs.push({x:q[0],y:q[1],tb:g.t0+u*(g.t1-g.t0),r:(o.r||7)+rnd()*2,ph:rnd()*TAU});}
+  L.t0=Math.min(L.t0,g.t0);L.t1=Math.max(L.t1,g.t1);}
+function drawLayers(T,mode){
+  const white=SPR[mode];
+  for(let pass=0;pass<2;pass++){
+    for(const L of LAY){if(T<L.t0||(pass===0&&!L.sh))continue;const aL=T>L.tEnd?Math.min(1,(T-L.tEnd)/L.fd):0;if(aL>=1)continue;
+      const sp=pass===0?SPR.sh:L.sp==='w'?white:SPR[L.sp];
+      const g=L.seg&&T>L.t1?Math.min(T-L.t1,60)/50:0,gA=1-.66*Math.min(g,1.15);
+      for(const p of L.puffs){if(p.tb>T)continue;const a=p.te&&T>p.te?Math.max(aL,Math.min(1,(T-p.te)/L.fd)):aL;if(a>=1)continue;let r=p.r*Math.min(1,.35+(T-p.tb)*1.7)*(1+a*1.3)*(1+.6*g);
+        let x=p.x+Math.sin(T*.6+p.ph)*1.2+a*a*45*L.kick+Math.cos(p.ph)*a*14+g*g*16+Math.sin(p.ph*3+T*.3)*g*6+Math.cos(p.ph)*g*5,
+          y=p.y+Math.cos(T*.5+p.ph)*1-a*22+Math.sin(p.ph)*a*10+Math.cos(p.ph*2+T*.25)*g*5-g*6+Math.sin(p.ph)*g*5;
+        ctx.globalAlpha=(pass===0?.2:1)*(1-a)*(1-a)*gA;
+        if(pass===0)ctx.drawImage(sp,x-r+3,y-r+4,2*r,2*r);else ctx.drawImage(sp,x-r,y-r,2*r,2*r);}}}
+  ctx.globalAlpha=1;
+  for(let i=LAY.length-1;i>=0;i--){const L=LAY[i];if(T>L.tEnd+L.fd){LAY.splice(i,1);if(L.seg){const A=SEGL[L.seg[0]][L.seg[1]],k=A.indexOf(L);if(k>=0)A.splice(k,1);}}}}
+
+/* planes: legs = bezier curves, straight lines and jumps (off screen) */
+const PL=[{col:'#d9342b',dk:'#8e1f19',tr:'r'},{col:'#f2c230',dk:'#a17d12',tr:'y'},{col:'#2f6fd6',dk:'#1b4590',tr:'b'},{col:'#3fae4a',dk:'#25702d',tr:'g'}];
+PL.forEach((P,i)=>{P.legs=[];P.free=0;P.x=P.ex=i%2?-150:950;P.y=P.ey=90+i*55;P.h=P.eh=i%2?0:PI;});
+function bez(g,u){const v=1-u,p0=g.p0,p1=g.p1,p2=g.p2,p3=g.p3;
+  return [v*v*v*p0[0]+3*v*v*u*p1[0]+3*v*u*u*p2[0]+u*u*u*p3[0],v*v*v*p0[1]+3*v*v*u*p1[1]+3*v*u*u*p2[1]+u*u*u*p3[1],
+    3*v*v*(p1[0]-p0[0])+6*v*u*(p2[0]-p1[0])+3*u*u*(p3[0]-p2[0]),3*v*v*(p1[1]-p0[1])+6*v*u*(p2[1]-p1[1])+3*u*u*(p3[1]-p2[1])];}
+function teleport(P,x,y,h,T){const t=Math.max(P.free,T);P.legs.push({type:'j',t0:t,t1:t,x,y,h});P.free=t;P.ex=x;P.ey=y;P.eh=h;}
+function flyTo(P,x,y,h,T,o={}){const t0=Math.max(P.free,T),x0=P.ex,y0=P.ey,h0=P.eh,d=Math.hypot(x-x0,y-y0),k=o.k??Math.max(70,d*.42+30);
+  const p0=[x0,y0],p1=[x0+Math.cos(h0)*k,y0+Math.sin(h0)*k],p2=[x-Math.cos(h)*k,y-Math.sin(h)*k],p3=[x,y];
+  const len=(d+Math.hypot(p1[0]-x0,p1[1]-y0)+Math.hypot(p2[0]-p1[0],p2[1]-p1[1])+Math.hypot(x-p2[0],y-p2[1]))/2;
+  const g={type:'c',t0,t1:t0+len/(o.v||SPF),p0,p1,p2,p3,h1:h};P.legs.push(g);P.free=g.t1;P.ex=x;P.ey=y;P.eh=h;return g;}
+function lineTo(P,x,y,T,o={}){const t0=Math.max(P.free,T),a=[P.ex,P.ey],b=[x,y],h=Math.atan2(y-a[1],x-a[0]);
+  const g={type:'l',t0,t1:t0+Math.hypot(x-a[0],y-a[1])/(o.v||SPW),a,b,h};P.legs.push(g);P.free=g.t1;P.ex=x;P.ey=y;P.eh=h;return g;}
+function pst(P,T){
+  while(P.legs.length&&T>=P.legs[0].t1&&(P.legs.length>1||P.legs[0].type!=='c'||T>=P.legs[0].t1)){const g=P.legs.shift();
+    if(g.type==='j'){P.x=g.x;P.y=g.y;P.h=g.h;}else if(g.type==='l'){P.x=g.b[0];P.y=g.b[1];P.h=g.h;}else{P.x=g.p3[0];P.y=g.p3[1];P.h=g.h1;}}
+  const g=P.legs[0];if(!g||T<g.t0)return {x:P.x,y:P.y,h:P.h};
+  const u=clamp((T-g.t0)/(g.t1-g.t0||1),0,1);
+  if(g.type==='l')return {x:g.a[0]+(g.b[0]-g.a[0])*u,y:g.a[1]+(g.b[1]-g.a[1])*u,h:g.h,fly:true};
+  if(g.type==='j')return {x:g.x,y:g.y,h:g.h};
+  const q=bez(g,u);return {x:q[0],y:q[1],h:Math.hypot(q[2],q[3])>1e-3?Math.atan2(q[3],q[2]):g.h1,fly:true};}
+
+/* writing */
+function writeSeg(P,d,s,T,o={}){
+  let[x0,y0,x1,y1]=seg(d,s),a=[x0,y0],b=[x1,y1];
+  if(Math.hypot(b[0]-P.ex,b[1]-P.ey)<Math.hypot(a[0]-P.ex,a[1]-P.ey))[a,b]=[b,a];
+  const h=Math.atan2(b[1]-a[1],b[0]-a[0]);
+  flyTo(P,a[0],a[1],h,T);
+  const g=lineTo(P,b[0],b[1],T);
+  const L=mkLayer('w',2.6,true);addLine(L,a,b,g.t0,g.t1,{sputter:o.sputter});L.seg=[d,s];
+  if(!o.sputter)for(const Q of SEGL[d][s])Q.tEnd=Math.min(Q.tEnd,g.t1);
+  SEGL[d][s].push(L);
+  sfx('buzz',g.t0-.7-NOWT,{dur:1.6});sfx('hiss',g.t0-NOWT,{dur:g.t1-g.t0});
+  if(o.sputter){sfx('sputter',g.t0+.05-NOWT);
+    const n=[Math.sin(h),-Math.cos(h)],m=[(a[0]+b[0])/2+n[0]*95,(a[1]+b[1])/2+n[1]*95];
+    flyTo(P,m[0],m[1],h+PI,0);flyTo(P,a[0],a[1],h,0);
+    const g2=lineTo(P,b[0],b[1],0),L2=mkLayer('w',2.6,true);addLine(L2,a,b,g2.t0,g2.t1);L2.seg=[d,s];
+    for(const Q of SEGL[d][s])Q.tEnd=Math.min(Q.tEnd,g2.t1);SEGL[d][s].push(L2);
+    sfx('hiss',g2.t0-NOWT,{dur:g2.t1-g2.t0});}
+  return g;}
+function writeDigit(P,d,ss,T){let rest=[...ss];
+  while(rest.length){let bi=0,bd=1e9;rest.forEach((s,i)=>{const q=seg(d,s),dd=Math.min(Math.hypot(q[0]-P.ex,q[1]-P.ey),Math.hypot(q[2]-P.ex,q[3]-P.ey));if(dd<bd){bd=dd;bi=i;}});
+    const s=rest.splice(bi,1)[0],o={};if(lateSmoke){o.sputter=1;lateSmoke=false;}writeSeg(P,d,s,T,o);}}
+function exitP(P,T=0){const c=Math.cos(P.eh),side=Math.abs(c)>.35?Math.sign(c):(P.ex<400?-1:1);
+  flyTo(P,side<0?-150:950,clamp(P.ey+Math.sin(P.eh)*120,30,330),side<0?PI:0,T);}
+function colonPass(P,T){flyTo(P,400,600,-PI/2,T);const g=lineTo(P,400,-110,T,{v:SPF});
+  for(const s of[0,1]){const y=seg(4,s)[1],tb=g.t0+(600-y)/710*(g.t1-g.t0),L=mkLayer('w',2.6,true);
+    for(let i=0;i<7;i++){const an=i/6*TAU,r=i?7:0;L.puffs.push({x:400+Math.cos(an)*r,y:y+Math.sin(an)*r,tb:tb+(i?.04:0),r:10+rnd()*2,ph:rnd()*TAU});}
+    L.t0=tb;L.t1=tb+.05;L.seg=[4,s];for(const Q of SEGL[4][s])Q.tEnd=Math.min(Q.tEnd,L.t1);SEGL[4][s].push(L);}
+  sfx('buzz',g.t0-.5-NOWT,{dur:1.6});sfx('puff',g.t0+(600-seg(4,1)[1])/710*(g.t1-g.t0)-NOWT);sfx('puff',g.t0+(600-seg(4,0)[1])/710*(g.t1-g.t0)-NOWT);}
+function pickPlane(d,T,used){let best=PL[0],bc=1e9;
+  for(const P of PL){const c=Math.round((Math.max(P.free,T)-T)/.4)*1000+Math.hypot(XS[d]+60-P.ex,180-P.ey)*.3+(used.has(P)?800:0)+rnd()*60;if(c<bc){bc=c;best=P;}}
+  return best;}
+let lateSmoke=false;
+/* smoke fades: the stalest digit (or the colon) is rewritten after 35-45 s; sometimes by the jet */
+const REN=[0,1,2,3,4].map(()=>35+rnd()*10),RLAST=[0,0,0,0,0];let nextRC=0;
+function renewCheck(T,force){if(!force){if(T<nextRC)return false;nextRC=T+.5;}
+  if(RM||!shown.trim()||(INC&&INC.type==='hour'))return false;
+  const sec=vnow().getSeconds();let best=null;
+  for(let d=0;d<5;d++){if(force?d===4:T<RLAST[d]+6)continue;let stale=Infinity;const ss=[];
+    for(let s=0;s<(d===4?2:7);s++){if(d<4&&!ON[d][s])continue;let fr=-Infinity;
+      for(const Q of SEGL[d][s])if(Q.tEnd===Infinity)fr=Math.max(fr,Q.t1);
+      if(fr===-Infinity)continue;ss.push(s);stale=Math.min(stale,fr);}
+    if(!ss.length)continue;
+    if(force){if(!best||stale<best.stale)best={d,ss,stale};continue;}
+    if(T-stale<REN[d]||(d===3&&sec>=50))continue;
+    best={d,ss,stale};break;}
+  if(!best)return false;const{d,ss}=best;RLAST[d]=T;REN[d]=35+rnd()*10;
+  if(d<4&&(force||(JW.free<T&&!JET&&rnd()<.25))){jetWrite(d,ss,T);return true;}
+  const P=pickPlane(d===4?1:d,T,new Set());
+  if(d===4)colonPass(P,T);else writeDigit(P,d,ss,T);
+  exitP(P);return true;}
+/* the jet writes each segment in one straight high-speed pass across the screen */
+const JW={legs:[],free:0,x:-400,y:-400,h:0,ex:-400,ey:-400,eh:0};
+function jetWrite(d,ss,T){let t=Math.max(JW.free,T);
+  for(const s of ss){const[x0,y0,x1,y1]=seg(d,s),hz=y0===y1;let a=[x0,y0],b=[x1,y1];if(rnd()<.5)[a,b]=[b,a];
+    const ux=Math.sign(b[0]-a[0]),uy=Math.sign(b[1]-a[1]);
+    const st=hz?[ux>0?-160:960,a[1]]:[a[0],uy>0?-200:640],en=hz?[ux>0?960:-160,a[1]]:[a[0],uy>0?640:-200];
+    teleport(JW,st[0],st[1],Math.atan2(uy,ux),t);
+    const g=lineTo(JW,en[0],en[1],t,{v:900}),tA=g.t0+Math.hypot(a[0]-st[0],a[1]-st[1])/900,tB=g.t0+Math.hypot(b[0]-st[0],b[1]-st[1])/900;
+    const L=mkLayer('w',2.6,true);addLine(L,a,b,tA,tB,{r:11,jit:1.5});L.seg=[d,s];
+    for(const Q of SEGL[d][s])Q.tEnd=Math.min(Q.tEnd,tB);SEGL[d][s].push(L);
+    sfx('jetw',g.t0+.15-NOWT);t=g.t1+.5;}}
+function setDigits(str,T){const adds=new Map();
+  for(let d=0;d<4;d++){if(str[d]===shown[d])continue;const nw=DIG[str[d]]||'';
+    for(let s=0;s<7;s++){const w=nw.includes(SN[s]);
+      if(ON[d][s]&&!w){for(const Q of SEGL[d][s])Q.tEnd=Math.min(Q.tEnd,Math.max(T,Q.t1));ON[d][s]=0;}
+      else if(!ON[d][s]&&w){if(!adds.has(d))adds.set(d,[]);adds.get(d).push(s);ON[d][s]=1;}}}
+  const used=new Set();
+  let jetUsed=false;
+  for(const[d,ss]of adds){if(!jetUsed&&!lateSmoke&&JW.free<T&&!JET&&rnd()<.2){jetUsed=true;jetWrite(d,ss,T);continue;}
+    const P=pickPlane(d,T,used);used.add(P);writeDigit(P,d,ss,T);}
+  for(const P of used)exitP(P);}
+function formation(str,T){
+  const ord=[[PL[1],0,-1],[PL[3],1,-1],[PL[2],2,1],[PL[0],3,1]];
+  for(const[P,d,side]of ord){teleport(P,side<0?-150:950,60+d*70,side<0?0:PI,T);
+    const nw=DIG[str[d]]||'',ss=[];for(let s=0;s<7;s++){const w=nw.includes(SN[s]);ON[d][s]=w?1:0;if(w)ss.push(s);}
+    writeDigit(P,d,ss,T);if(d===0)colonPass(P,T);exitP(P);}}
+function finale(T){const t=Math.max(T,...PL.map(P=>P.free))+.4;
+  PL.forEach((P,i)=>{teleport(P,-150-i*50,366+i*13,0,t);const g=lineTo(P,1100-i*50,366+i*13,t,{v:SPF*.85});
+    const L=mkLayer(P.tr,1.6,false);addLine(L,[-150-i*50,366+i*13],[1100-i*50,366+i*13],g.t0,g.t1,{step:6,r:6.5,jit:2});L.tEnd=g.t1+.6;});
+  sfx('buzz',t+.2-NOWT,{dur:2.6,f:130});sfx('buzz',t+.35-NOWT,{dur:2.4,f:105});return Math.max(...PL.map(P=>P.free));}
+
+/* full hour: dogfight, then the squadron writes the new hour */
+let DF=null;
+function hourShow(str,T){
+  const C=PL[2],R=PL[0],Ts=Math.max(T,C.free,R.free);
+  for(const L of LAY)if(L.seg){const cx=(L.puffs[0]?.x+L.puffs[L.puffs.length-1]?.x)/2||400;L.tEnd=Math.min(L.tEnd,Ts+.5+cx/800*3);}
+  for(let d=0;d<4;d++)ON[d].fill(0);
+  const path=[[170,150,-.3],[400,275,0],[485,190,-PI/2,47],[400,105,PI,47],[315,190,PI/2,47],[400,275,0,47],[620,130,-.6],[950,210,.2]];
+  teleport(C,-150,250,0,Ts);teleport(R,-150,250,0,Ts+.6);
+  const gs=path.map(w=>flyTo(C,w[0],w[1],w[2],0,{k:w[3],v:400}));for(const w of path)flyTo(R,w[0],w[1],w[2],0,{k:w[3],v:400});
+  const tA=gs[1].t1,tL=gs[5].t1;
+  DF={C,R,guns:[[tA-.15,tA+.4],[tA+1.1,tA+1.7]],hit:[tA+1.75,tA+3.1],end:R.free};
+  sfx('buzz',Ts-NOWT,{dur:3,f:125});sfx('buzz',Ts+.6-NOWT,{dur:3,f:98});
+  for(const[a]of DF.guns)sfx('guns',a-NOWT);sfx('cough',DF.hit[0]-NOWT);
+  formation(str,tL+.9);
+  return finale(0);}
+
+/* incidents */
+let INC=null,nextInc=0,JET=null,BAL=null,nextFly=0;
+function startInc(type,T){
+  if(type==='rauch'){lateSmoke=true;return true;}
+  if(type==='ballon'){if(BAL||RM)return false;const dir=rnd()<.5?1:-1;BAL={t0:T,dir,y:70+rnd()*60,dur:20};
+    for(let t=.5;t<20;t+=3.5)sfx('fwoosh',T+t-NOWT);return true;}
+  if(INC||RM||!shown.trim())return false;
+  if(type==='jet'){const y=(rnd()<.5?75:235)+rnd()*50,dir=rnd()<.5?1:-1;JET={t0:T,y,dir};const hit=new Map();
+    for(let d=0;d<4;d++)for(let s=0;s<7;s++){if(!ON[d][s])continue;const[x0,y0,x1,y1]=seg(d,s);
+      const yes=y0===y1?Math.abs(y0-y)<34:(y>Math.min(y0,y1)-12&&y<Math.max(y0,y1)+12);if(!yes)continue;
+      const cx=(x0+x1)/2,tp=T+(dir>0?cx+150:950-cx)/1100;
+      for(const Q of SEGL[d][s]){Q.fd=1.3;Q.kick=dir*1.6;for(const p of Q.puffs)if(Math.abs(p.y-y)<26)p.te=tp;}
+      if(!hit.has(d))hit.set(d,[]);hit.get(d).push(s);}
+    sfx('jet',T+.1-NOWT);
+    const used=new Set();for(const[d,ss]of hit){const P=pickPlane(d,T+1.3,used);used.add(P);writeDigit(P,d,ss,T+1.3);}
+    for(const P of used)exitP(P);
+    INC={type,end:Math.max(T+2,...[...used].map(P=>P.free))};return true;}
+  if(type==='angeber'){const P=PL.find(P=>P.free<=T);if(!P)return false;
+    teleport(P,-150,402,0,T);flyTo(P,300,402,0,T,{v:380});
+    const L=mkLayer(P.tr,1.6,false),q=[[330,372,-PI/2],[300,342,PI],[270,372,PI/2],[300,402,0]];
+    for(const w of q){const g=flyTo(P,w[0],w[1],w[2],0,{k:17,v:260});addCurve(L,g,{v:260,step:4,r:6});}
+    L.tEnd=P.free+1.4;flyTo(P,560,396,0,0,{v:380});flyTo(P,950,380,0,0);
+    sfx('buzz',T+.3-NOWT,{dur:3.4,f:120});sfx('hiss',T+1-NOWT,{dur:1.6});
+    INC={type,end:P.free};return true;}
+  return false;}
+function incSchedule(T){
+  if(opt.inc==='off'||RM){nextInc=0;return;}
+  if(!nextInc){nextInc=T+(opt.inc==='often'?14+rnd()*14:1800+rnd()*3600);return;}
+  if(T>nextInc&&!INC){nextInc=0;startInc(['jet','rauch','ballon','angeber'][rnd()*4|0],T);}}
+function idleFly(T){if(RM||INC||T<nextFly)return;if(nextFly){const P=PL.find(P=>P.free<T-2);
+    if(P){const side=rnd()<.5?-1:1,y=384+rnd()*24;teleport(P,side<0?-150:950,y,side<0?0:PI,T);lineTo(P,side<0?950:-150,y+(rnd()-.5)*20,T,{v:SPF*.8});sfx('buzz',T+.4-NOWT,{dur:2.2,f:110});}}
+  nextFly=T+22+rnd()*20;}
+
+/* background: sky by time of day, ground in front */
+const bgc=document.createElement('canvas');bgc.width=W*2;bgc.height=(H+120)*2;
+const gnd=document.createElement('canvas');gnd.width=W*2;gnd.height=140*2;
+let bgMode='';
+const SKY={mor:['#5e8fd6','#ffd2a6'],day:['#2f80d8','#a8d6ff'],eve:['#3f4597','#ff9a6a'],nig:['#060d24','#22396e']};
+function skyMode(){const h=vnow().getHours();return h>=6&&h<8?'mor':h>=8&&h<17?'day':h>=17&&h<20?'eve':'nig';}
+function paintBg(m){bgMode=m;let r2=5;const Rn=()=>(r2=r2*16807%2147483647)/2147483647;
+  const b=bgc.getContext('2d');b.setTransform(2,0,0,2,0,240);
+  const g=b.createLinearGradient(0,-120,0,H);g.addColorStop(0,SKY[m][0]);g.addColorStop(1,SKY[m][1]);b.fillStyle=g;b.fillRect(0,-120,W,H+120);
+  if(m==='nig'){for(let i=0;i<90;i++){b.globalAlpha=.3+Rn()*.7;b.fillStyle='#fff';const s=Rn()<.15?2:1.2;b.fillRect(Rn()*W,-120+Rn()*480,s,s);}b.globalAlpha=1;
+    const mg=b.createRadialGradient(700,400,5,700,400,70);mg.addColorStop(0,'rgba(220,230,255,.35)');mg.addColorStop(1,'rgba(220,230,255,0)');b.fillStyle=mg;b.fillRect(600,300,200,200);
+    b.fillStyle='#f2f0dc';b.beginPath();b.arc(700,400,17,0,TAU);b.fill();b.fillStyle=SKY.nig[1];b.beginPath();b.arc(708,395,15,0,TAU);b.fill();}
+  if(m==='mor'||m==='eve'){const x=m==='mor'?120:680,sg=b.createRadialGradient(x,440,10,x,440,190);sg.addColorStop(0,'rgba(255,220,150,.75)');sg.addColorStop(1,'rgba(255,200,140,0)');
+    b.fillStyle=sg;b.fillRect(x-200,250,400,230);b.fillStyle=m==='mor'?'#ffe3a0':'#ffb86b';b.beginPath();b.arc(x,442,40,0,TAU);b.fill();}
+  if(m==='day'){const sg=b.createRadialGradient(80,-60,8,80,-60,120);sg.addColorStop(0,'rgba(255,250,210,.9)');sg.addColorStop(1,'rgba(255,250,210,0)');b.fillStyle=sg;b.fillRect(-40,-180,240,240);
+    b.fillStyle='#fff7d2';b.beginPath();b.arc(80,-60,26,0,TAU);b.fill();}
+  const c=gnd.getContext('2d');c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,W,140);
+  const hc={mor:['#6c9f57','#4d8340'],day:['#5da545','#3f8a32'],eve:['#466d40','#30542e'],nig:['#1b3025','#13241b']}[m];
+  c.fillStyle=hc[0];c.beginPath();c.moveTo(0,140);for(let x=0;x<=W;x+=10)c.lineTo(x,38+Math.sin(x*.011)*9+Math.sin(x*.027+1)*5);c.lineTo(W,140);c.fill();
+  c.fillStyle=hc[1];c.beginPath();c.moveTo(0,140);for(let x=0;x<=W;x+=10)c.lineTo(x,58+Math.sin(x*.017+2)*6);c.lineTo(W,140);c.fill();
+  c.fillStyle=m==='nig'?'#2a2d33':'#6f7378';c.fillRect(440,82,320,10);c.fillStyle=m==='nig'?'#8a8f6a':'#e8e2c8';for(let x=450;x<750;x+=26)c.fillRect(x,86,14,2);
+  c.fillStyle=m==='nig'?'#3a2222':'#8d3a2c';c.beginPath();c.moveTo(574,64);c.quadraticCurveTo(612,34,650,64);c.fill();c.fillStyle=m==='nig'?'#2a2a30':'#c9c2b2';c.fillRect(578,62,68,22);
+  c.fillStyle=m==='nig'?'#111':'#3b3b40';c.fillRect(596,68,32,16);
+  if(m==='nig'){c.fillStyle='#ffd46a';c.fillRect(600,70,24,3);}
+  c.fillStyle='#6a6a70';c.fillRect(717,30,2.5,54);}
+function windsock(T){const x=719,y=424,f=Math.sin(T*3)*2;ctx.save();ctx.translate(x,y);
+  for(let i=0;i<4;i++){ctx.fillStyle=i%2?'#ffffff':'#ff6a1f';ctx.beginPath();const a=i*8,b2=a+8;
+    ctx.moveTo(a,-5+i*.9+f*i*.2);ctx.lineTo(b2,-4.2+i*.9+f*(i+1)*.2);ctx.lineTo(b2,4.2-i*.9+f*(i+1)*.2);ctx.lineTo(a,5-i*.9+f*i*.2);ctx.fill();}ctx.restore();}
+const CL=[{x:120,y:-40,s:1},{x:520,y:-10,s:.8},{x:300,y:378,s:.9},{x:690,y:400,s:.7}];
+function clouds(T,dt,m){const tint={mor:'rgba(255,236,225,',day:'rgba(255,255,255,',eve:'rgba(255,190,190,',nig:'rgba(120,135,170,'}[m];
+  for(const c of CL){c.x+=dt*6*c.s;if(c.x>W+120)c.x=-120;ctx.fillStyle=tint+(m==='nig'?.25:.45)+')';ctx.beginPath();
+    for(const[ox,oy,r]of[[-34,6,20],[-12,-4,26],[14,-2,24],[36,6,18],[0,10,22]]){const x=c.x+ox*c.s,y=c.y+oy*c.s;ctx.moveTo(x+r*c.s,y);ctx.arc(x,y,r*c.s,0,TAU);}
+    ctx.fill();}}
+
+/* drawing */
+function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();}
+function ln(a,b,c,d){ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.stroke();}
+function C(x,y,r){ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();}
+function drawPlane(P,st,T,wob){ctx.save();ctx.translate(st.x,st.y);ctx.rotate(st.h+(wob?Math.sin(T*26)*.18:0));if(Math.cos(st.h)<0)ctx.scale(1,-1);ctx.scale(1.3,1.3);
+  ctx.lineCap='round';
+  ctx.fillStyle=P.dk;rr(-3,4,17,3.6,1.6);
+  ctx.strokeStyle='#2b2118';ctx.lineWidth=1.3;ln(2,8,0,12.5);ln(8,8,9,12.5);ctx.fillStyle='#1c1c1c';C(0,13,2.6);C(9,13,2.6);
+  ctx.fillStyle=P.dk;ctx.beginPath();ctx.moveTo(-22,-2);ctx.lineTo(-29,-12);ctx.lineTo(-24,-12);ctx.lineTo(-16,-3);ctx.closePath();ctx.fill();
+  ctx.fillStyle=P.col;rr(-24,-4.5,42,9,4.5);ctx.fillStyle='rgba(255,255,255,.85)';ctx.fillRect(-12,-1,14,2);
+  ctx.fillStyle=P.dk;rr(-30,-1.5,10,3,1.5);
+  ctx.fillStyle='#4a4d52';rr(14,-5,6,10,2.5);
+  ctx.fillStyle='#6b4423';C(-3,-6.5,3.4);ctx.fillStyle='#9fd3ff';rr(-1.5,-8.5,3.2,2.4,1);
+  ctx.strokeStyle='#fff';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-5,-5);ctx.quadraticCurveTo(-10,-6+Math.sin(T*20)*2,-15,-5+Math.sin(T*20+1)*2.5);ctx.stroke();
+  ctx.strokeStyle='#2b2118';ctx.lineWidth=1.3;ln(-1,-10,0,4);ln(10,-10,11,4);
+  ctx.fillStyle=P.col;rr(-7,-14,22,4.2,2);ctx.fillStyle='rgba(255,255,255,.35)';ctx.fillRect(-5,-13.5,18,1.2);
+  ctx.fillStyle='rgba(225,225,225,.5)';ctx.beginPath();ctx.ellipse(21.5,0,1.6,11,0,0,TAU);ctx.fill();ctx.fillStyle='#333';C(21,0,1.8);
+  ctx.restore();}
+function drawJet(T){if(!JET)return;const x=JET.dir>0?-150+(T-JET.t0)*1100:950-(T-JET.t0)*1100;if(x<-200||x>1000){if(T-JET.t0>2)JET=null;return;}
+  jetBody(x,JET.y,JET.dir>0?0:PI);
+  ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=1.2;for(let i=0;i<4;i++){const yy=JET.y-8+i*5,xx=x-JET.dir*(70+i*30);ln(xx,yy,xx-JET.dir*120,yy);}}
+function jetBody(x,y,h){
+  ctx.save();ctx.translate(x,y);ctx.rotate(h);if(Math.cos(h)<-1e-6)ctx.scale(1,-1);ctx.scale(1.2,1.2);
+  const fl=ctx.createLinearGradient(-60,0,-34,0);fl.addColorStop(0,'rgba(255,120,30,0)');fl.addColorStop(1,'rgba(255,210,90,.95)');ctx.fillStyle=fl;
+  ctx.beginPath();ctx.moveTo(-34,-3);ctx.lineTo(-62+Math.random()*6,0);ctx.lineTo(-34,3);ctx.fill();
+  ctx.fillStyle='#7b8590';ctx.beginPath();ctx.moveTo(-34,-4);ctx.lineTo(26,-4);ctx.quadraticCurveTo(40,-2,44,0);ctx.quadraticCurveTo(40,2,26,4);ctx.lineTo(-34,4);ctx.fill();
+  ctx.fillStyle='#5d6670';ctx.beginPath();ctx.moveTo(-6,2);ctx.lineTo(-22,13);ctx.lineTo(-14,13);ctx.lineTo(8,3);ctx.fill();
+  ctx.beginPath();ctx.moveTo(-26,-3);ctx.lineTo(-36,-16);ctx.lineTo(-30,-16);ctx.lineTo(-18,-3);ctx.fill();
+  ctx.fillStyle='#2b3a4c';ctx.beginPath();ctx.ellipse(18,-4.5,9,3.2,0,PI,0);ctx.fill();
+  ctx.restore();}
+function drawBalloon(T){if(!BAL)return;const u=(T-BAL.t0)/BAL.dur;if(u>1){BAL=null;return;}if(u<0)return;
+  const x=BAL.dir>0?-60+u*920:860-u*920,y=BAL.y+Math.sin(T*.7)*4;ctx.save();ctx.translate(x,y);ctx.scale(.7,.7);
+  const cols=['#e8453c','#ffd23a','#e8453c','#2f6fd6','#ffd23a','#e8453c'];
+  for(let i=0;i<6;i++){ctx.fillStyle=cols[i];ctx.beginPath();const a0=-PI/2-PI/2+i*PI/6,a1=a0+PI/6;ctx.moveTo(0,22);ctx.lineTo(Math.cos(a0)*30,Math.sin(a0)*30-4);ctx.arc(0,-4,30,a0,a1);ctx.closePath();ctx.fill();}
+  ctx.strokeStyle='#5a4630';ctx.lineWidth=1;ln(-8,22,-6,34);ln(8,22,6,34);ctx.fillStyle='#8a6a40';rr(-7,33,14,9,2);
+  const fl=((T-BAL.t0-.5+7)%3.5)<.7;if(fl){ctx.fillStyle='rgba(255,180,60,.9)';ctx.beginPath();ctx.moveTo(-3,30);ctx.lineTo(0,18);ctx.lineTo(3,30);ctx.fill();}
+  ctx.restore();}
+const TR=[],FXP=[];
+function fx(T,dt){
+  if(DF){const sR=pst(DF.R,T),sC=pst(DF.C,T);
+    for(const[a,b]of DF.guns)if(T>=a&&T<b&&Math.random()<.6)TR.push({x:sR.x+Math.cos(sR.h)*30,y:sR.y+Math.sin(sR.h)*30,vx:Math.cos(sR.h)*1000,vy:Math.sin(sR.h)*1000,t0:T});
+    if(T>=DF.hit[0]&&T<DF.hit[1]&&Math.random()<.5)FXP.push({x:sC.x-Math.cos(sC.h)*20,y:sC.y-Math.sin(sC.h)*20,t0:T,life:1.5,r:7});
+    if(T>DF.end+1)DF=null;}
+  ctx.strokeStyle='#ffe26a';ctx.lineWidth=2.4;ctx.lineCap='round';
+  for(const t of TR){const k=T-t.t0;if(k>.35)continue;t.x+=t.vx*dt;t.y+=t.vy*dt;ln(t.x,t.y,t.x-t.vx*.018,t.y-t.vy*.018);}
+  for(let i=TR.length-1;i>=0;i--)if(T-TR[i].t0>.35)TR.splice(i,1);
+  for(const p of FXP){const k=(T-p.t0)/p.life;if(k>1)continue;const r=p.r*(1+k*2.2);ctx.globalAlpha=.85*(1-k);ctx.drawImage(SPR.dark,p.x-r,p.y-r-k*20,2*r,2*r);}
+  ctx.globalAlpha=1;for(let i=FXP.length-1;i>=0;i--)if(T-FXP[i].t0>FXP[i].life)FXP.splice(i,1);}
+
+/* sound */
+let AC=null,MS=null,NB=null;
+function audioInit(){const A=window.AudioContext||window.webkitAudioContext;if(!A)return Promise.resolve();
+  try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
+  if(!AC){AC=new A();MS=AC.createGain();MS.gain.value=.55;MS.connect(AC.destination);
+    NB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}
+  return AC.resume();}
+function sfx(k,w=0,a){if(!opt.snd||!AC||AC.state!=='running')return;const t=AC.currentTime+Math.max(0,w);
+  const f={buzz,hiss,jet:jetS,jetw:t=>jetS(t,{g:.28}),guns,cough,fwoosh,sputter,puff}[k];if(f)f(t,a||{});}
+function env(g,t,pk,at,de){g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(pk,t+at);g.gain.exponentialRampToValueAtTime(.0001,t+at+de);}
+function noise(t,dur){const n=AC.createBufferSource();n.buffer=NB;n.loop=true;n.start(t);n.stop(t+dur+.1);return n;}
+function filt(type,f,q){const b=AC.createBiquadFilter();b.type=type;b.frequency.value=f;if(q)b.Q.value=q;return b;}
+function buzz(t,{dur=1.5,f=115}){const o=AC.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(f*1.12,t);o.frequency.linearRampToValueAtTime(f*.86,t+dur);
+  const lfo=AC.createOscillator();lfo.frequency.value=24;const lg=AC.createGain();lg.gain.value=.5;lfo.connect(lg);
+  const chop=AC.createGain();chop.gain.value=.5;lg.connect(chop.gain);const lp=filt('lowpass',850),g=AC.createGain();
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.1,t+dur*.4);g.gain.linearRampToValueAtTime(.0001,t+dur);
+  o.connect(lp);lp.connect(chop);chop.connect(g);g.connect(MS);o.start(t);o.stop(t+dur+.05);lfo.start(t);lfo.stop(t+dur+.05);}
+function hiss(t,{dur=.5}){const n=noise(t,dur),hp=filt('highpass',3200),g=AC.createGain();
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.04,t+.05);g.gain.setValueAtTime(.04,t+Math.max(.06,dur-.05));g.gain.linearRampToValueAtTime(.0001,t+dur+.1);
+  n.connect(hp);hp.connect(g);g.connect(MS);}
+function jetS(t,{g:pk=.5}={}){const n=noise(t,1.8),bp=filt('bandpass',400,.8),g=AC.createGain();bp.frequency.setValueAtTime(350,t);bp.frequency.exponentialRampToValueAtTime(2600,t+.55);bp.frequency.exponentialRampToValueAtTime(260,t+1.7);
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(pk,t+.5);g.gain.exponentialRampToValueAtTime(.0001,t+1.8);n.connect(bp);bp.connect(g);g.connect(MS);}
+function guns(t){for(let i=0;i<7;i++){const s=t+i*.075,n=noise(s,.04),bp=filt('bandpass',1700,1.2),g=AC.createGain();env(g,s,.22,.002,.05);n.connect(bp);bp.connect(g);g.connect(MS);}}
+function cough(t){for(let i=0;i<4;i++){const s=t+i*.24+Math.random()*.05,n=noise(s,.14),lp=filt('lowpass',420),g=AC.createGain();env(g,s,.35,.01,.13);n.connect(lp);lp.connect(g);g.connect(MS);}}
+function fwoosh(t){const n=noise(t,1),lp=filt('lowpass',650),g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.12,t+.25);g.gain.linearRampToValueAtTime(.0001,t+.9);n.connect(lp);lp.connect(g);g.connect(MS);}
+function sputter(t){for(let i=0;i<6;i++){const s=t+i*.09+Math.random()*.04,n=noise(s,.05),bp=filt('bandpass',900),g=AC.createGain();env(g,s,.18,.004,.05);n.connect(bp);bp.connect(g);g.connect(MS);}}
+function puff(t){const n=noise(t,.2),lp=filt('lowpass',900),g=AC.createGain();env(g,t,.14,.01,.18);n.connect(lp);lp.connect(g);g.connect(MS);}
+
+/* time */
+const opt={sp:0,h12:false,lead:true,real:false,disp:'d35',inc:'often',snd:false};
+try{Object.assign(opt,JSON.parse(localStorage.getItem('kunstfluguhr1')||'{}'));}catch(e){}
+const save=()=>{try{localStorage.setItem('kunstfluguhr1',JSON.stringify(opt));}catch(e){}};
+let spd=0,fs=0,fv=0,off=0;
+function vnow(){const r=Date.now();return new Date(spd?fv+Math.floor((r-fs)/1000/spd)*60000+off:r+off);}
+function setSpeed(s){const d=vnow();fv=d.getTime()-d.getSeconds()*1000-d.getMilliseconds();fs=Date.now();spd=s;off=0;}
+function timeStr(){const d=vnow();let h=d.getHours();if(opt.h12)h=h%12||12;const n=d.getMinutes();
+  return (h<10?(opt.lead?'0':' '):''+(h/10|0))+h%10+(n/10|0)+n%10;}
+let shown='    ',startT=null,NOWT=0;
+function update(T){
+  if(startT===null)startT=T+.4;
+  if(T<startT)return;
+  const s=timeStr();if(s===shown)return;
+  const hr=shown!=='    '&&s.slice(0,2)!==shown.slice(0,2)&&s.slice(2)==='00';
+  if(shown==='    ')formation(s,T);else if(hr&&!RM)INC={type:'hour',end:hourShow(s,T)};else setDigits(s,T);
+  shown=s;
+  cv.setAttribute('aria-label',(window.LANG==='de'?'Air Show Clock zeigt ':'Air Show Clock showing ')+s.trim().replace(/^(\d{1,2})(\d\d)$/,'$1:$2'));
+}
+
+let last=0;
+function frame(ms){
+  const T=ms/1000,dt=Math.min(.05,Math.max(0,T-last));last=T;NOWT=T;
+  update(T);
+  if(INC&&T>INC.end)INC=null;
+  incSchedule(T);idleFly(T);renewCheck(T);
+  const m=skyMode();if(m!==bgMode)paintBg(m);
+  ctx.setTransform(K*S,0,0,K*S,0,0);ctx.translate(0,DY);
+  ctx.drawImage(bgc,0,-120,W,H+120);
+  drawBalloon(T);
+  clouds(T,dt,m);
+  drawLayers(T,m==='mor'?'day':m);
+  fx(T,dt);
+  for(const P of PL){const st=pst(P,T);if(st.x<-90||st.x>890||st.y<-DY-70||st.y>560)continue;
+    if(!P.legs.length&&T>P.free+.3)exitP(P,T); /* safety: never park a plane in view */
+    drawPlane(P,st,T,DF&&P===DF.C&&T>=DF.hit[0]&&T<DF.hit[1]);}
+  drawJet(T);
+  {const st=pst(JW,T);if(st.fly&&st.x>-120&&st.x<920&&st.y>-DY-80&&st.y<560)jetBody(st.x,st.y,st.h);}
+  ctx.drawImage(gnd,0,H-140+50,W,140);
+  windsock(T);
+  requestAnimationFrame(frame);
+}
+
+/* controls */
+const dev=document.getElementById('dev');
+const applyReal=()=>dev.classList.toggle('real',!!opt.real);
+const DISP={
+  d35:{w:480,h:320,mm:'74mm',cap:'JC3248W535 · 3.5″ IPS · 480 × 320 pixels'},
+  d7:{w:800,h:480,mm:'154.2mm',cap:'Bigger screen for later, e.g. 7″ · 800 × 480 pixels'}};
+function setDisp(id){const d=DISP[id]||DISP.d35;
+  S=d.w/W;DY=d.h/S-H;cv.width=d.w*K;cv.height=d.h*K;
+  dev.style.setProperty('--ar',d.w+'/'+d.h);dev.style.setProperty('--mm',d.mm);
+  dev.classList.toggle('px',d.w<800);document.getElementById('cap').textContent=d.cap;}
+document.querySelectorAll('input[name=dp]').forEach(r=>{r.checked=r.value===opt.disp;
+  r.addEventListener('change',()=>{opt.disp=r.value;setDisp(opt.disp);save();});});
+setDisp(opt.disp);
+for(const id of['h12','lead','real']){const el=document.getElementById(id);el.checked=!!opt[id];
+  el.addEventListener('change',()=>{opt[id]=el.checked;save();applyReal();});}
+const sndEl=document.getElementById('snd');sndEl.checked=!!opt.snd;
+sndEl.addEventListener('change',()=>{opt.snd=sndEl.checked;save();if(opt.snd)audioInit().then(()=>sfx('buzz',0,{dur:1.2}));});
+if(opt.snd){const E=['pointerdown','pointerup','touchend','click','keydown'],f=()=>{audioInit().then(()=>{if(AC&&AC.state==='running')E.forEach(e=>removeEventListener(e,f,true));}).catch(()=>{});};E.forEach(e=>addEventListener(e,f,true));}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&opt.snd&&AC&&AC.state!=='running')AC.resume().catch(()=>{});});
+document.querySelectorAll('input[name=sp]').forEach(r=>{r.checked=+r.value===opt.sp;
+  r.addEventListener('change',()=>{opt.sp=+r.value;setSpeed(opt.sp);save();});});
+document.getElementById('plus').addEventListener('click',()=>{off+=60000;});
+document.getElementById('hour').addEventListener('click',()=>{
+  const d=vnow();const t=new Date(d);t.setMinutes(59,0,0);off+=t-d;
+  setTimeout(()=>{const e=vnow();if(e.getMinutes()===59)off+=60000-(e.getSeconds()*1000+e.getMilliseconds());},3200);
+});
+document.querySelectorAll('input[name=ic]').forEach(r=>{r.checked=r.value===opt.inc;
+  r.addEventListener('change',()=>{opt.inc=r.value;nextInc=0;save();});});
+for(const[id,t]of[['ij','jet'],['ir','rauch'],['ib','ballon'],['ia','angeber']])
+  document.getElementById(id).addEventListener('click',()=>{
+    if(t==='rauch'){lateSmoke=true;off+=60000;return;}
+    startInc(t,performance.now()/1000);});
+document.getElementById('iw').addEventListener('click',()=>renewCheck(performance.now()/1000,true));
+applyReal();
+setSpeed(opt.sp);
+requestAnimationFrame(frame);
+}
+</script>
+<footer class="pubfoot"><p><a href="./">All ten clocks</a> · <a href="graffiti.html">← Graffiti Clock</a> · <a href="freefall.html">Freefall Clock →</a> · <a href="./#impressum">Imprint</a> · <a href="./#datenschutz">Privacy policy</a></p></footer>
+<script>window.CC_DE={"Clocks":"Uhren","← All clocks":"← Alle Uhren","Next: Freefall Clock →":"Nächste: Freefall Clock →","The fourth clock for the same board. Four biplanes write the time in the sky with smoke. Old segments drift away, new ones are written. On the hour there’s a dogfight followed by formation flying.":"Die vierte Uhr fürs selbe Board. Vier Doppeldecker schreiben die Uhrzeit mit Rauch in den Himmel. Alte Segmente verwehen, neue werden geschrieben. Zur vollen Stunde gibt es einen Luftkampf und danach Formationsflug.","JC3248W535 · 3.5″ IPS · 480 × 320 pixels":"JC3248W535 · 3,5″ IPS · 480 × 320 Pixel","3.5″ · 480 × 320":"3,5″ · 480 × 320","Speed":"Tempo","Real time":"Echtzeit","1 min = 6 s":"1 Min = 6 s","1 min = 3 s":"1 Min = 3 s","+1 minute":"+1 Minute","Show the hour change":"Stundenwechsel zeigen","Mishaps":"Zwischenfälle","Off":"Aus","Rarely (≈ once an hour)":"Selten (≈ 1× pro Std.)","Often (demo)":"Oft (Demo)","Jet":"Düsenjet","Out of smoke (+1 min)":"Rauch leer (+1 Min.)","Balloon":"Ballon","Show-off":"Angeber","Jet writes":"Jet schreibt","Sound":"Ton","12-hour":"12 Stunden","Leading zero":"Führende Null","Actual size (approx.)":"Echtgröße (ca.)","4 biplanes":"4 Doppeldecker","Red, yellow, blue and green. Each plane writes one digit and flies tight aerobatic turns at the corners.":"Rot, Gelb, Blau und Grün. Jede Ziffer schreibt ein Flugzeug, an den Ecken drehen sie enge Kunstflug-Kurven.","per digit change. Dropped segments drift away in the wind, new ones are written with smoke.":"dauert ein Ziffernwechsel. Weggefallene Segmente verwehen im Wind, neue werden mit Rauch geschrieben.","is how long the smoke lasts. It gets much paler and wider and drifts off, then the digit is written again.":"hält der Rauch. Er wird deutlich blasser, breiter und treibt ab, dann wird die Ziffer frisch nachgeschrieben.","sometimes writes a digit too: it can’t fly tight turns, so it draws each segment in one pass right across the sky.":"schreibt ab und zu eine Ziffer mit: Er kann keine engen Kurven, also zieht er jedes Segment in einem Überflug quer über den ganzen Himmel.","Dogfight: Red chases Blue through a loop and blows the old time away. Then they all write the new hour and fly in formation with coloured smoke.":"Luftkampf: Rot jagt Blau durch einen Looping und pustet die alte Zeit weg. Danach schreiben alle die neue Stunde und fliegen mit Farbrauch Formation.","4 gags":"4 Gags","A jet shreds segments, the smoke runs out of puff, a hot-air balloon drifts by, a show-off flies a loop.":"Ein Düsenjet zerfetzt Segmente, dem Rauch geht die Puste aus, ein Heißluftballon treibt vorbei, ein Angeber fliegt einen Looping.","Prototype: shapes, flow and readability. On the hour the time is unreadable for about 4 seconds because the dogfight blows the old time away. The sky changes with the time of day (morning, day, evening, night). Tick “Sound” to turn on the sound: propellers, smoke, jet, machine-gun rattle, engine coughs and burner are generated live in the browser. The frame rate on the ESP32 has to be measured on the board.":"Prototyp: Formen, Ablauf und Lesbarkeit. Zur vollen Stunde ist die Uhrzeit etwa 4 Sekunden lang nicht lesbar, weil der Luftkampf die alte Zeit wegpustet. Der Himmel wechselt mit der Tageszeit (Morgen, Tag, Abend, Nacht). Ton einschalten mit dem Häkchen „Ton“: Propeller, Rauch, Jet, Maschinengewehr-Rattern, Motorhusten und Brenner entstehen live im Browser. Die Bildrate auf dem ESP32 muss am Board gemessen werden.","Bigger screen for later, e.g. 7″ · 800 × 480 pixels":"Größerer Screen für später, z. B. 7″ · 800 × 480 Pixel","All ten clocks":"Alle zehn Uhren","Imprint":"Impressum","Privacy policy":"Datenschutz"};</script>
+<script>
+/* i18n.js - Sprachknopf EN/DE der oeffentlichen Galerie, von build.js in jede Seite eingebettet (am Ende von <body>).
+   Das HTML ist englisch (Standard). window.CC_DE haelt fuer genau diese Seite: englischer Text -> deutscher Text.
+   Die Wahl steht in localStorage 'cc-lang' und wird nur nach einem Klick gespeichert.
+   Texte, die die Seite spaeter selbst setzt (Display-Unterschrift), zieht ein MutationObserver nach;
+   ins Bild gezeichnete Woerter und das Vorlese-Etikett der Uhr fragen window.LANG. */
+(function () {
+  'use strict';
+  var KEY = 'cc-lang', DE = window.CC_DE || {}, EN = {}, cur = 'en', has = Object.prototype.hasOwnProperty, k;
+  for (k in DE) if (has.call(DE, k)) EN[DE[k]] = k;
+  var ATTRS = ['aria-label', 'title', 'alt'];
+
+  function tr(s, map) {
+    var t = s.replace(/\s+/g, ' ').trim();
+    if (!t || !has.call(map, t)) return null;
+    return /^\s*/.exec(s)[0] + map[t] + /\s*$/.exec(s)[0];
+  }
+  function apply(root, map) {
+    var v, i, j;
+    if (root.nodeType === 3) { if ((v = tr(root.nodeValue, map)) !== null) root.nodeValue = v; return; }
+    if (root.nodeType !== 1) return;
+    var w = document.createTreeWalker(root, 4 /* nur Text */), n;
+    while ((n = w.nextNode())) {
+      var p = n.parentNode ? n.parentNode.nodeName : '';
+      if (p === 'SCRIPT' || p === 'STYLE') continue;
+      if ((v = tr(n.nodeValue, map)) !== null) n.nodeValue = v;
+    }
+    var els = [root].concat(Array.prototype.slice.call(root.querySelectorAll('[aria-label],[title],[alt]')));
+    for (i = 0; i < els.length; i++) for (j = 0; j < ATTRS.length; j++) {
+      var a = els[i].getAttribute(ATTRS[j]);
+      if (a !== null && (v = tr(a, map)) !== null) els[i].setAttribute(ATTRS[j], v);
+    }
+  }
+  function set(l, save) {
+    if (l !== cur) {
+      var map = l === 'de' ? DE : EN, t;
+      apply(document.body, map);
+      if ((t = tr(document.title, map)) !== null) document.title = t;
+      cur = l;
+    }
+    window.LANG = l;
+    document.documentElement.lang = l;
+    var b = document.querySelectorAll('.lang button[data-lang]');
+    for (var i = 0; i < b.length; i++) b[i].setAttribute('aria-pressed', String(b[i].getAttribute('data-lang') === l));
+    if (save) try { localStorage.setItem(KEY, l); } catch (e) { /* privates Fenster: dann eben nur fuer diese Seite */ }
+    document.documentElement.classList.remove('cc-wait');
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('.lang button[data-lang]') : null;
+    if (b) set(b.getAttribute('data-lang') === 'de' ? 'de' : 'en', true);
+  });
+  if (window.MutationObserver) new MutationObserver(function (ms) {
+    if (cur !== 'de') return;
+    for (var i = 0; i < ms.length; i++) for (var j = 0; j < ms[i].addedNodes.length; j++) apply(ms[i].addedNodes[j], DE);
+  }).observe(document.body, { childList: true, subtree: true });
+  addEventListener('storage', function (e) { if (e.key === KEY) set(e.newValue === 'de' ? 'de' : 'en', false); });
+
+  var want = 'en';
+  try { if (localStorage.getItem(KEY) === 'de') want = 'de'; } catch (e) { /* kein Speicher: Englisch */ }
+  set(want, false);
+})();
+</script>
+</body>
+</html>
