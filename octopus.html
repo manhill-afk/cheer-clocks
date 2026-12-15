@@ -461,7 +461,8 @@ try{Object.assign(opt,JSON.parse(localStorage.getItem('krakenuhr1')||'{}'));}cat
 const save=()=>{try{localStorage.setItem('krakenuhr1',JSON.stringify(opt));}catch(e){}};
 let spd=0,fs=0,fv=0,off=0;
 function vnow(){const r=Date.now();return new Date(spd?fv+Math.floor((r-fs)/1000/spd)*60000+off:r+off);}
-function setSpeed(s){const d=vnow();fv=d.getTime()-d.getSeconds()*1000-d.getMilliseconds();fs=Date.now();spd=s;off=0;}
+let hourTO=0;
+function setSpeed(s){clearTimeout(hourTO);const d=vnow();fv=d.getTime()-d.getSeconds()*1000-d.getMilliseconds();fs=Date.now();spd=s;off=0;}
 function timeStr(){const d=vnow();let h=d.getHours();if(opt.h12)h=h%12||12;const n=d.getMinutes();
   return (h<10?(opt.lead?'0':' '):''+(h/10|0))+h%10+(n/10|0)+n%10;}
 const isNight=()=>{const h=vnow().getHours();return h>=21||h<6;};
@@ -539,11 +540,12 @@ sndEl.addEventListener('change',()=>{opt.snd=sndEl.checked;save();if(opt.snd)aud
 if(opt.snd){const Ev=['pointerdown','pointerup','touchend','click','keydown'],f=()=>{audioInit().then(()=>{if(AC&&AC.state==='running')Ev.forEach(e=>removeEventListener(e,f,true));}).catch(()=>{});};Ev.forEach(e=>addEventListener(e,f,true));}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&opt.snd&&AC&&AC.state!=='running')AC.resume().catch(()=>{});});
 document.querySelectorAll('input[name=sp]').forEach(r=>{r.checked=+r.value===opt.sp;
-  r.addEventListener('change',()=>{opt.sp=+r.value;setSpeed(opt.sp);save();});});
+  /* click statt nur change: auch ein schon gewaehlter Knopf (z. B. Echtzeit nach dem Stundenwechsel) setzt die Zeit zurueck */
+  const f=()=>{opt.sp=+r.value;setSpeed(opt.sp);save();};r.addEventListener('click',f);r.addEventListener('change',f);});
 document.getElementById('plus').addEventListener('click',()=>{off+=60000;});
 document.getElementById('hour').addEventListener('click',()=>{
   const d=vnow();const t=new Date(d);t.setMinutes(59,0,0);off+=t-d;
-  setTimeout(()=>{const e=vnow();if(e.getMinutes()===59)off+=60000-(e.getSeconds()*1000+e.getMilliseconds());},5200);
+  hourTO=setTimeout(()=>{const e=vnow();if(e.getMinutes()===59)off+=60000-(e.getSeconds()*1000+e.getMilliseconds());},5200);
 });
 document.querySelectorAll('input[name=ic]').forEach(r=>{r.checked=r.value===opt.inc;
   r.addEventListener('change',()=>{opt.inc=r.value;nextInc=0;save();});});

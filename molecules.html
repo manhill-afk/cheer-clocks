@@ -121,13 +121,13 @@ button:hover{background:var(--ink);color:var(--bg)}
   <div class="facts">
     <div><b>1 bond = 1 segment</b><p>Every digit is a hydrocarbon: carbon atoms sit at the corners and the segments are their bonds. Carbon has four bonds, and small hydrogen atoms fill the free spots.</p></div>
     <div><b>A reaction, not a flip</b><p>On a digit change, old bonds snap with sparks, spare atoms drift away, and new ones swim in and click into place like in a molecule kit.</p></div>
-    <div><b>Ten molecules</b><p>0: cyclohexane. 1: propane. 2 and 5: hexane. 3: 3-methylpentane. 4: isopentane. 6 and 9: ethylcyclobutane. 7: butane. 8: bicyclo[2.2.0]hexane. The analyser at the bottom shows the molecular formula of the whole time, for example C₂₁H₄₂ at 16:08.</p></div>
+    <div><b>Ten molecules</b><p>0: cyclohexane. 1: propane. 2 and 5: hexane. 3: 3-methylpentane. 4: isopentane. 6 and 9: ethylcyclobutane. 7: butane. 8: bicyclo[2.2.0]hexane. The analyser at the bottom separates them: each kind of molecule gets its own peak in the chromatogram, roughly in order of boiling point. Then it shows the total formula of the whole time with Σ, for example C₂₁H₄₂ at 16:08.</p></div>
     <div><b>:00 Elephant toothpaste</b><p>The lab technician presses the red button, a giant pipette drips catalyst into the beaker, and colourful foam fills everything. When it collapses, the new hour is there.</p></div>
-    <div><b>5 gags</b><p>A noble gas floats past arrogantly and won’t bond with anyone. An OH radical steals a hydrogen atom and swims off as a contented water molecule. An enzyme nibbles off a bond and spits it back out. Under UV light the atoms put on sunglasses. And the pop test goes pop.</p></div>
-    <div><b>Colon</b><p>A sodium ion and a chloride ion. Opposites attract: they look at each other and pulse every second.</p></div>
+    <div><b>5 gags</b><p>A noble gas floats past arrogantly and won’t bond with anyone. An OH radical steals a hydrogen atom and swims off as a contented water molecule. An enzyme nibbles off a bond and spits it back out. Under UV light the atoms put on sunglasses. And the pop test goes pop: hydrogen burns to water, so the safety goggles fog up.</p></div>
+    <div><b>Colon</b><p>A sodium ion and a chloride ion; as in real life, the chloride ion is almost twice as big. Opposites attract: they look at each other and pulse every second.</p></div>
     <div><b>Night shift</b><p>From 10 pm to 6 am the lab technician sleeps at the bench and the atoms are tired. On the hour, the alarm clock wakes her.</p></div>
   </div>
-  <p class="note">Prototype: shapes, flow and readability. A digit change takes just over 2 seconds; on the hour the time is unreadable for about 3 seconds. The beaker and lab bench are a fixed background image, atoms and foam bubbles are pre-rendered balls, and bonds are thick lines. The ESP32 can draw that directly; only the foam gets fewer, bigger bubbles there. Sound: with “Sound” you hear cracking, clicking, bubbling and hissing, with “Lab jazz” the music as well.</p>
+  <p class="note">Prototype: shapes, flow and readability. Chemically, the molecules, names and formulas are right; the reactions are cartoon. A digit change takes just over 2 seconds; on the hour the time is unreadable for about 3 seconds. The beaker and lab bench are a fixed background image, atoms and foam bubbles are pre-rendered balls, and bonds are thick lines. The ESP32 can draw that directly; only the foam gets fewer, bigger bubbles there. Sound: with “Sound” you hear cracking, clicking, bubbling and hissing, with “Lab jazz” the music as well.</p>
 </section>
 
 <script>
@@ -184,7 +184,8 @@ const DCOL=['#3fd5ff','#ff5ab8','#ffd23f','#4cf0a0'],CB='#5d6773';
 const SPC=DCOL.map(c=>mkSphere(20,mix(CB,c,.2),mix('#e6ebf1',c,.14),mix('#1b2027',c,.12)));
 const LIDC=DCOL.map(c=>mix(CB,c,.2)),STK=DCOL.map(c=>mix('#c5ccd5',c,.3)),GLO=DCOL.map(mkGlow);
 const SPH=mkSphere(8,'#e3e8ee','#ffffff','#7b8592'),SPO=mkSphere(6.5,'#d8483e','#ffb4a8','#5a1510');
-const SPNA=mkSphere(15,'#9a68e8','#eadcff','#3a1d70'),SPCL=mkSphere(15,'#4fc93f','#d8ffcc','#1b5514');
+/* Ionenradien wie in echt: Na+ 102 pm, Cl- 181 pm, also Chlorid gut 1,8-mal so gross */
+const SPNA=mkSphere(11,'#9a68e8','#eadcff','#3a1d70'),SPCL=mkSphere(19.5,'#4fc93f','#d8ffcc','#1b5514');
 const SPNE=mkSphere(22,'#ff7040','#ffe2cc','#7a1e0c'),SPRA=mkSphere(15,'#e0473c','#ffb8ac','#5a1510');
 const GNA=mkGlow('#b07cff'),GCL=mkGlow('#6cf03a'),GNE=mkGlow('#ff6a3a'),GW=mkGlow('#eef6ff'),GUV=mkGlow('#a45cff'),GY=mkGlow('#ffc860'),GLCD=mkGlow('#78ff96');
 const BUBS=[['#fff7fb','#c9b3c4'],['#ff9fd0','#c8508e'],['#ffe27a','#c59a2c'],['#8fe0ff','#3f9ccc']].map(p=>mkBub(p[0],p[1]));
@@ -368,7 +369,10 @@ function drawH(A,T){const n=A.H.length;if(!n)return;const hu=(T-A.hb)/.7,hb=hu>0
   ctx.globalAlpha=1;}
 function drawAtom(A,T){if(A.al<=.02)return;const r=20*A.sc,x=A.px,y=A.py;ctx.globalAlpha=A.al;sph(SPC[A.d],x,y,r);
   ctx.globalCompositeOperation='lighter';ctx.globalAlpha=A.al*.55;ctx.strokeStyle=DCOL[A.d];ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(x,y,r-2.2,.14*PI,.86*PI);ctx.stroke();ctx.globalCompositeOperation='source-over';
-  ctx.globalAlpha=A.al;face(x,y,r,exOf(A,T),A.lx,A.ly,T,A.blinkT,LIDC[A.d],A.shades);ctx.globalAlpha=1;}
+  ctx.globalAlpha=A.al;face(x,y,r,exOf(A,T),A.lx,A.ly,T,A.blinkT,LIDC[A.d],A.shades);
+  /* nach dem Radikal-Klau ist das C selbst kurz ein Radikal: ungepaartes Elektron, wo das H war */
+  if(A.radT>T&&A.mode==='bound'&&!A.leaving){const a=A.radA+.35*Math.sin(T*9),ex=x+Math.cos(a)*(r+7),ey=y+Math.sin(a)*(r+7);const fa=A.al*Math.min(1,(A.radT-T)*4);glow(GRA,ex,ey,13,.85*fa);ctx.globalAlpha=fa;ctx.fillStyle='#fff3c8';C(ex,ey,3);}
+  ctx.globalAlpha=1;}
 function drawMols(T){const gk=NIGHT?1.3:1;
   ctx.save();ctx.beginPath();ctx.rect(-40,-9,W+80,395);ctx.clip();
   ctx.globalCompositeOperation='lighter';
@@ -386,14 +390,14 @@ function drawMols(T){const gk=NIGHT?1.3:1;
   ctx.restore();}
 
 /* Doppelpunkt: Na+ und Cl- */
-const ION=[{x:400,y:120,sp:SPNA,gl:GNA,lid:'#7550c0',sg:1,dx:0,dy:0,blinkT:-9,blinkAt:2,px:400,py:120,jump:-9,ex:'n',exT:0},
-           {x:400,y:240,sp:SPCL,gl:GCL,lid:'#3f9a33',sg:-1,dx:0,dy:0,blinkT:-9,blinkAt:3.3,px:400,py:240,jump:-9,ex:'n',exT:0}];
+const ION=[{x:400,y:120,r:11,sp:SPNA,gl:GNA,lid:'#7550c0',sg:1,dx:0,dy:0,blinkT:-9,blinkAt:2,px:400,py:120,jump:-9,ex:'n',exT:0},
+           {x:400,y:240,r:19.5,sp:SPCL,gl:GCL,lid:'#3f9a33',sg:-1,dx:0,dy:0,blinkT:-9,blinkAt:3.3,px:400,py:240,jump:-9,ex:'n',exT:0}];
 function heart(x,y,s){ctx.beginPath();ctx.moveTo(x,y+4*s);ctx.bezierCurveTo(x-7*s,y-2*s,x-4*s,y-8*s,x,y-4*s);ctx.bezierCurveTo(x+4*s,y-8*s,x+7*s,y-2*s,x,y+4*s);ctx.fill();}
 function drawIons(T){const p=1-(Date.now()%1000)/1000,pul=p*p*p,att=Math.pow(Math.max(0,Math.sin(T*.7)),12)*4;
   for(let i=0;i<2;i++){const I=ION[i];if(T>I.blinkAt){I.blinkT=T;I.blinkAt=T+2+rnd()*4;}
     let x=I.x+I.dx,y=I.y+I.dy+(i?-att:att);const ju=(T-I.jump)/.5;if(ju>0&&ju<1)y-=Math.sin(ju*PI)*14;
-    I.px=x;I.py=y;glow(I.gl,x,y,42,(.22+.3*pul)*(NIGHT?1.2:1));
-    const r=15*(1+.05*pul);sph(I.sp,x,y,r);
+    I.px=x;I.py=y;glow(I.gl,x,y,I.r*2.8,(.22+.3*pul)*(NIGHT?1.2:1));
+    const r=I.r*(1+.05*pul);sph(I.sp,x,y,r);
     face(x,y,r,T<I.exT?I.ex:(NIGHT?'sleepy':'n'),0,i?-1:1,T,I.blinkT,I.lid,0);
     const bx=x+r*.82,by=y-r*.8;ctx.fillStyle=K;C(bx,by,5.6);ctx.fillStyle='#fff';C(bx,by,4.5);ctx.strokeStyle=K;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(bx-2.4,by);ctx.lineTo(bx+2.4,by);if(I.sg>0){ctx.moveTo(bx,by-2.4);ctx.lineTo(bx,by+2.4);}ctx.stroke();}
   if(HEART!==null){const u=(T-HEART)/1.8;if(u>=1||u<0)HEART=null;else{ctx.globalAlpha=Math.min(1,(1-u)*2);ctx.fillStyle='#ff6b9a';heart(400,182-28*u,.7+.5*u);ctx.globalAlpha=1;}}}
@@ -506,11 +510,11 @@ function paintBG(){const key=cv.width+'/'+NIGHT;if(key===bgKey)return;bgKey=key;
 /* Laborantin hinter dem Tisch, unter dem Doppelpunkt */
 const GBL=mkGlow('#5a8cff');
 const SCI={act:null,ex:'n',exT:0,exNow:'n',lookDef:null,lk:{x:400,y:200},lkNext:0,lx:0,ly:-1,blinkT:-9,blinkAt:2,next:6,aim:null,lens:null,
-  hL:{x:384,y:383},hR:{x:416,y:383},bx:0,by:0,hx:0,hy:0,ht:0,duck:0,duckT:0,pr:{},pose:'rest',frizz:0,soot:0,hat:0,hatNext:0,gog:0,zNext:0,ring:0,press:0,flame:0,flameT:0};
+  hL:{x:384,y:383},hR:{x:416,y:383},bx:0,by:0,hx:0,hy:0,ht:0,duck:0,duckT:0,pr:{},pose:'rest',frizz:0,fog:0,hat:0,hatNext:0,gog:0,zNext:0,ring:0,press:0,flame:0,flameT:0};
 const POSE={rest:{},reachMug:{R:[431,376],bx:4},sip:{R:[407,330],ht:-.12,hx:-1},note:{L:[391,365],R:[404,359]},gog:{R:[410,309]},look:{ht:.12},
   reachBtn:{L:[367,371],bx:-5},press:{L:[367,377],bx:-5,by:2},cheer:{L:[367,298],R:[433,298],by:-3},
   grabUV:{R:[452,379],bx:14,by:4},uv:{R:[431,301],bx:5},grabTube:{L:[381,372],bx:-2},tube:{L:[352,340],bx:-7},thumb:{R:[427,327]},
-  giggle:{L:[393,351],R:[407,351],by:1},cough:{L:[396,334],by:3,ht:.14},sleep:{L:[389,380],R:[411,380],hy:25,ht:.33,by:3},duck:{L:[384,384],R:[416,384]}};
+  giggle:{L:[393,351],R:[407,351],by:1},wipe:{R:[406,311],by:1},sleep:{L:[389,380],R:[411,380],hy:25,ht:.33,by:3},duck:{L:[384,384],R:[416,384]}};
 function act(keys,dur,T){SCI.act={t0:T,dur,k:keys};}
 function actNote(T){act([[0,'note','focus',{clip:1}],[3.6,'rest',null,{clip:0}]],4.1,T);sfx('scribble',.5);}
 function sexpr(e,dur,T){SCI.ex=e;SCI.exT=T+dur;}
@@ -520,6 +524,7 @@ function sciStep(T,dt){const Q=SCI,A=Q.act;let pose=NIGHT?'sleep':'rest',ex=null
   const P=POSE[pose]||POSE.rest;let tL=P.L||[384,383],tR=P.R||[416,383];
   if(pose==='note')tR=[404+3.5*Math.sin(T*9),359+2*Math.sin(T*13.7)];
   if(pose==='giggle'){const j=Math.sin(T*24)*1.6;tL=[tL[0],tL[1]+j];tR=[tR[0],tR[1]+j];}
+  if(pose==='wipe')tR=[406+4.5*Math.sin(T*17),311+1.5*Math.sin(T*23)];
   const k=Math.min(1,dt*9),k2=Math.min(1,dt*6);
   Q.hL.x+=(tL[0]-Q.hL.x)*k;Q.hL.y+=(tL[1]-Q.hL.y)*k;Q.hR.x+=(tR[0]-Q.hR.x)*k;Q.hR.y+=(tR[1]-Q.hR.y)*k;
   Q.bx+=((P.bx||0)-Q.bx)*k2;Q.by+=((P.by||0)-Q.by)*k2;Q.hx+=((P.hx||0)-Q.hx)*k2;Q.hy+=((P.hy||0)-Q.hy)*k2;Q.ht+=((P.ht||0)-Q.ht)*k2;
@@ -531,7 +536,7 @@ function sciStep(T,dt){const Q=SCI,A=Q.act;let pose=NIGHT?'sleep':'rest',ex=null
   Q.lx+=(dx/L-Q.lx)*Math.min(1,dt*8);Q.ly+=(dy/L-Q.ly)*Math.min(1,dt*8);
   if(T>Q.blinkAt){Q.blinkT=T;Q.blinkAt=T+2+rnd()*4;}
   if(pose==='sleep'&&T>Q.zNext){ZZ.push({x:412+Q.bx,y:300+Q.hy*.5,t0:T});Q.zNext=T+1.4;}
-  Q.frizz=Math.max(0,Q.frizz-dt/28);Q.soot=Math.max(0,Q.soot-dt/34);
+  Q.frizz=Math.max(0,Q.frizz-dt/28);Q.fog=Math.max(0,Q.fog-(pose==='wipe'?dt*1.5:dt/40));
   if(Q.hat>0&&T>Q.hatNext){Q.hat--;Q.hatNext=T+1.6+rnd()*1.8;const h=HATP[Q.hat];POPS.push({x:400+Q.bx+h[0],y:332+Q.by+Q.hy+h[1],r:h[2]+2,t0:T});sfx('bpop');}
   if(!Q.act&&!HOUR&&!(INC&&INC.sci)&&T>Q.next){Q.next=T+7+rnd()*9;
     if(!NIGHT){const r=rnd();
@@ -579,7 +584,6 @@ function drawHead(T,ex){const Q=SCI,hair='#c4532c',skin='#f0c29c',ey=-14,blink=T
   ctx.fillStyle=K;C(0,ey,15.4);ctx.fillStyle=skin;C(0,ey,14);
   ctx.fillStyle=hair;ctx.beginPath();ctx.arc(0,ey,14.6,PI*1.02,PI*1.98);ctx.quadraticCurveTo(10,-22,5,-21.5);ctx.quadraticCurveTo(1,-24,-3,-21);ctx.quadraticCurveTo(-9,-23,-14.4,-16);ctx.closePath();ctx.fill();
   ctx.fillStyle='rgba(240,110,120,.45)';C(-9.5,-6.5,2.6);C(9.5,-6.5,2.6);
-  if(Q.soot>.01){ctx.fillStyle=`rgba(30,28,30,${(.7*Math.min(1,Q.soot*1.5)).toFixed(2)})`;C(-8,-6,4.2);C(7,-3.5,3.2);C(4,-21,3);C(-2.5,-1,2.4);}
   const gy=ey-1-Q.gog*3.5,lx=Q.lx*1.7,ly=Q.ly*1.4;ctx.lineCap='round';
   for(const q of[-5.8,5.8]){const cx=q,cy=gy+.6;
     if(ex==='sleep'){ctx.strokeStyle=K;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,cy-1,2.6,.15*PI,.85*PI);ctx.stroke();}
@@ -588,10 +592,11 @@ function drawHead(T,ex){const Q=SCI,hair='#c4532c',skin='#f0c29c',ey=-14,blink=T
     else if(blink){ctx.strokeStyle=K;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(cx-2.8,cy);ctx.lineTo(cx+2.8,cy);ctx.stroke();}
     else{const sh=ex==='shock';ctx.fillStyle='#fff';C(cx,cy,sh?3.8:3.2);ctx.fillStyle='#1b1f27';C(cx+lx*(sh?1.2:1),cy+ly,sh?1.3:1.9);}}
   ctx.strokeStyle='#1f9c8b';ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(-14.8,gy-1.4);ctx.lineTo(-11.6,gy-.4);ctx.moveTo(14.8,gy-1.4);ctx.lineTo(11.6,gy-.4);ctx.moveTo(-1.6,gy-.6);ctx.lineTo(1.6,gy-.6);ctx.stroke();
-  for(const q of[-5.8,5.8]){ctx.fillStyle='rgba(205,240,255,.3)';C(q,gy,6.4);ctx.strokeStyle=K;ctx.lineWidth=3.8;ctx.beginPath();ctx.arc(q,gy,6.4,0,TAU);ctx.stroke();ctx.strokeStyle='#29b8a4';ctx.lineWidth=2.1;ctx.stroke();
+  for(const q of[-5.8,5.8]){ctx.fillStyle='rgba(205,240,255,.3)';C(q,gy,6.4);
+    if(Q.fog>.01){ctx.fillStyle=`rgba(236,244,250,${(.85*Math.min(1,Q.fog*1.4)).toFixed(2)})`;C(q,gy,6.4);ctx.fillStyle=`rgba(255,255,255,${(.7*Math.min(1,Q.fog*1.4)).toFixed(2)})`;C(q-2.4,gy+1.8,1);C(q+1.9,gy-2.1,.8);C(q+2.6,gy+2.2,.9);}ctx.strokeStyle=K;ctx.lineWidth=3.8;ctx.beginPath();ctx.arc(q,gy,6.4,0,TAU);ctx.stroke();ctx.strokeStyle='#29b8a4';ctx.lineWidth=2.1;ctx.stroke();
     ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(q,gy,4.3,PI*1.1,PI*1.45);ctx.stroke();}
   const my=-4;ctx.strokeStyle=K;ctx.fillStyle='#4a1a22';ctx.lineWidth=1.4;
-  if(ex==='shock'||ex==='cough'){ctx.beginPath();ctx.ellipse(0,my+.5,2.6,3.2,0,0,TAU);ctx.fill();}
+  if(ex==='shock'){ctx.beginPath();ctx.ellipse(0,my+.5,2.6,3.2,0,0,TAU);ctx.fill();}
   else if(ex==='o'||ex==='sleep'){ctx.beginPath();ctx.ellipse(0,my,1.5,1.9,0,0,TAU);ctx.fill();}
   else if(ex==='happy'||ex==='giggle'){ctx.beginPath();ctx.arc(0,my-1,4,0,PI);ctx.closePath();ctx.fill();ctx.fillStyle='#ff8098';C(0,my+1.6,1.6);}
   else if(ex==='focus'){ctx.beginPath();ctx.moveTo(-3,my);ctx.lineTo(3,my);ctx.stroke();ctx.fillStyle='#ff7c94';ctx.beginPath();ctx.ellipse(2,my+1.6,1.6,2,0,0,TAU);ctx.fill();}
@@ -635,12 +640,24 @@ function drawZZ(T){ctx.textAlign='center';ctx.textBaseline='middle';for(let i=ZZ
 
 /* Analysegeraet: Summenformel der ganzen Uhrzeit, waehrend Reaktionen ein Chromatogramm */
 function formula(){let c=0,h=0;for(let d=0;d<4;d++){const P=PLAN[d],nd=nodesOf(P);for(let n=0;n<6;n++)if(nd[n]){c++;h+=4-segsAt(P,n).length;}}return [c,h];}
-const pk=x=>24*Math.exp(-(((x-34)/3.6)**2))+12*Math.exp(-(((x-71)/3)**2))+30*Math.exp(-(((x-112)/4.4)**2))+8*Math.exp(-(((x-139)/2.6)**2))+17*Math.exp(-(((x-160)/3.4)**2))+.8*Math.sin(x*1.9);
+/* Chromatogramm: ein Peak pro Molekuelsorte, die gerade in der Uhrzeit steckt. Auf einer unpolaren Saeule kommen
+   sie ungefaehr nach Siedepunkt heraus: Propan -42, Butan -0,5, Isopentan 28, 3-Methylpentan 63, Hexan 69,
+   Ethylcyclobutan 71, Bicyclo[2.2.0]hexan ca. 79, Cyclohexan 81 Grad C. Abstaende vereinfacht gleich gross.
+   Peakhoehe ~ Zahl der C-Atome (Flammenionisationsdetektor), die hoechste wird auf volle Hoehe skaliert. */
+const GCR={'1':0,'7':1,'4':2,'3':3,'2':4,'5':4,'6':5,'9':5,'8':6,'0':7},GCC={'0':6,'1':3,'2':6,'3':6,'4':5,'5':6,'6':6,'7':4,'8':6,'9':6};
+const digOf=P=>{const n=P.filter(Boolean).length;for(const k of '0123456789')if(DIG[k].length===n&&[...DIG[k]].every(c=>P[SN.indexOf(c)]))return k;return '';};
+let GCK='',GCP=[];
+function pk(x){let key='';for(let d=0;d<4;d++)key+=digOf(PLAN[d])||'-';
+  if(key!==GCK){GCK=key;const a=Array(8).fill(0);for(const ch of key)if(GCR[ch]!==undefined)a[GCR[ch]]+=GCC[ch];const mx=Math.max(1,...a);
+    GCP=a.map((c,i)=>c?[14+i*21,31*c/mx,2.3+i*.22]:null).filter(Boolean);}
+  let y=.8*Math.sin(x*1.9);for(const [px,h,s] of GCP)y+=h*Math.exp(-(((x-px)/s)**2));return y;}
 function drawLCD(T){const busy=T<LCD.until||!!(HOUR&&HOUR.lcd),x0=592,y0=421,w=178,h=42;
-  if(busy){const sx=(T*95)%(w+40);ctx.strokeStyle='#5dff8a';ctx.lineWidth=1.5;ctx.lineJoin='round';ctx.beginPath();for(let x=0;x<=Math.min(w,sx);x+=2){const y=y0+h-5-pk(x)*.9;x?ctx.lineTo(x0+x,y):ctx.moveTo(x0+x,y);}ctx.stroke();
+  /* jede Messung startet links und laeuft mindestens einmal ganz durch */
+  if(busy&&!LCD.was){LCD.t0=T;LCD.until=Math.max(LCD.until,T+2.25);}
+  if(busy){const sx=((T-(LCD.t0||0))*95)%(w+40);ctx.strokeStyle='#5dff8a';ctx.lineWidth=1.5;ctx.lineJoin='round';ctx.beginPath();for(let x=0;x<=Math.min(w,sx);x+=2){const y=y0+h-5-pk(x)*.9;x?ctx.lineTo(x0+x,y):ctx.moveTo(x0+x,y);}ctx.stroke();
     ctx.fillStyle='rgba(93,255,138,.3)';ctx.fillRect(x0,y0+h-5,w,1);}
-  else{const [c,hh]=formula();if(c){ctx.fillStyle='#7dffa0';ctx.textAlign='left';ctx.textBaseline='alphabetic';const parts=[['C',27],[String(c),16],['H',27],[String(hh),16]];let tw=0;
-    for(const p of parts){ctx.font=`600 ${p[1]}px Outfit,system-ui,sans-serif`;p.push(ctx.measureText(p[0]).width);tw+=p[2]+1.5;}
+  else{const [c,hh]=formula();if(c){ctx.fillStyle='#7dffa0';ctx.textAlign='left';ctx.textBaseline='alphabetic';const parts=[['Σ',22],['C',27],[String(c),16],['H',27],[String(hh),16]];let tw=0;
+    for(const p of parts){ctx.font=`600 ${p[1]}px Outfit,system-ui,sans-serif`;p.push(ctx.measureText(p[0]).width+(p[0]==='Σ'?5:0));tw+=p[2]+1.5;}
     let x=x0+w/2-tw/2;for(const p of parts){ctx.font=`600 ${p[1]}px Outfit,system-ui,sans-serif`;ctx.fillText(p[0],x,p[1]>20?y0+32:y0+37);x+=p[2]+1.5;}}}
   if(LCD.was&&!busy)sfx('beep');LCD.was=busy;
   glow(GLCD,x0+w/2,y0+h/2,80,.09);ctx.fillStyle=busy&&(T*4%1<.5)?'#6dff8a':'#1f4a2a';C(784,430,2.6);ctx.fillStyle='#4a1f1f';C(784,442,2.6);}
@@ -689,7 +706,7 @@ const GAGS={
     else{const u=(e-1.75)/1.85,k=Math.pow(u,1.6),dx=R.ex-R.stx,dy=R.ey-R.sty,L=Math.hypot(dx,dy)||1,z=9*Math.sin(u*PI*4);
       R.px=lerp(R.stx,R.ex,k)-dy/L*z;R.py=lerp(R.sty,R.ey,k)+dx/L*z;once(I,'away',true,()=>sfx('bloop'));}
     once(I,'steal',e>=1.4,()=>{let i=A.H.indexOf(R.h);if(A.mode!=='bound'||A.leaving)i=-1;else if(i<0&&A.H.length)i=0;
-      if(i>=0){A.H.splice(i,1);A.hHold=T+1.7;A.hKey=-1;R.got=true;expr(A,'shock',.5,T);at(T+.5,-1,TT=>expr(A,'angry',1.6,TT));sfx('yoink');sparkAt(R.px,R.py,'#c8ffb8',T);}});},
+      if(i>=0){A.radA=R.h.a;A.radT=T+1.7;A.H.splice(i,1);A.hHold=T+1.7;A.hKey=-1;R.got=true;expr(A,'shock',.5,T);at(T+.5,-1,TT=>expr(A,'angry',1.6,TT));sfx('yoink');sparkAt(R.px,R.py,'#c8ffb8',T);}});},
   draw(I,e,T){const R=I.R,x=R.px,y=R.py,a0=T*2.4;glow(GRA,x,y,40,.4);
     /* OH-Radikal: rotes O mit einem H und einem ungepaarten Elektron; nach dem Klau ein zufriedenes Wassermolekuel (104,5 Grad) */
     const hs=[a0];if(R.got)hs.push(a0+1.824);ctx.lineCap='round';
@@ -740,18 +757,19 @@ const GAGS={
     once(I,'re',e>=4.4,()=>{if(!live||b.st!=='gap')return;b.st='grow';b.t0=T;b.dur=.3;at(T+.3,U.d,TT=>{if(b.st!=='grow')return;b.st='on';ringAt((b.A.px+b.B.px)/2,(b.A.py+b.B.py)/2,TT);sfx('click',0,3);});});},
   end(I,T){const U=I.U;for(const A of U.atoms){A.shades=0;A.uv=0;}SCI.aim=null;SCI.lens=null;if(U.b.st==='gap'&&MOL[U.d].ep===U.ep)U.b.st='on';}},
  knall:{dur:5,sci:true,
-  init(T){act([[0,'grabTube',null],[.4,'grabTube',null,{tube:1}],[.55,'tube','focus'],[1.25,'tube','shock'],[1.6,'giggle','giggle',{tube:0}],[2.7,'cough','squeeze'],[3.5,'thumb','happy'],[4.6,'rest',null]],5,T);return {K:1};},
+  /* Wasserstoff verbrennt zu Wasser: Plopp, weisser Dampf, beschlagene Schutzbrille (kein Russ, kein Rauch) */
+  init(T){act([[0,'grabTube',null],[.4,'grabTube',null,{tube:1}],[.55,'tube','focus'],[1.25,'tube','shock'],[1.6,'giggle','giggle',{tube:0}],[2.7,'wipe','squeeze'],[3.5,'thumb','happy'],[4.6,'rest',null]],5,T);return {K:1};},
   step(I,e,T,dt){
     once(I,'gas',e>=.45,()=>{SCI.flameT=I.t0+3;sfx('gas');});
     once(I,'hiss',e>=.75,()=>sfx('hiss'));
     once(I,'bang',e>=1.25,()=>{FLASH=T;sfx('knall');const all=[];for(const M of MOL)for(const A of M.at)if(A)all.push(A);for(const F of FREE)if(F.type==='atom')all.push(F);
       for(const A of all){const a=rnd()*TAU;A.kick={t0:T,x:Math.cos(a)*6,y:Math.sin(a)*6,dur:.35};expr(A,'shock',.7,T);A.hb=T;}
-      ION[0].jump=T;ION[1].jump=T+.06;SCI.frizz=1;SCI.soot=1;
-      for(let i=0;i<9;i++)SMOKE.push({x:346+(rnd()-.5)*10,y:356,vx:(rnd()-.5)*40,vy:-40-rnd()*50,r0:4,r1:10+rnd()*8,t0:T,life:1.4+rnd()*.8});
-      for(let i=0;i<18;i++){const a=rnd()*TAU,v=80+rnd()*120;SPARK.push({x:346,y:358,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t0:T,life:.4,c:i%2?'#ffd27a':'#ffffff'});}
+      ION[0].jump=T;ION[1].jump=T+.06;SCI.frizz=1;SCI.fog=1;
+      for(let i=0;i<9;i++)SMOKE.push({x:346+(rnd()-.5)*10,y:356,vx:(rnd()-.5)*40,vy:-40-rnd()*50,r0:4,r1:10+rnd()*8,t0:T,life:1.4+rnd()*.8,c:'236,242,248'});
+      for(let i=0;i<18;i++){const a=rnd()*TAU,v=80+rnd()*120;SPARK.push({x:346,y:358,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t0:T,life:.4,c:i%2?'#bfe4ff':'#ffffff'});}
       setAttn({x:400,y:320},1.8,.9,T);});
     once(I,'gig',e>=1.7,()=>sfx('giggle'));
-    once(I,'cough',e>=2.75,()=>{sfx('cough');for(let i=0;i<4;i++)SMOKE.push({x:404,y:330,vx:10+rnd()*20,vy:-20-rnd()*20,r0:2,r1:6,t0:T+i*.12,life:1,c:'90,90,96'});});}}
+    once(I,'wipe',e>=2.75,()=>sfx('wipe'));}}
 };
 function drawGag(T){if(INC){const G=GAGS[INC.type];if(G.draw)G.draw(INC,T-INC.t0,T);}}
 /* Stundenshow: Elefantenzahnpasta */
@@ -850,7 +868,7 @@ function sfx(n,dl,i){if(!opt.snd||!AC||(AC.state!=='running'&&!AC.startRendering
    case 'hiss':nz(t,.06,.45,.1,'highpass',4500);break;
    case 'knall':nz(t,.001,.55,.9,'lowpass',2400,.7,180);osc('sine',95,t,.001,.45,.7,38);nz(t+.02,.01,.3,.3,'highpass',3000);break;
    case 'giggle':for(let k=0;k<4;k++)osc('sine',980-k*40,t+k*.11,.005,.07,.11,760-k*30);break;
-   case 'cough':for(let k=0;k<3;k++)nz(t+k*.17,.005,.11,.32,'bandpass',900,1.2,500);break;
+   case 'wipe':for(let k=0;k<3;k++){osc('sine',1500+k*90,t+k*.18,.01,.08,.08,1800+k*90);nz(t+k*.18,.01,.1,.07,'bandpass',3000,2);}break;
    case 'btn':osc('square',1300,t,.001,.02,.08);nz(t,.001,.03,.15,'highpass',2500);break;
    case 'servo':hold('sawtooth',170,t,.9,.055,filt('lowpass',1400),240);break;
    case 'plink':osc('sine',1700,t,.002,.08,.1,2500);break;
@@ -883,7 +901,7 @@ const opt=Object.assign({sp:0,h12:false,lead:true,real:false,disp:'d35',inc:'oft
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(opt));}catch(e){}};
 let VB=Date.now(),VR=performance.now(),VK=opt.sp?60/opt.sp:1,shown=null,forceHourAt=0,lastHeart=-9,ariaT=0;
 const vnow=()=>VB+(performance.now()-VR)*VK;
-function setSpeed(sp){const v=vnow();VR=performance.now();VB=sp?v:Date.now();VK=sp?60/sp:1;}
+function setSpeed(sp){forceHourAt=0;const v=vnow();VR=performance.now();VB=sp?v:Date.now();VK=sp?60/sp:1;}
 function timeStr(){const d=new Date(vnow());let h=d.getHours();if(opt.h12){h%=12;if(!h)h=12;}let hs=String(h).padStart(2,'0');if(!opt.lead&&hs[0]==='0')hs=' '+hs[1];return hs+String(d.getMinutes()).padStart(2,'0');}
 function queueReact(d,ch,t){for(let i=EV.length-1;i>=0;i--)if(EV[i].d===10+d)EV.splice(i,1);at(t,10+d,TT=>react(d,planOf(ch),TT));}
 function applyNow(s){for(let i=EV.length-1;i>=0;i--)if(EV[i].d>=10)EV.splice(i,1);for(let d=0;d<4;d++){PLAN[d]=planOf(s[d]);settle(d);}shown=s;}
@@ -917,7 +935,8 @@ for(const v of[0,6,3])$('sp'+v).checked=opt.sp===v;
 $('ic0').checked=opt.inc==='off';$('ic1').checked=opt.inc==='rare';$('ic2').checked=opt.inc==='often';
 for(const k of['snd','mus','h12','lead','real'])$(k).checked=!!opt[k];
 document.querySelectorAll('input[name=dp]').forEach(r=>r.addEventListener('change',()=>{opt.disp=r.value;save();setDisp();}));
-document.querySelectorAll('input[name=sp]').forEach(r=>r.addEventListener('change',()=>{const v=+r.value;setSpeed(v);opt.sp=v;save();}));
+/* click statt nur change: auch ein schon gewaehlter Knopf (z. B. Echtzeit nach dem Stundenwechsel) setzt die Zeit zurueck */
+document.querySelectorAll('input[name=sp]').forEach(r=>{const f=()=>{const v=+r.value;setSpeed(v);opt.sp=v;save();};r.addEventListener('click',f);r.addEventListener('change',f);});
 document.querySelectorAll('input[name=ic]').forEach(r=>r.addEventListener('change',()=>{opt.inc=r.value;incNext=0;save();}));
 $('snd').addEventListener('change',e=>{opt.snd=e.target.checked;save();if(opt.snd&&audioInit())AC.resume();});
 $('mus').addEventListener('change',e=>{opt.mus=e.target.checked;save();});
@@ -937,7 +956,7 @@ requestAnimationFrame(frame);
 }
 </script>
 <footer class="pubfoot"><p><a href="./">All thirteen clocks</a> · <a href="cropcircles.html">← Crop Circle Clock</a> · <a href="cheerleader.html">Cheer Clock →</a> · <a href="./#impressum">Imprint</a> · <a href="./#datenschutz">Privacy policy</a></p></footer>
-<script>window.CC_DE={"Clocks":"Uhren","← All clocks":"← Alle Uhren","Next: Cheer Clock →":"Nächste: Cheer Clock →","The thirteenth clock for the same board: every digit is a molecule and the segments are its bonds. Every minute a little chemical reaction runs in the beaker.":"Die dreizehnte Uhr fürs selbe Board: Jede Ziffer ist ein Molekül, die Segmente sind seine Bindungen. Zu jeder Minute läuft im Becherglas eine kleine chemische Reaktion.","JC3248W535 · 3.5″ IPS · 480 × 320 pixels":"JC3248W535 · 3,5″ IPS · 480 × 320 Pixel","3.5″ · 480 × 320":"3,5″ · 480 × 320","Speed":"Tempo","Real time":"Echtzeit","1 min = 6 s":"1 Min = 6 s","1 min = 3 s":"1 Min = 3 s","+1 minute":"+1 Minute","Show the hour change":"Stundenwechsel zeigen","Mishaps":"Zwischenfälle","Off":"Aus","Rarely (≈ once an hour)":"Selten (≈ 1× pro Std.)","Often (demo)":"Oft (Demo)","Noble gas":"Edelgas","Radical":"Radikal","Enzyme":"Enzym","UV light":"UV-Licht","Pop test":"Knallgasprobe","Sound":"Ton","Lab jazz":"Laborjazz","12-hour":"12 Stunden","Leading zero":"Führende Null","Actual size (approx.)":"Echtgröße (ca.)","1 bond = 1 segment":"1 Bindung = 1 Segment","Every digit is a hydrocarbon: carbon atoms sit at the corners and the segments are their bonds. Carbon has four bonds, and small hydrogen atoms fill the free spots.":"Jede Ziffer ist ein Kohlenwasserstoff: An den Ecken sitzen Kohlenstoff-Atome, die Segmente sind ihre Bindungen. Kohlenstoff hat vier Bindungen, freie Stellen füllen kleine Wasserstoff-Atome.","A reaction, not a flip":"Reaktion statt Umblättern","On a digit change, old bonds snap with sparks, spare atoms drift away, and new ones swim in and click into place like in a molecule kit.":"Beim Ziffernwechsel reißen alte Bindungen mit Funken, überzählige Atome treiben davon, neue schwimmen heran und klicken fest wie im Molekülbaukasten.","Ten molecules":"Zehn Moleküle","0: cyclohexane. 1: propane. 2 and 5: hexane. 3: 3-methylpentane. 4: isopentane. 6 and 9: ethylcyclobutane. 7: butane. 8: bicyclo[2.2.0]hexane. The analyser at the bottom shows the molecular formula of the whole time, for example C₂₁H₄₂ at 16:08.":"0: Cyclohexan. 1: Propan. 2 und 5: Hexan. 3: 3-Methylpentan. 4: Isopentan. 6 und 9: Ethylcyclobutan. 7: Butan. 8: Bicyclo[2.2.0]hexan. Das Analysegerät unten zeigt die Summenformel der ganzen Uhrzeit, um 16:08 zum Beispiel C₂₁H₄₂.",":00 Elephant toothpaste":":00 Elefantenzahnpasta","The lab technician presses the red button, a giant pipette drips catalyst into the beaker, and colourful foam fills everything. When it collapses, the new hour is there.":"Die Laborantin drückt den roten Knopf, eine Riesenpipette tropft Katalysator ins Becherglas, und bunter Schaum füllt alles. Wenn er zerfällt, steht die neue Stunde da.","5 gags":"5 Gags","A noble gas floats past arrogantly and won’t bond with anyone. An OH radical steals a hydrogen atom and swims off as a contented water molecule. An enzyme nibbles off a bond and spits it back out. Under UV light the atoms put on sunglasses. And the pop test goes pop.":"Ein Edelgas schwebt arrogant vorbei und will mit niemandem binden. Ein OH-Radikal klaut ein Wasserstoff-Atom und schwimmt als zufriedenes Wassermolekül davon. Ein Enzym knabbert eine Bindung ab und spuckt sie wieder aus. Unter UV-Licht setzen die Atome Sonnenbrillen auf. Und die Knallgasprobe macht Plopp.","Colon":"Doppelpunkt","A sodium ion and a chloride ion. Opposites attract: they look at each other and pulse every second.":"Ein Natrium- und ein Chlorid-Ion. Gegensätze ziehen sich an: Sie schauen sich an und pulsieren im Sekundentakt.","Night shift":"Nachtschicht","From 10 pm to 6 am the lab technician sleeps at the bench and the atoms are tired. On the hour, the alarm clock wakes her.":"Von 22 bis 6 Uhr schläft die Laborantin am Tisch, und die Atome sind müde. Zur vollen Stunde weckt sie der Wecker.","Prototype: shapes, flow and readability. A digit change takes just over 2 seconds; on the hour the time is unreadable for about 3 seconds. The beaker and lab bench are a fixed background image, atoms and foam bubbles are pre-rendered balls, and bonds are thick lines. The ESP32 can draw that directly; only the foam gets fewer, bigger bubbles there. Sound: with “Sound” you hear cracking, clicking, bubbling and hissing, with “Lab jazz” the music as well.":"Prototyp: Formen, Ablauf und Lesbarkeit. Ein Ziffernwechsel dauert gut 2 Sekunden. Zur vollen Stunde ist die Uhrzeit etwa 3 Sekunden lang nicht lesbar. Becherglas und Labortisch sind ein festes Hintergrundbild, Atome und Schaumblasen sind vorgerenderte Kugeln, Bindungen sind dicke Linien. Das kann der ESP32 direkt zeichnen, nur der Schaum bekommt dort weniger und größere Blasen. Ton: Mit „Ton“ hörst du Knacken, Klicken, Blubbern und Zischen, mit „Laborjazz“ zusätzlich die Musik.","Bigger screen for later, e.g. 7″ · 800 × 480 pixels":"Größerer Screen für später, z. B. 7″ · 800 × 480 Pixel","All thirteen clocks":"Alle dreizehn Uhren","Imprint":"Impressum","Privacy policy":"Datenschutz"};</script>
+<script>window.CC_DE={"Clocks":"Uhren","← All clocks":"← Alle Uhren","Next: Cheer Clock →":"Nächste: Cheer Clock →","The thirteenth clock for the same board: every digit is a molecule and the segments are its bonds. Every minute a little chemical reaction runs in the beaker.":"Die dreizehnte Uhr fürs selbe Board: Jede Ziffer ist ein Molekül, die Segmente sind seine Bindungen. Zu jeder Minute läuft im Becherglas eine kleine chemische Reaktion.","JC3248W535 · 3.5″ IPS · 480 × 320 pixels":"JC3248W535 · 3,5″ IPS · 480 × 320 Pixel","3.5″ · 480 × 320":"3,5″ · 480 × 320","Speed":"Tempo","Real time":"Echtzeit","1 min = 6 s":"1 Min = 6 s","1 min = 3 s":"1 Min = 3 s","+1 minute":"+1 Minute","Show the hour change":"Stundenwechsel zeigen","Mishaps":"Zwischenfälle","Off":"Aus","Rarely (≈ once an hour)":"Selten (≈ 1× pro Std.)","Often (demo)":"Oft (Demo)","Noble gas":"Edelgas","Radical":"Radikal","Enzyme":"Enzym","UV light":"UV-Licht","Pop test":"Knallgasprobe","Sound":"Ton","Lab jazz":"Laborjazz","12-hour":"12 Stunden","Leading zero":"Führende Null","Actual size (approx.)":"Echtgröße (ca.)","1 bond = 1 segment":"1 Bindung = 1 Segment","Every digit is a hydrocarbon: carbon atoms sit at the corners and the segments are their bonds. Carbon has four bonds, and small hydrogen atoms fill the free spots.":"Jede Ziffer ist ein Kohlenwasserstoff: An den Ecken sitzen Kohlenstoff-Atome, die Segmente sind ihre Bindungen. Kohlenstoff hat vier Bindungen, freie Stellen füllen kleine Wasserstoff-Atome.","A reaction, not a flip":"Reaktion statt Umblättern","On a digit change, old bonds snap with sparks, spare atoms drift away, and new ones swim in and click into place like in a molecule kit.":"Beim Ziffernwechsel reißen alte Bindungen mit Funken, überzählige Atome treiben davon, neue schwimmen heran und klicken fest wie im Molekülbaukasten.","Ten molecules":"Zehn Moleküle","0: cyclohexane. 1: propane. 2 and 5: hexane. 3: 3-methylpentane. 4: isopentane. 6 and 9: ethylcyclobutane. 7: butane. 8: bicyclo[2.2.0]hexane. The analyser at the bottom separates them: each kind of molecule gets its own peak in the chromatogram, roughly in order of boiling point. Then it shows the total formula of the whole time with Σ, for example C₂₁H₄₂ at 16:08.":"0: Cyclohexan. 1: Propan. 2 und 5: Hexan. 3: 3-Methylpentan. 4: Isopentan. 6 und 9: Ethylcyclobutan. 7: Butan. 8: Bicyclo[2.2.0]hexan. Das Analysegerät unten trennt sie: Jede Molekülsorte bekommt im Chromatogramm einen eigenen Peak, ungefähr nach Siedepunkt sortiert. Danach zeigt es mit Σ die Summenformel der ganzen Uhrzeit, um 16:08 zum Beispiel C₂₁H₄₂.",":00 Elephant toothpaste":":00 Elefantenzahnpasta","The lab technician presses the red button, a giant pipette drips catalyst into the beaker, and colourful foam fills everything. When it collapses, the new hour is there.":"Die Laborantin drückt den roten Knopf, eine Riesenpipette tropft Katalysator ins Becherglas, und bunter Schaum füllt alles. Wenn er zerfällt, steht die neue Stunde da.","5 gags":"5 Gags","A noble gas floats past arrogantly and won’t bond with anyone. An OH radical steals a hydrogen atom and swims off as a contented water molecule. An enzyme nibbles off a bond and spits it back out. Under UV light the atoms put on sunglasses. And the pop test goes pop: hydrogen burns to water, so the safety goggles fog up.":"Ein Edelgas schwebt arrogant vorbei und will mit niemandem binden. Ein OH-Radikal klaut ein Wasserstoff-Atom und schwimmt als zufriedenes Wassermolekül davon. Ein Enzym knabbert eine Bindung ab und spuckt sie wieder aus. Unter UV-Licht setzen die Atome Sonnenbrillen auf. Und die Knallgasprobe macht Plopp: Wasserstoff verbrennt zu Wasser, also beschlägt die Schutzbrille.","Colon":"Doppelpunkt","A sodium ion and a chloride ion; as in real life, the chloride ion is almost twice as big. Opposites attract: they look at each other and pulse every second.":"Ein Natrium- und ein Chlorid-Ion, das Chlorid-Ion ist wie in echt fast doppelt so groß. Gegensätze ziehen sich an: Sie schauen sich an und pulsieren im Sekundentakt.","Night shift":"Nachtschicht","From 10 pm to 6 am the lab technician sleeps at the bench and the atoms are tired. On the hour, the alarm clock wakes her.":"Von 22 bis 6 Uhr schläft die Laborantin am Tisch, und die Atome sind müde. Zur vollen Stunde weckt sie der Wecker.","Prototype: shapes, flow and readability. Chemically, the molecules, names and formulas are right; the reactions are cartoon. A digit change takes just over 2 seconds; on the hour the time is unreadable for about 3 seconds. The beaker and lab bench are a fixed background image, atoms and foam bubbles are pre-rendered balls, and bonds are thick lines. The ESP32 can draw that directly; only the foam gets fewer, bigger bubbles there. Sound: with “Sound” you hear cracking, clicking, bubbling and hissing, with “Lab jazz” the music as well.":"Prototyp: Formen, Ablauf und Lesbarkeit. Chemisch stimmen Moleküle, Namen und Formeln, die Reaktionen sind Zeichentrick. Ein Ziffernwechsel dauert gut 2 Sekunden. Zur vollen Stunde ist die Uhrzeit etwa 3 Sekunden lang nicht lesbar. Becherglas und Labortisch sind ein festes Hintergrundbild, Atome und Schaumblasen sind vorgerenderte Kugeln, Bindungen sind dicke Linien. Das kann der ESP32 direkt zeichnen, nur der Schaum bekommt dort weniger und größere Blasen. Ton: Mit „Ton“ hörst du Knacken, Klicken, Blubbern und Zischen, mit „Laborjazz“ zusätzlich die Musik.","Bigger screen for later, e.g. 7″ · 800 × 480 pixels":"Größerer Screen für später, z. B. 7″ · 800 × 480 Pixel","All thirteen clocks":"Alle dreizehn Uhren","Imprint":"Impressum","Privacy policy":"Datenschutz"};</script>
 <script>
 /* i18n.js - Sprachknopf EN/DE der oeffentlichen Galerie, von build.js in jede Seite eingebettet (am Ende von <body>).
    Das HTML ist englisch (Standard). window.CC_DE haelt fuer genau diese Seite: englischer Text -> deutscher Text.
