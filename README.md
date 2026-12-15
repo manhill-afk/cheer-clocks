@@ -1,6 +1,6 @@
 # Cheer Clock & Co.
 
-Twelve animated digital clocks where every digit is made of figures. The figures re-form whenever the minute changes; on the hour there’s a show, and little mishaps happen in between.
+Thirteen animated digital clocks where every digit is made of figures. The figures re-form whenever the minute changes; on the hour there’s a show, and little mishaps happen in between.
 
 **Try them:** https://manhill-afk.github.io/cheer-clocks/
 
@@ -20,9 +20,10 @@ The pages run right in your browser, on your phone too. Turn on the sound on any
 | 10 | [Metal Clock](https://manhill-afk.github.io/cheer-clocks/metal.html) | A metal concert seen from above: every segment is a crowdsurfer carried by the crowd. On the hour, a wall of death with pyro. |
 | 11 | [Synchro Clock](https://manhill-afk.github.io/cheer-clocks/synchro.html) | Synchronized swimming in an outdoor pool, seen from above: every swimmer is a segment and they all swim in waltz time. On the hour, a belly flop from the 10-metre board. |
 | 12 | [Crop Circle Clock](https://manhill-afk.github.io/cheer-clocks/cropcircles.html) | A wheat field at night: four little UFOs press the time into the field as crop circles. On the hour the mothership arrives and beams up the cow. |
+| 13 | [Molecule Clock](https://manhill-afk.github.io/cheer-clocks/molecules.html) | A beaker in a lab: every digit is a molecule made of atoms with eyes, and the segments are its bonds. Every minute a little reaction runs, and on the hour elephant toothpaste fills the whole beaker. |
 
 The faces are meant for a small desk clock: an ESP32-S3 board with a 3.5″ display (480 × 320 pixels) and a speaker. The clock is in the works.
 
-**Deutsch:** Zwölf animierte Digitaluhren, bei denen jede Ziffer aus Figuren besteht. Die Seiten laufen direkt im Browser, auch auf dem Handy. Der Knopf EN/DE oben auf jeder Seite schaltet auf Deutsch um.
+**Deutsch:** Dreizehn animierte Digitaluhren, bei denen jede Ziffer aus Figuren besteht. Die Seiten laufen direkt im Browser, auch auf dem Handy. Der Knopf EN/DE oben auf jeder Seite schaltet auf Deutsch um.
 
 © 2026 Torsten Hillmann · Funktronix. Built with Claude, an AI by Anthropic. Imprint and privacy policy (Impressum, Datenschutz) are at the bottom of the gallery page.
