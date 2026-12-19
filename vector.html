@@ -477,7 +477,7 @@ function stepHour(T){const H=HOUR;if(!H)return;const q=T-H.t0,fn=t=>path(H.K,t);
   once(H,'fly',q>=3*ST,()=>sfx('fly',H.t0+3*ST,{x:800,x2:0,d:2.2}));
   once(H,'zap',q>=HT.zap,()=>{const c=proj(...fn(HT.boom));ZAP.push({t0:T,life:.42,c:GR,z:1,x0:DISH.x,y0:DISH.y,x1:c[0],y1:c[1]});sfx('zap',H.t0+HT.zap,{x:DISH.x});});
   once(H,'boom',q>=HT.boom,()=>{const O=shipAt('raid',fn(HT.boom),dirOf(fn,HT.boom),bank(fn,HT.boom),1.55),[x,y]=O.c;breakShip(O,T,330);breakShip(O,T,190);explode(x,y,1,T);sfx('boom',H.t0+HT.boom);});
-  once(H,'asm',q>=HT.asm,()=>{const t0=H.t0+HT.asm;for(let d=0;d<4;d++)setDigit(d,H.str[d],t0+[1,0,.5,1.5][d]*ST,'asm');shown=H.str;sfx('asm',t0);});
+  once(H,'asm',q>=HT.asm,()=>{SHOT.length=0;/* war der Tab verdeckt, sind noch Torpedos unterwegs: sie duerfen die neue Zeit nicht treffen */const t0=H.t0+HT.asm;for(let d=0;d<4;d++)setDigit(d,H.str[d],t0+[1,0,.5,1.5][d]*ST,'asm');shown=H.str;sfx('asm',t0);});
   once(H,'maeh',q>=HT.maeh,()=>sfx('maeh',H.t0+HT.maeh));
   if(q>=HT.end)HOUR=null;}
 
@@ -720,6 +720,7 @@ function timeStr(){const d=new Date(vnow());let h=d.getHours();if(opt.h12){h%=12
 function update(T){const s=timeStr();
   if(shown===null){shown=s;for(let d=0;d<4;d++)setDigit(d,s[d],T+.15+d*.1,'asm');return;}
   if(HOUR&&!HOUR.ev.asm){HOUR.str=s;return;}
+  if(!HOUR)for(let d=0;d<4;d++)if(DG[d].ch!==shown[d])setDigit(d,shown[d],T,'asm');/* Sicherung: keine Ziffer bleibt weg */
   if(s===shown)return;
   if(!HOUR&&s.slice(0,2)!==shown.slice(0,2)&&s.slice(2)==='00'){startHour(s,T);return;}
   let k=0;const t0=gridT(T,1);for(let d=3;d>=0;d--)if(s[d]!==shown[d]){setDigit(d,s[d],t0+k*ST);sfx('flip',t0+k*ST,{r:[.667,.749,.891,1][d],v:k?.75:1,x:DX[d]});k++;}
