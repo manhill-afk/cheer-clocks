@@ -332,7 +332,8 @@ function hourStep(T){if(!HOUR)return null;const e=T-HOUR.t0,sh=shipAt(e);
     else if(e<3.9){u.al=0;}
     else if(e<4.9){const g=ease((e-3.9));u.x=lerp(400,u.hx,g);u.y=lerp(190,u.hy,g);u.sc=.4+.6*g;u.al=g;}
     else{if(u.lock){u.x=u.hx;u.y=u.hy;u.sc=1;u.al=1;u.lock=false;}u.lights=e<11.2?'off':'n';}}
-  if(e>11.5){for(const u of U){u.lock=false;u.lights='n';u.sc=1;u.al=1;}HOUR=null;return null;}
+  if(e>11.5){for(const w of HOUR.sweep)if(!w.done){w.done=1;w.G.mode=null;w.G.on=true;w.G.fresh=T;} /* Tab war verdeckt: Ziffern fertig legen */
+    for(const u of U){u.lock=false;u.lights='n';u.sc=1;u.al=1;}HOUR=null;return null;}
   return e<4.7?sh:null;}
 function cowState(T){let x=COW.x,y=COW.y,a=-.3+.3*Math.sin(T*.13),sc=1,al=1,beam=0;
   if(HOUR){const e=T-HOUR.t0;
