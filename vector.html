@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vector Clock · Cheer Clock &amp; Co.</title>
+<meta name="description" content="A vector screen like in old arcade machines: a simulated electron beam draws 3D digits, spaceships and the real starry sky over Frankfurt, line by line. On the hour a spaceship shoots the time to pieces.">
+<meta name="theme-color" content="#6a2a86">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cheer Clock &amp; Co.">
+<meta property="og:title" content="Vector Clock">
+<meta property="og:description" content="A vector screen like in old arcade machines: a simulated electron beam draws 3D digits, spaceships and the real starry sky over Frankfurt, line by line. On the hour a spaceship shoots the time to pieces.">
+<meta property="og:url" content="https://manhill-afk.github.io/cheer-clocks/vector.html">
+<meta property="og:image" content="https://manhill-afk.github.io/cheer-clocks/img/vector.jpg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="480">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>try{window.LANG=localStorage.getItem('cc-lang')==='de'?'de':'en'}catch(e){window.LANG='en'}if(window.LANG==='de'){document.documentElement.classList.add('cc-wait');setTimeout(function(){document.documentElement.classList.remove('cc-wait')},1500)}</script>
+<style>.cc-wait body{visibility:hidden}</style>
+<!-- Besucherzaehler ohne Cookies und ohne gespeicherte IP (GoatCounter) -->
+<script>window.goatcounter={path:function(){return location.pathname;}};</script>
+<script data-goatcounter="https://cheerclocks.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0c0a14;--ink:#efeaf6;--mut:#b4abc6;--acc:#6a2a86;--card:#191426;--line:#322a46}
+
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--acc);color:#fff;padding:28px max(4vw,16px) 30px}
+.top>*{max-width:1000px;margin-inline:auto}
+h1{font:400 clamp(32px,5vw,52px)/1.05 Righteous,system-ui,sans-serif;margin-block:0 8px}
+.top p{margin-block:0;font-size:17px;color:#f0def8}
+.wrap{overflow-x:auto;margin-top:22px}
+.dev{max-width:1000px;margin:0 auto;background:#0b0d10;border-radius:18px;padding:clamp(8px,2%,20px);box-shadow:0 22px 50px rgba(20,5,40,.5)}
+.dev canvas{display:block;width:100%;height:auto;aspect-ratio:var(--ar,3/2);border-radius:3px;background:#000}
+.dev.real{width:max-content;max-width:none}.dev.real canvas{width:var(--mm,74mm)}
+.cap{text-align:center;font-size:14px;color:#ecd9f6;margin-top:10px}
+.band{padding:26px max(4vw,16px)}
+.ctl{max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+.grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grp>b{margin-right:4px}
+.pill{position:relative;display:inline-flex}
+.pill input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.pill span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:var(--card);font-weight:600}
+.pill input:checked+span{background:var(--acc);border-color:var(--acc);color:#fff}
+.pill input:focus-visible+span,button:focus-visible{outline:3px solid #e0a020;outline-offset:2px}
+button{font:600 16px Outfit,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:var(--ink);color:var(--bg)}
+.tg{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500;cursor:pointer}
+.tg input{width:22px;height:22px;accent-color:var(--acc);margin:0}
+.facts{max-width:1000px;margin:6px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px 28px;border-top:2px solid var(--line);padding-top:22px}
+.facts b{display:block;font:400 32px/1.1 Righteous,system-ui,sans-serif;color:#d9a6f2}
+.facts p{margin:4px 0 0;color:var(--mut)}
+.note{max-width:1000px;margin:20px auto 0;font-size:14px;color:var(--mut)}
+.note a{color:inherit}
+
+/* oeffentliche Fassung */
+.pubnav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin:-16px auto 8px;font-size:15px}
+.pubnav a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600;opacity:.88}
+.pubnav a:hover,.pubnav a:focus-visible{opacity:1;text-decoration:underline}
+.pubnav .nx{margin-left:auto}
+@media (max-width:560px){.pubnav .nx{order:3;margin-left:0;flex-basis:100%}.pubnav .lang{margin-left:auto}}
+.lang{display:inline-flex;border:1px solid rgba(255,255,255,.6);border-radius:99px;overflow:hidden;flex:none}
+.lang button{border:0;border-radius:0;min-height:40px;padding:0 14px;background:transparent;color:#fff;font:600 13px/1 Outfit,system-ui,sans-serif;letter-spacing:.05em;cursor:pointer}
+.lang button:hover{background:rgba(255,255,255,.18);color:#fff}
+.lang button[aria-pressed=true]{background:#fff;color:#16121a}
+.lang button:focus-visible{outline:3px solid #ffd54a;outline-offset:-3px}
+.pubfoot{padding:0 max(4vw,16px) 34px}
+.pubfoot p{max-width:1000px;margin:0 auto;font-size:14px;color:var(--mut,#999)}
+.pubfoot a{color:inherit}
+</style>
+</head>
+<body>
+<header class="top">
+  <nav class="pubnav" aria-label="Clocks"><a href="./">← All clocks</a><a class="nx" href="cheerleader.html">Next: Cheer Clock →</a><div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="de" aria-pressed="false">DE</button></div></nav>
+  <h1>Vector Clock</h1>
+  <p>The fifteenth clock for the same board: a vector screen. A single simulated electron beam draws everything, line by line: 3D digits, spaceships and the real starry sky over Frankfurt.</p>
+  <div class="wrap"><div class="dev" id="dev"><canvas id="cv" role="img" aria-label="Vector Clock"></canvas></div></div>
+  <div class="cap" id="cap">JC3248W535 · 3.5″ IPS · 480 × 320 pixels</div>
+</header>
+
+<section class="band">
+  <div class="ctl">
+    <div class="grp" role="radiogroup" aria-label="Display">
+      <b>Display</b>
+      <label class="pill"><input type="radio" name="dp" id="dp35" value="d35"><span>3.5″ · 480 × 320</span></label>
+      <label class="pill"><input type="radio" name="dp" id="dp7" value="d7"><span>7″ · 800 × 480</span></label>
+    </div>
+    <div class="grp" role="radiogroup" aria-label="Speed">
+      <b>Speed</b>
+      <label class="pill"><input type="radio" name="sp" id="sp0" value="0"><span>Real time</span></label>
+      <label class="pill"><input type="radio" name="sp" id="sp6" value="6"><span>1 min = 6 s</span></label>
+      <label class="pill"><input type="radio" name="sp" id="sp3" value="3"><span>1 min = 3 s</span></label>
+    </div>
+    <div class="grp">
+      <button id="plus" type="button">+1 minute</button>
+      <button id="hour" type="button">Show the hour change</button>
+    </div>
+    <div class="grp" role="radiogroup" aria-label="Mishaps">
+      <b>Mishaps</b>
+      <label class="pill"><input type="radio" name="ic" id="ic0" value="off"><span>Off</span></label>
+      <label class="pill"><input type="radio" name="ic" id="ic1" value="rare"><span>Rarely (≈ once an hour)</span></label>
+      <label class="pill"><input type="radio" name="ic" id="ic2" value="often"><span>Often (demo)</span></label>
+    </div>
+    <div class="grp">
+      <button id="gj" type="button">Space chase</button>
+      <button id="gs" type="button">Shooting stars</button>
+      <button id="gm" type="button">Magnet</button>
+      <button id="gb" type="button">Blackout</button>
+      <button id="gl" type="button">Lissajous</button>
+    </div>
+    <div class="grp" role="radiogroup" aria-label="Phosphor">
+      <b>Phosphor</b>
+      <label class="pill"><input type="radio" name="co" id="conen" value="neon"><span>Neon</span></label>
+      <label class="pill"><input type="radio" name="co" id="cogrn" value="green"><span>Phosphor green</span></label>
+    </div>
+    <div class="grp" role="radiogroup" aria-label="Viewing direction">
+      <b>Looking</b>
+      <label class="pill"><input type="radio" name="vw" id="vw90" value="90"><span>East</span></label>
+      <label class="pill"><input type="radio" name="vw" id="vw180" value="180"><span>South</span></label>
+      <label class="pill"><input type="radio" name="vw" id="vw270" value="270"><span>West</span></label>
+      <label class="pill"><input type="radio" name="vw" id="vw0" value="0"><span>North</span></label>
+    </div>
+    <div class="grp">
+      <label class="tg"><input type="checkbox" id="snd">Sound</label>
+      <label class="tg"><input type="checkbox" id="mus">On-board music</label>
+      <label class="tg"><input type="checkbox" id="flick">Flicker (caution: epilepsy)</label>
+      <label class="tg"><input type="checkbox" id="cons">Constellations</label>
+      <label class="tg"><input type="checkbox" id="h12">12-hour</label>
+      <label class="tg"><input type="checkbox" id="lead">Leading zero</label>
+      <label class="tg"><input type="checkbox" id="real">Actual size (approx.)</label>
+    </div>
+  </div>
+  <div class="facts">
+    <div><b>1 beam for everything</b><p>The whole picture is made of lines that a simulated electron beam draws one after another. The beam has momentum: at corners it slows down and glows brighter, and it overshoots its target by a tiny bit.</p></div>
+    <div><b>Afterglow</b><p>The beam makes a phosphor glow, and the glow then fades. Bright parts dim quickly, while a faint rest lingers. That’s why spaceships and torpedoes leave a trail.</p></div>
+    <div><b>Real flicker</b><p>The more lines there are in the picture, the longer the beam takes for one round and the less often it refreshes each line. The number at the bottom right of the screen shows how many rounds it manages per second. Flicker is off by default here; the checkbox turns it on. Take care if you have photosensitive epilepsy: the show on the hour then flashes more than three times a second.</p></div>
+    <div><b>Real sky</b><p>704 stars with their real brightness and colour, plus the Moon, the Sun and the planets, just as they stand over Frankfurt right now. That’s true during the day as well; you just can’t see the stars outside then. Every few seconds a constellation lights up and shows its name.</p></div>
+    <div><b>3D digits</b><p>Every digit is a wireframe solid that sways a little so you can see its depth. When the minute changes, it flips over.</p></div>
+    <div><b>5 gags</b><p>Two spaceships chase each other. Shooting stars come from the direction they really come from at this time of year. A magnet bends the picture because it deflects the beam. In a blackout, only a knock on the case helps. And Lissajous figures show what an octave, a fifth, a fourth and a third look like. With “Sound” on, they buzz along.</p></div>
+    <div><b>On the beat</b><p>Shots, hits and explosions lock on to the music and become part of the drums. On the hour something bleats. And the pitch of the tube’s hum in the background depends on the refresh rate at the bottom right.</p></div>
+    <div><b>:00 Attack</b><p>On the hour a spaceship shoots the old time to pieces, digit by digit. Then the ground station’s laser hits it, and the new time assembles itself out of the explosion.</p></div>
+    <div><b>Night shift</b><p>From 10 pm to 6 am the digits glow more dimly and the spaceships stay in the hangar, except in the demo. Only the attacker on the hour doesn’t play along.</p></div>
+  </div>
+  <p class="note">Prototype: shapes, flow and readability. The stars, the constellations, the Moon, the Sun and the planets are real, and so are their positions; the Sun, Moon and planets are accurate to a fraction of a degree. Only the way they are drawn cheats: the Moon is about seven times too big, bright and faint stars are closer together in brightness than in reality, and their colours are stronger. A digit change takes just under 1 second. On the hour the time is unreadable for just under 4 seconds. The beam is calculated step by step, with mass and damping, and writes into a glow buffer that fades a little in every frame. The ESP32 is meant to do it the same way. Neon colours need three glow buffers there, phosphor green only one. Without “Flicker” the beam finishes the whole picture in every frame. Star data: excerpt from the <a href="https://codeberg.org/astronexus/hyg">HYG database v4.4</a> by David Nash, licence <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+</section>
+
+<script>
+{
+const W=800,PI=Math.PI,TAU=2*PI,DEG=PI/180;
+/* Welt: 800 breit, HH hoch. S = Geraetepixel je Einheit, HY = Horizont, DCY = Mitte der Ziffern */
+let S=.6,HH=533.333,HY=496,DCY=212,PW=480,PH=320;
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let seed=(Date.now()%2147483000)+7;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const gs=()=>(rnd()+rnd()+rnd()+rnd()-2)*1.732;
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const ease=p=>p<=0?0:p>=1?1:p<.5?2*p*p:1-2*(1-p)*(1-p);
+const eout=p=>p<=0?0:p>=1?1:1-(1-p)*(1-p)*(1-p);
+const lerp=(a,b,u)=>a+(b-a)*u;
+const bump=(e,t,d)=>e>t&&e<t+d?Math.sin((e-t)/d*PI):0;
+/* Farben als Lichtmengen fuer Rot, Gruen, Blau */
+const CY=[.03,.72,1],MG=[1,.07,.5],WH=[.85,.95,1],GR=[.12,1,.3],AM=[1,.42,.04],RD=[1,.09,.05],VI=[.42,.14,1],BL=[.09,.26,1],OR=[1,.24,.03],YE=[1,.75,.15];
+
+/* ================= Strahl-Emulator =================
+   Der Strahl ist ein kleiner Leuchtfleck mit Masse und Daempfung, der einem Ziel nachlaeuft. Jeder Schritt dauert gleich lang und gibt gleich viel Licht ab.
+   Wo er langsam ist (Anfang, Ecken, Ende), wird es dadurch von selbst heller. Das Licht sammelt sich im Leuchtspeicher (drei Farben) und verglimmt. */
+let FR,FG,FB,IM,U32,MASK,KA,KW,RAD=2,GWX=[],GWY=[],SIG=.72;  /* KA: Kacheln 8 x 8, in denen gerade etwas leuchtet. Der schwarze Rest wird nicht gerechnet */
+const W2=.3,DMP=.42;            /* Federkraft und Daempfung der Ablenkung: leichtes Ueberschwingen */
+const NT=2048,TMX=7,TM=new Uint8Array(NT+1),DK=new Float32Array(NT+1),TMI=NT/Math.sqrt(TMX);
+for(let i=0;i<=NT;i++){const v=(i/NT)*(i/NT)*TMX;TM[i]=Math.round(255*Math.pow(1-Math.exp(-v*1.5),1/2.2));}
+let dkDt=-1;
+/* Leuchtstoff: hell verglimmt er schnell, der schwache Rest haelt laenger */
+function decayTab(dt){if(Math.abs(dt-dkDt)<1e-5)return;dkDt=dt;for(let i=0;i<=NT;i++){const m=(i/NT)*(i/NT)*TMX;DK[i]=Math.exp(-dt/(.042+.07/(1+m*14)));}}
+let CUT=[];                     /* die Ecken des Leuchtflecks sind so schwach, dass sie entfallen koennen */
+function spot(){GWX=[];GWY=[];CUT=RAD===3?[2,1,0,0,0,1,2]:[1,0,0,0,1];const n=2*RAD+1,q=1/(SIG*Math.sqrt(TAU));
+  for(let k=0;k<16;k++){const ph=(k+.5)/16-.5,a=new Float32Array(n),b=new Float32Array(n);for(let o=0;o<n;o++){const d=o-RAD-ph,w=Math.exp(-d*d/(2*SIG*SIG));a[o]=w*q;b[o]=w;}GWX.push(a);GWY.push(b);}}
+let cr=0,cg=0,cb=0;
+function dep(x,y,e){const ix=Math.round(x),iy=Math.round(y);if(!(ix>=RAD&&iy>=RAD&&ix<PW-RAD&&iy<PH-RAD))return;
+  const ka=ix-RAD>>3,kb=ix+RAD>>3,kc=(iy-RAD>>3)*KW,kd=(iy+RAD>>3)*KW;KA[kc+ka]=KA[kc+kb]=KA[kd+ka]=KA[kd+kb]=1;
+  const wx=GWX[((x-ix+.5)*16)&15],wy=GWY[((y-iy+.5)*16)&15],n=2*RAD+1;let o=(iy-RAD)*PW+ix-RAD;
+  for(let j=0;j<n;j++,o+=PW){const a=wy[j]*e,r=a*cr,g=a*cg,b=a*cb,q=CUT[j];for(let i=q;i<n-q;i++){const w=wx[i],k=o+i;FR[k]+=w*r;FG[k]+=w*g;FB[k]+=w*b;}}}
+/* dasselbe nur in einen der drei Farbspeicher: am Magneten landet jede Farbe an einer anderen Stelle */
+function dep1(F,c,x,y,e){const ix=Math.round(x),iy=Math.round(y);if(!(ix>=RAD&&iy>=RAD&&ix<PW-RAD&&iy<PH-RAD))return;
+  const ka=ix-RAD>>3,kb=ix+RAD>>3,kc=(iy-RAD>>3)*KW,kd=(iy+RAD>>3)*KW;KA[kc+ka]=KA[kc+kb]=KA[kd+ka]=KA[kd+kb]=1;
+  const wx=GWX[((x-ix+.5)*16)&15],wy=GWY[((y-iy+.5)*16)&15],n=2*RAD+1;let o=(iy-RAD)*PW+ix-RAD;
+  for(let j=0;j<n;j++,o+=PW){const r=wy[j]*e*c,q=CUT[j];for(let i=q;i<n-q;i++)F[o+i]+=wx[i]*r;}}
+/* Verzerrungen des ganzen Bildes: Wackeln, Hochspannung, Magnet, Bildausfall */
+const DIS={ox:0,oy:0,hv:1,sx:1,sy:1,on:false,mx:0,my:0,ms:0,tw:0,gain:1};
+function beamAt(x,y,e,mask){
+  if(mask===4){dep(x,y,e);return;}                               /* der Magnet selbst bleibt unverzerrt */
+  if(mask){const ix=x|0,iy=y|0;if(ix<0||iy<0||ix>=PW||iy>=PH)return;e*=MASK[iy*PW+ix];if(e<=0)return;}
+  if(!DIS.on){dep(x,y,e);return;}
+  const cx=PW/2,cy=DCY*S;let dx=(x-cx)*DIS.sx,dy=(y-cy)*DIS.sy;
+  if(DIS.tw){const a=DIS.tw*(dx*dx+dy*dy)/(PW*PW*.25),c=Math.cos(a),s=Math.sin(a),t=dx*c-dy*s;dy=dx*s+dy*c;dx=t;}
+  x=cx+dx;y=cy+dy;
+  if(DIS.ms>.01){const mx=DIS.mx*S,my=DIS.my*S,ax=x-mx,ay=y-my,g=DIS.ms*Math.exp(-(ax*ax+ay*ay)/(2*(112*S)*(112*S)));
+    if(g>.02){/* jede Farbe wird etwas anders abgelenkt: Farbsaeume wie bei einer echten Roehre */
+      const a=1.25*g,q=1-.3*g,d=.13*a,w=d*d,cd=1-w*(1/2-w*(1/24-w*(1/720-w/40320))),sd=d*(1-w*(1/6-w*(1/120-w*(1/5040-w/362880))));let c=Math.cos(a)*q,s=Math.sin(a)*q;
+      for(let k=0;k<3;k++){const h=k===0?cr:k===1?cg:cb;if(h)dep1(k===0?FR:k===1?FG:FB,h,mx+ax*c-ay*s,my+ax*s+ay*c,e);const t=c*cd-s*sd;s=s*cd+c*sd;c=t;/* von Farbe zu Farbe um den kleinen Winkel d weiter */}
+      return;}}
+  dep(x,y,e);}
+/* eine Liste von Strichen ist ein Bilddurchlauf */
+let LIST=[],LI=0,bx=0,by=0,btime=0,bstart=0,SPD=6.4e5,STEPS=0,HZ=50,hzN=0,hzT=0,LOAD=0,loadN=0,loadB=0;
+const GAIN=.34;
+const ln=(c,z,p,m)=>{if(z>.002&&p.length>3)LIST.push({c,z,p,m:m||0,d:0,q:0});};
+const dot=(c,z,x,y,m)=>{if(z>.002)LIST.push({c,z,p:[x,y],m:m||0,d:1,q:0});};
+function stroke(s,k){const p=s.p,n=p.length,nv=opt.flick?1+(rnd()-.5)*.1:1,e=s.z*GAIN*nv*k*DIS.gain,hv=DIS.hv,cx=PW/2,cy=PH/2,jx=opt.flick?(rnd()-.5)*.24:0,jy=opt.flick?(rnd()-.5)*.24:0;
+  const X=i=>(p[i]*S+DIS.ox-cx)*hv+cx+jx,Y=i=>(p[i]*S+DIS.oy-cy)*hv+cy+jy;cr=s.c[0];cg=s.c[1];cb=s.c[2];
+  let tx=X(0),ty=Y(1),st=0;const ju=Math.hypot(tx-bx,ty-by);st+=3+ju*.02;loadN+=s.z*n;
+  if(s.d){beamAt(tx,ty,e*SIG*2.5,s.m);bx=tx;by=ty;return st+2;}
+  /* Sprung zum Anfang mit dunklem Strahl; ein kleiner Rest vom Schwung bleibt */
+  const rs=ju>1?Math.min(.7,ju*.006)/ju:0;bx=tx+(bx-tx)*rs;by=ty+(by-ty)*rs;let vx=0,vy=0;const m=s.m;
+  for(let i=2;i<n;i+=2){const x1=X(i),y1=Y(i+1),dx=x1-tx,dy=y1-ty,L=Math.hypot(dx,dy),N=Math.max(1,Math.round(L)),ux=dx/N,uy=dy/N,q=s.q?clamp(s.q*S/(L+.01),.22,5):1,eq=e*q;
+    for(let a=0;a<N;a++){tx+=ux;ty+=uy;vx+=(tx-bx)*W2-vx*DMP;vy+=(ty-by)*W2-vy*DMP;bx+=vx;by+=vy;beamAt(bx,by,eq,m);}
+    tx=x1;ty=y1;const dw=s.q?0:i+2<n?3:5;for(let a=0;a<dw;a++){vx+=(tx-bx)*W2-vx*DMP;vy+=(ty-by)*W2-vy*DMP;bx+=vx;by+=vy;beamAt(bx,by,e,m);}
+    st+=N+dw;}
+  return st;}
+/* Der Strahl laeuft in seiner eigenen Zeit. Reicht die Zeit eines Bildes nicht fuer die ganze Liste, macht er im naechsten Bild weiter: das Flackern entsteht von selbst */
+function beam(T,dt){
+  if(!opt.flick){build(T);let st=0;const k=dt*52;for(const s of LIST)st+=stroke(s,k);STEPS=st;LI=LIST.length;btime=T;endPass(T);return;}
+  if(T-btime>.09)btime=T-.034;
+  for(let g=0;g<9000&&btime<T;g++){
+    if(LI>=LIST.length){const nx=Math.max(btime,bstart+1/62);if(LIST.length)endPass(T);if(nx>=T){btime=nx;LIST=[];LI=0;break;}btime=bstart=nx;build(T);LI=0;STEPS=0;if(!LIST.length){btime=T;break;}}
+    const st=stroke(LIST[LI++],1);STEPS+=st;btime+=st/SPD;}}
+function endPass(T){hzN++;loadB=loadN;loadN=0;}
+/* Leuchtspeicher -> Bild, danach verglimmt er ein Stueck. Dazu der Lichthof im Glas: verkleinert, weichgezeichnet, dazuaddiert */
+let B1,B2;
+function mkBloom(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),im=x.createImageData(w,h);return {w,h,c,x,im,u:new Uint32Array(im.data.buffer),a:[0,1,2].map(()=>new Float32Array(w*h)),t:new Float32Array(w*h)};}
+function blur(a,t,w,h){for(let y=0;y<h;y++){const o=y*w,p=o+w-1;t[o]=a[o]*.375+(a[o]+a[o+1])*.25+(a[o]+a[o+2])*.0625;t[o+1]=a[o+1]*.375+(a[o]+a[o+2])*.25+(a[o]+a[o+3])*.0625;
+    for(let k=o+2;k<p-1;k++)t[k]=a[k]*.375+(a[k-1]+a[k+1])*.25+(a[k-2]+a[k+2])*.0625;t[p-1]=a[p-1]*.375+(a[p-2]+a[p])*.25+(a[p-3]+a[p])*.0625;t[p]=a[p]*.375+(a[p-1]+a[p])*.25+(a[p-2]+a[p])*.0625;}
+  for(let y=0;y<h;y++){const o=y*w,u1=y>0?-w:0,d1=y<h-1?w:0,u2=y>1?-2*w:u1,d2=y<h-2?2*w:d1;for(let x=0;x<w;x++){const k=o+x;a[k]=t[k]*.375+(t[k+u1]+t[k+d1])*.25+(t[k+u2]+t[k+d2])*.0625;}}}
+/* Lange Pause zwischen zwei Bildern (Fenster verdeckt, langsames Geraet): der Leuchtstoff verglimmt trotzdem in echter Zeit */
+function fade(s){const f=Math.exp(-s/.1);for(let ki=0;ki<KA.length;ki++){if(!KA[ki])continue;for(let y=0,k=(ki/KW|0)*8*PW+(ki%KW)*8;y<8;y++,k+=PW-8)for(let x=0;x<8;x++,k++){FR[k]*=f;FG[k]*=f;FB[k]*=f;}}}
+function expose(dt){decayTab(dt);const grn=opt.col==='green',bw=B1.w,[a0,a1,a2]=B1.a;a0.fill(0);a1.fill(0);a2.fill(0);
+  for(let ki=0;ki<KA.length;ki++){if(!KA[ki])continue;const xa=(ki%KW)*8,ya=(ki/KW|0)*8;let live=0;for(let y=ya;y<ya+8;y++){const bo=(y>>2)*bw;let k=y*PW+xa;for(let x=xa;x<xa+8;x+=4){const q=bo+(x>>2);let s0=a0[q],s1=a1[q],s2=a2[q];for(const ke=k+4;k<ke;k++){let r=FR[k],g=FG[k],b=FB[k];const m=r>g?(r>b?r:b):(g>b?g:b);
+    if(m<.0005){if(m>0)FR[k]=FG[k]=FB[k]=0;U32[k]=0xff000000;continue;}live=1;
+    const mi=m>=TMX?NT:(Math.sqrt(m)*TMI)|0,f=DK[mi];FR[k]=r*f;FG[k]=g*f;FB[k]=b*f;let ir,ig,ib;
+    if(grn||m>.8){if(grn){const v=.3*r+.55*g+.15*b,l=.55*m+.7*v;r=l*.2;g=l;b=l*.34;}
+      const w=m>.8?(m-.8)*.3:0;r+=w;g+=w;b+=w;ir=r>=TMX?NT:(Math.sqrt(r)*TMI)|0;ig=g>=TMX?NT:(Math.sqrt(g)*TMI)|0;ib=b>=TMX?NT:(Math.sqrt(b)*TMI)|0;}
+    else{/* Wurzeln sind teuer: die groesste kennen wir schon, und Farben ohne Licht brauchen keine */ir=r===m?mi:r>0?(Math.sqrt(r)*TMI)|0:0;ig=g===m?mi:g>0?(Math.sqrt(g)*TMI)|0:0;ib=b===m?mi:b>0?(Math.sqrt(b)*TMI)|0:0;}
+    s0=Math.fround(s0+r);s1=Math.fround(s1+g);s2=Math.fround(s2+b);U32[k]=0xff000000|TM[ib]<<16|TM[ig]<<8|TM[ir];}
+    a0[q]=s0;a1[q]=s1;a2[q]=s2;}}if(!live)KA[ki]=0;}
+  ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;ctx.putImageData(IM,0,0);
+  const w2=B2.w;for(let c=0;c<3;c++){const s=B1.a[c],d=B2.a[c];d.fill(0);for(let y=0;y<B1.h;y++)for(let x=0;x<bw;x++)d[(y>>2)*w2+(x>>2)]+=s[y*bw+x];blur(s,B1.t,bw,B1.h);blur(s,B1.t,bw,B1.h);blur(d,B2.t,w2,B2.h);blur(d,B2.t,w2,B2.h);}
+  out(B1,.0062);out(B2,.00034);
+  ctx.globalCompositeOperation='lighter';ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(B1.c,0,0,B1.w*4,B1.h*4);ctx.drawImage(B2.c,0,0,B2.w*16,B2.h*16);ctx.globalCompositeOperation='source-over';}
+function out(B,g){const [r,q,b]=B.a,u=B.u,f=v=>{v*=g;return TM[v>=TMX?NT:(Math.sqrt(v)*TMI)|0];};for(let i=0;i<u.length;i++)u[i]=0xff000000|f(b[i])<<16|f(q[i])<<8|f(r[i]);B.x.putImageData(B.im,0,0);}
+
+/* Strich-Schrift auf einem 4 x 6 Gitter, jedes Zeichenpaar ist ein Punkt */
+const FN={A:'0602204246 0444',B:'06003041423303 3344453606',C:'4130100105163645',D:'06003041453606',E:'40000646 0333',F:'400006 0333',G:'41301001051636454323',H:'0006 4046 0343',I:'2026',J:'4045361605',K:'0006 400346',L:'000646',M:'0600234046',N:'06004640',
+  O:'103041453616050110',P:'06003041423303',Q:'103041453616050110 2446',R:'06003041423303 2346',S:'413010010213334445361605',T:'0040 2026',U:'000516364540',V:'002640',W:'0016233640',X:'0046 4006',Y:'002340 2326',Z:'00400646',
+  0:'103041453616050110',1:'112026 1636',2:'01103041420646',3:'01103041423313 334445361605',4:'36300444',5:'400002324345361605',6:'4130100105163645443303',7:'004016',8:'103041423313020110 1304051636454433',9:'0516364541301001021343','-':'1333',':':'2122 2425'};
+const txtW=(s,h)=>s.length*h*.92-h*.25;
+function txt(s,x,y,h,c,z,m){const k=h/6;for(const ch of s){const g=FN[ch];if(g)for(const st of g.split(' ')){const p=[];for(let i=0;i<st.length;i+=2)p.push(x+st[i]*k,y+st[i+1]*k);ln(c,z,p,m);}x+=h*.92;}}
+
+/* ================= Echter Himmel =================
+   Sterne: RA und Dec in 0,01 Grad, Helligkeit und Farbindex B-V mal 100 (HYG-Datenbank v4.4, David Nash, CC BY-SA 4.0) */
+const STARS='10129 -1672 -144 1,21392 1918 -5 124,27923 3878 3 0,7917 4600 8 80,7863 -820 18 -3,11483 522 40 43,8879 741 45 150,29770 887 76 22,6898 1651 87 154,20130 -1116 98 -23,24735 -2643 106 187,11633 2803 116 99,34441 -2962 117 14,31036 4528 125 9,15209 1197 136 -9,10466 -2897 150 -21,11365 3189 158 3,26340 -3710 162 -23,8128 635 164 -22,8157 2861 165 -13,8405 -120 169 -18,8519 -194 174 -20,19351 5596 176 -2,5108 4986 179 48,27604 -3438 179 -3,16593 6175 181 106,10710 -2639 183 67,20689 4931 185 -10,8988 4495 190 8,9943 1640 193 0,3795 8926 197 64,9567 -1796 198 -24,14190 -866 199 144,3179 2346 201 115,15499 1984 201 113,1090 -1799 204 102,28382 -2630 205 -13,21167 -3637 206 101,210 2909 207 -4,1743 3562 207 158,8694 -967 207 -17,22268 7416 207 147,26373 1256 208 16,4704 4096 209 0,3097 4233 210 137,17726 1457 214 9,1418 6072 215 -5,12090 -4000 221 -27,23367 2671 222 3,20098 5493 223 6,30556 4026 223 67,1013 5654 224 117,26915 5149 224 152,8300 -30 225 -17,229 5915 228 38,24008 -2262 229 -12,25254 -3429 229 114,16546 5638 234 3,22125 2707 235 97,32605 988 238 152,26562 -3903 239 -17,17846 5369 241 4,25759 -1572 243 6,34594 2808 244 166,11102 -2930 245 -8,31964 6259 245 26,31155 3397 248 102,34619 1521 249 0,4557 409 254 163,24929 -1057 254 4,16853 2052 256 13,24136 -1981 256 -6,8318 -1782 258 21,18395 -1754 258 -11,28565 -2988 260 6,22925 -938 261 -7,23607 643 263 117,2866 2081 264 17,8491 -3407 265 -12,8993 3721 265 -8,18860 -2340 265 89,2145 6024 266 16,20867 1840 268 58,7425 3317 269 149,26269 -3730 270 -18,10929 -3710 271 162,27525 -2983 272 138,29656 1061 272 151,24359 -369 273 158,24600 6151 273 91,19042 -145 274 37,8386 -591 275 -21,20015 -3671 275 7,22272 -1604 275 15,26587 457 276 117,7696 -509 278 16,24756 2149 278 95,25866 1439 278 116,26261 5230 279 95,23379 -4117 280 -22,8206 -2076 281 81,25032 3160 281 65,24897 -2822 282 -21,27699 -2542 282 102,331 1518 283 -19,12189 -2430 283 46,5853 3188 284 27,5687 2411 285 -9,19554 1096 285 93,32676 -1613 285 18,29624 4513 286 0,9574 2251 287 162,4457 -4030 288 13,28744 -2102 288 38,11179 829 289 -10,19401 3832 289 -11,23971 -2611 289 -18,5946 4001 290 -20,24530 -2559 290 30,32289 -557 290 83,4620 5351 291 72,34075 3022 293 85,18747 -1652 294 -1,33145 -32 295 97,5951 -1351 297 159,8441 2114 297 -15,14646 2377 297 81,27145 -3042 298 98,19973 -2317 299 92,26690 -4013 299 51,28635 1386 299 1,3239 3499 300 14,16742 4450 300 114,23018 7183 300 6,25297 -3805 300 -20,32848 -3736 300 -8,5573 4779 301 -12,9508 -3006 302 -16,10576 -2383 302 -8,18253 -2262 302 133,7549 4382 303 54,21802 3831 304 19,29268 2796 305 109,30525 -1478 305 79,10098 2513 306 138,15558 4150 306 160,28814 6766 307 99,27441 -3676 310 158,13385 595 311 98,16241 -1619 311 123,8774 -3577 312 115,13480 4804 312 22,25876 2484 312 8,14026 3439 314 155,25876 3681 316 144,14322 5168 317 48,25720 6571 317 -12,28141 -2699 317 -11,7663 4123 318 -15,7246 696 319 48,7637 -2237 319 146,25442 938 319 116,26746 -3704 319 119,31823 3023 321 99,35484 7763 321 103,23034 -4065 322 -23,24458 -469 323 97,27533 -290 323 94,32216 7056 323 -20,30283 -82 324 -7,21159 -2668 325 109,22602 -2528 325 167,28474 3269 325 -5,983 3086 327 127,26050 -2500 327 -19,34366 -1582 327 7,7823 -1621 329 -11,23123 5897 329 117,9372 2251 331 160,4629 3884 332 153,18386 5703 332 8,26976 -977 332 99,28674 -2767 332 117,16856 1543 333 0,11732 -2486 334 122,2860 6367 335 -15,8112 -240 335 -24,10132 1290 335 44,12757 6072 335 86,29137 311 336 32,13169 642 338 69,20367 -60 338 11,8378 993 339 -16,19390 340 339 157,33271 5820 339 156,6717 1587 340 18,6017 1249 341 -10,20738 -4169 341 -22,31132 6184 341 91,34037 1083 341 -9,2827 2958 342 49,24003 -3840 342 -21,26661 2772 342 75,15417 2342 343 31,28656 -488 343 -10,15427 4291 345 3,1227 5782 346 59,1715 -1018 346 116,22888 3331 346 96,4083 324 347 9,15183 1676 348 -3,25072 3892 348 92,2602 -1594 349 73,10543 -2793 349 173,16962 3309 349 140,22549 4039 349 96,10246 -3251 350 -12,11003 2198 350 37,34242 6620 350 105,29969 1949 351 157,34250 2460 351 93,5581 -976 352 92,14529 989 352 52,28252 3336 352 0,28443 -2111 352 115,33255 620 352 9,6715 1918 353 101,12413 919 353 148,17325 -3186 354 95,23741 -343 354 -4,26440 -1540 354 26,6447 -3380 355 -11,8674 -1482 355 10,27526 7273 355 49,486 -882 356 121,16984 -1478 356 111,11611 2440 357 93,13591 4716 357 1,21796 3037 357 130,23045 -3626 357 153,10952 1654 358 11,30451 -1254 358 88,2450 4863 359 127,7940 -684 359 -11,8612 -2245 359 48,17767 176 359 52,2101 -818 360 107,10320 3396 360 10,14268 -4047 360 37,23426 -2814 360 136,4250 2726 361 -10,5120 903 361 89,15265 -1235 361 101,2287 1535 362 97,5729 2405 362 -7,11631 -3797 362 171,34548 4233 362 -10,30939 1460 364 43,6495 1563 365 98,14288 6306 365 36,23655 1542 365 7,33721 -2 365 41,23196 2911 366 32,23466 -2978 366 -18,21110 6438 367 -5,7280 561 368 -16,13090 -3319 368 -18,29685 1853 368 131,34736 -2117 368 120,924 5390 369 -20,7562 4108 369 115,17651 4778 369 118,32502 -1666 369 32,4988 -2176 370 161,26944 2925 370 94,34929 328 370 92,7356 244 371 -18,8910 -1417 371 34,11805 -4058 371 101,23770 448 371 15,27184 956 371 16,29883 641 371 86,5323 -946 372 88,5622 2411 372 -10,8988 5428 372 101,31623 4393 372 161,5179 973 373 -8,22156 189 373 0,26838 5687 373 118,34315 -758 373 163,2787 -1034 374 114,24548 1915 374 30,31870 3805 374 39,26697 271 375 4,8783 -2088 376 98,9720 -703 376 -11,28617 -2174 376 101,29243 5173 376 15,33782 5028 376 3,4267 5590 377 169,5630 4258 377 43,6573 1754 377 98,8469 -260 377 -19,30991 1591 377 -6,32167 -2241 377 100,33175 2535 377 44,11143 2780 378 102,14775 5904 378 29,22029 1373 378 4,31192 -950 378 0,4737 4486 379 98,16333 3421 379 104,4802 -2899 380 54,11471 -2680 380 -16,23370 1054 380 27,28928 5337 380 95,30341 4674 380 127,6889 -3056 381 96,23569 2630 381 2,35439 4646 381 98,3051 276 382 2,13971 3680 382 7,17285 6933 382 161,24773 198 382 2,26487 4601 382 -18,15652 -1684 383 146,5608 3229 384 2,15820 931 384 -15,27189 2876 384 -2,27344 -2106 384 20,29704 7027 384 89,9553 -3344 385 86,18837 6979 385 -12,23911 1566 385 48,27592 2177 385 117,27880 -824 385 132,1419 3850 386 13,6955 -1430 386 108,8280 -3547 386 113,26906 3725 386 135,33541 -139 386 -6,5646 2437 387 -6,22077 -566 387 39,23922 -2921 387 -20,29812 101 387 63,2838 1929 388 -5,14819 2601 388 122,4411 -890 389 109,10353 -2418 389 174,13859 231 389 -6,18498 -67 389 3,29908 3508 389 102,14496 -114 390 131,20276 -3941 390 119,6079 599 391 3,12642 -391 391 -1,23388 -1479 391 101,24494 4631 391 -15,25507 3093 392 -2,29042 -1785 392 23,31896 525 392 55,4356 5276 393 76,6908 -335 393 -21,24170 -2067 393 -5,27016 293 393 3,11531 -955 394 102,11595 -2895 394 16,13117 1815 394 108,31429 4117 394 3,3086 7242 395 0,9917 -1926 395 104,6217 4771 396 -2,13516 4178 396 46,29097 -4062 396 -10,30387 4771 396 145,35074 -2010 396 108,6601 -3402 397 147,8787 3915 397 113,13003 -3531 397 94,23774 -3363 397 -4,34163 2357 397 107,5974 3579 398 2,32350 4559 398 89,3000 -2108 399 155,9371 -627 399 132,17098 1053 400 42,24300 -1946 400 8,2592 5069 401 -10,7138 -325 401 -15,10603 2057 401 90,10870 -2677 401 -15,22049 -3779 401 -16,24047 5857 401 53,30735 3037 401 40,13263 -2771 402 127,18210 -2473 402 33,28491 1507 402 108,28542 -574 402 108,3433 3385 403 2,7585 6044 403 92,13167 2876 403 101,27136 250 403 86,30830 1130 403 -12,35983 686 403 42,6297 -684 404 33,17646 653 404 150,21630 5185 404 50,33884 -12 404 -8,4727 4961 405 60,17028 603 405 -6,20737 1580 405 152,21514 -3789 405 -3,34240 -1359 405 157,7409 1351 406 116,11398 2690 406 154,17122 -1768 406 22,22091 -3517 406 136,21400 -600 407 51,33729 5842 407 78,1183 2427 408 110,3987 33 408 -21,4560 -2362 408 16,10355 -1204 408 142,16494 -1830 408 108,28383 4395 408 140,31649 -1723 408 -1,32052 1980 408 111,8423 929 409 95,23718 1814 409 162,2420 4141 410 54,4105 4923 410 51,28751 -3934 410 116,4017 -3986 411 101,10594 -1563 411 -11,14787 -1485 411 92,28737 -3790 411 4,6372 4841 412 94,9060 965 412 17,18130 873 412 97,29882 -4187 412 106,31296 -2692 412 163,8099 -781 413 94,9724 2021 413 -11,23846 -1673 413 100,31152 -2527 413 43,35499 563 413 51,5272 1294 414 111,5658 2395 414 -5,12941 570 414 0,23323 3136 414 -13,23940 2688 414 123,32616 2565 414 43,33399 3775 414 145,10797 -49 415 0,26092 3715 415 -1,35510 4433 415 -7,9103 2326 416 84,11228 3178 416 32,26159 -2418 416 28,825 6293 417 13,5736 -3620 417 93,33421 -778 417 98,21322 -1027 418 132,21410 4609 418 9,24909 -3526 418 154,33376 5704 418 28,34016 -2704 418 -10,20736 -3445 419 152,28142 2055 419 48,8270 595 420 -14,11921 -2288 420 72,15697 3671 420 91,24853 4244 420 -1,34167 1217 420 50,34399 -3254 420 95,5227 5994 421 42,6634 2229 421 14,25149 8204 421 90,30740 6299 421 20,4265 3832 422 34,5671 -2325 422 43,24165 -3680 422 -18,24676 -1846 422 22,27519 7134 422 -9,28179 -475 422 109,28363 3690 422 158,31142 3072 422 105,31935 3939 422 10,34858 -605 422 155,11583 2888 423 112,19797 2788 423 57,20642 -3304 423 39,21041 154 423 12,24219 4493 423 -4,28660 -3706 423 52,32588 5878 423 224,32670 4931 423 -12,1718 8626 424 121,4103 -1386 424 -12,18844 4136 424 59,24785 -3470 424 -17,26535 -1288 424 9,34897 -909 424 111,6165 5035 425 -1,6891 1016 425 18,6917 4126 425 117,7729 -875 425 -19,12571 4319 425 155,19336 -4018 425 22,21688 7570 425 143,32636 6112 425 47,1738 4724 426 1,2635 916 426 94,5345 -2163 426 -11,7351 6634 426 -1,13462 1186 426 14,26414 -3864 426 108,27038 2160 426 41,33095 6463 426 38,1574 789 427 95,4124 1011 427 31,6388 889 427 -5,6954 1251 427 12,7056 2296 427 -11,31166 1612 427 104,35199 638 427 106,6658 2281 428 26,14427 8133 428 149,15679 -3107 428 143,26184 -2987 428 40,30335 5657 428 11,32056 -1683 428 89,33250 3318 428 47,5422 40 429 57,7989 -1318 429 -23,17823 -3391 429 -10,23601 7779 429 4,24778 -1661 429 92,33161 -1387 429 -7,33788 -3235 429 1,35453 4327 429 -8,1465 -2936 430 -15,3704 846 430 -5,5715 -3762 430 -4,6637 1793 430 5,8998 4594 430 170,13081 340 430 -19,16390 2475 430 2,17424 -82 430 98,18802 -1620 430 39,23112 3738 431 31,30958 -111 431 95,5412 4819 432 -6,7011 -1967 432 160,8305 1859 432 206,9384 2950 432 102,13159 -1355 432 90,14293 2297 432 154,19750 1753 432 46,20796 -3299 432 -15,26021 -1285 432 4,11204 893 433 143,25884 -2660 433 86,27497 3606 433 116,16955 3153 433 59,922 3372 434 -12,964 2931 434 87,1778 5515 434 17,9796 -2342 434 -24,26163 414 434 148,28119 3761 434 19,28176 1818 434 15,32613 1735 434 116,33738 4771 434 168,4791 1973 435 103,7265 890 435 1,10432 5842 435 85,13211 584 435 -4,18673 2827 435 113,22946 -3015 435 110,26305 8659 435 2,28909 3813 435 126,32624 -3303 435 -5,3325 885 436 88,5264 4800 436 137,6117 2208 436 106,7322 -545 436 26,7831 -1294 436 -9,8938 -3528 436 -16,10403 -1705 436 -6,12215 -298 436 97,21151 -4118 436 -20,29418 -129 436 -8,49 -601 437 163,9414 -3514 437 98,10968 -2495 437 -13,27219 2081 437 -16,29993 -3528 437 -15,19749 -554 438 -1,30222 7771 438 -5,35151 -2064 438 146,35324 -3782 438 -9,5738 6553 439 187,8371 949 439 -16,8860 2028 439 59,9594 459 439 22,12057 233 439 125,15198 1000 439 145,22573 209 439 103,25350 1017 439 -9,26025 -2111 439 39,29502 1801 439 78,29526 1748 439 104,1430 2342 440 94,11702 -2594 440 -7,12226 -1925 440 -16,10778 3025 441 126,21576 -3951 441 -18,26268 2611 441 143,26963 3019 441 38,31948 3490 441 -10,34697 7539 441 80,34948 -918 441 -14,34971 -3253 441 111,9189 1477 442 -16,9947 -1824 442 114,10856 -2635 442 -17,12351 -4035 442 117,16558 2018 442 5,22257 -2796 442 137,23661 735 442 60,27044 131 442 5,33589 5223 442 101,35134 2340 442 62,5654 -1210 443 160,6382 -765 443 82,7432 5375 443 -2,28844 3915 443 -15,30066 -2771 443 164,30597 3219 443 133,31086 1507 443 30,31193 -503 443 164,366 -1893 444 164,1217 759 444 150,7014 -4186 444 34,9491 5901 444 3,11351 -2230 444 52,12284 -3962 444 159,12464 -3666 444 22,29218 2466 444 150,2536 549 445 135,4227 -3241 445 98,7807 -1187 445 -10,9298 1421 445 -18,12969 334 445 122,13502 -4125 445 65,16917 -365 445 21,24803 -2147 445 13,28889 7336 445 126,29352 738 445 118,3727 6740 446 15,5857 -295 446 67,7832 286 446 117,13722 5160 446 29,16791 -2283 446 3,34313 -3288 446 -4,4128 -1857 447 48,5008 2905 447 156,7464 171 447 137,9704 -3258 447 -17,9823 733 447 2,14116 2618 447 122,14371 5205 447 3,21867 2975 447 36,22430 -435 447 32,31862 1001 447 53,33153 -3954 447 135,1118 4828 448 -7,6659 1562 448 26,10197 241 448 110,15198 -37 448 -3,24603 -2004 448 100,34597 382 448 -11,34667 -2374 448 89,3049 7091 449 16,6838 -2977 449 97,10100 1323 449 117,11816 -3886 449 -19,15186 3524 449 19,22018 1642 449 0,29411 5022 449 40,31678 -2501 449 160,32604 2874 449 51,35551 178 449 20,35568 -1454 449 -3,8480 412 450 -10,17700 2022 450 55,20682 1746 450 51,30394 2781 450 126,31740 -1137 450 93,32218 -2181 450 89,33210 -3299 450 5,33347 3971 450 139,34013 4428 450 132'.split(',').map(s=>s.split(' ').map(Number));
+const CONS=[["URSA MAJOR",[[27,49,22,180,25,57,61,180]]],["URSA MINOR",[[30,580,477,536,41,133]]],["CASSIOPEIA",[[185,81,46,51,54]]],["ORION",[[192,6,21,40,4,53,18,192],[21,20,53],[6,18]]],["TAURUS",[[125,8,195,258,301,226,19],[258,196]]],["GEMINI",[[178,111,144,16,11,217,389,29]]],["CANIS MAJOR",[[31,0,26,15,137],[26,64]]],["CANIS MINOR",[[5,114]]],["AURIGA",[[3,28,79,19,83,3]]],["PERSEUS",[[120,23,136,117,381,106],[23,43]]],["ANDROMEDA",[[38,173,39,44]]],["PEGASUS",[[38,63,67,104,38],[67,199,225,59],[63,121]]],["ARIES",[[250,33,77,345]]],["LEO",[[14,210,34,203,346,126],[34,70,45,183,14]]],["VIRGO",[[191,9,90,193,108],[90,350,245]]],["BOOTES",[[82,1,58,208,215,141,238,1]]],["CORONA BOREALIS",[[449,262,48,318,450]]],["HERCULES",[[96,101,211,154,358,101],[358,152]]],["LYRA",[[2,570,223,172,485,570]]],["CYGNUS",[[13,50,142],[110,50,66]]],["AQUILA",[[87,7,281],[7,189,130],[189,204],[7,169]]],["SCORPIUS",[[71,55,116],[55,118,10,102,56]]],["SAGITTARIUS",[[127,86,24,127],[86,103,157,36,182,74,24],[157,74]]],["CAPRICORNUS",[[241,143,444,440,304,109,272,531,241]]],["AQUARIUS",[[119,123,340,261,407]]],["CEPHEUS",[[65,168,164,218,194,65],[218,168]]],["DRACO",[[98,52,288,146,156,89,392,177,264,332,322]]],["CORVUS",[[73,122,80,139,73]]],["LIBRA",[[93,75,356,93]]],["OPHIUCHUS",[[42,161,88,69,62,94,42]]],["CETUS",[[35,207,246,290]]],["LEPUS",[[176,72,100,160]]],["DELPHINUS",[[402,257,303,524,640,257]]],["TRIANGULUM",[[200,131,398,200]]]];
+const ORT={name:'Frankfurt',lat:50.11,lon:8.68};
+const bvCol=b=>{const K=[[-.3,.55,.7,1],[0,.7,.82,1],[.3,.9,.95,1],[.6,1,.93,.78],[1,1,.74,.42],[1.5,1,.5,.2],[2,1,.36,.1]];let i=0;while(i<K.length-2&&b>K[i+1][0])i++;const u=clamp((b-K[i][0])/(K[i+1][0]-K[i][0]),0,1);return [1,2,3].map(k=>lerp(K[i][k],K[i+1][k],u));};
+const unit=(ra,de)=>[Math.cos(de)*Math.cos(ra),Math.cos(de)*Math.sin(ra),Math.sin(de)];
+const SV=STARS.map(([ra,de,mg,bv],i)=>{const v=unit(ra*.01*DEG,de*.01*DEG),m=mg/100;return {v,m,e:1.15*Math.pow(10,-.4*.6*(m-.5)),c:bvCol(bv/100),w1:5+((i*37)%50)/9,w2:8+((i*53)%40)/7,p:i*2.399,x:0,y:0,r:0,f:0,u:0,ok:false};});
+/* Reihenfolge fuer den Strahl: in Streifen, damit er wenig springen muss */
+const SOD=SV.map((s,i)=>i).sort((a,b)=>{const A=STARS[a],B=STARS[b],p=Math.floor(A[1]/900),q=Math.floor(B[1]/900);return p-q||(p&1?B[0]-A[0]:A[0]-B[0]);});
+const mul=(A,B)=>{const R=new Array(9);for(let i=0;i<3;i++)for(let j=0;j<3;j++)R[i*3+j]=A[i*3]*B[j]+A[i*3+1]*B[3+j]+A[i*3+2]*B[6+j];return R;};
+const RZ=a=>{const c=Math.cos(a),s=Math.sin(a);return [c,s,0,-s,c,0,0,0,1];},RY=a=>{const c=Math.cos(a),s=Math.sin(a);return [c,0,-s,0,1,0,s,0,c];};
+const RS=384;                       /* 110 Grad Breite am Horizont (stereografisch, Horizont bleibt gerade) */
+let MD=null,MJ=null,SKYMS=0,SOL=null,solMs=-1e15;
+/* Matrix Himmel -> (rechts, vorne, oben): Sternzeit, Breite, Blickrichtung, Praezession seit 2000 */
+function skySet(ms){SKYMS=ms;const d=ms/86400000-10957.5,tc=d/36525,th=((280.46061837+360.98564736629*d+ORT.lon)%360)*DEG,ph=ORT.lat*DEG,A=opt.view*DEG;
+  const st=Math.sin(th),ct=Math.cos(th),sp=Math.sin(ph),cp=Math.cos(ph),E=[-st,ct,0],N=[-sp*ct,-sp*st,cp],U=[cp*ct,cp*st,sp],ca=Math.cos(A),sa=Math.sin(A);
+  MD=[0,1,2].map(i=>E[i]*ca-N[i]*sa).concat([0,1,2].map(i=>E[i]*sa+N[i]*ca),U);
+  MJ=mul(MD,mul(RZ(-.6406161*DEG*tc),mul(RY(.556753*DEG*tc),RZ(-.6406161*DEG*tc))));
+  if(Math.abs(ms-solMs)>30000){solMs=ms;SOL=solar(d,tc);}}
+const app=(M,v,o)=>{o.r=M[0]*v[0]+M[1]*v[1]+M[2]*v[2];o.f=M[3]*v[0]+M[4]*v[1]+M[5]*v[2];o.u=M[6]*v[0]+M[7]*v[1]+M[8]*v[2];return prj(o);};
+function prj(o){o.ok=o.f>-.45;if(o.ok){const k=2/(1+o.f);o.x=400+RS*k*o.r;o.y=HY-RS*k*o.u;}return o;}
+/* Planeten: Bahnelemente der JPL (Standish), Mond: die groessten Glieder der Mondtheorie */
+const EL={MERKUR:[.38709927,.20563593,7.00497902,252.2503235,77.45779628,48.33076593,3.7e-7,1.906e-5,-.00594749,149472.67411175,.16047689,-.12534081],
+  VENUS:[.72333566,.00677672,3.39467605,181.9790995,131.60246718,76.67984255,3.9e-6,-4.107e-5,-.0007889,58517.81538729,.00268329,-.27769418],
+  ERDE:[1.00000261,.01671123,-.00001531,100.46457166,102.93768193,0,5.62e-6,-4.392e-5,-.01294668,35999.37244981,.32327364,0],
+  MARS:[1.52371034,.0933941,1.84969142,-4.55343205,-23.94362959,49.55953891,1.847e-5,7.882e-5,-.00813131,19140.30268499,.44441088,-.29257343],
+  JUPITER:[5.202887,.04838624,1.30439695,34.39644051,14.72847983,100.47390909,-.00011607,-.00013253,-.00183714,3034.74612775,.21252668,.20469106],
+  SATURN:[9.53667594,.05386179,2.48599187,49.95424423,92.59887831,113.66242448,-.0012506,-.00050991,.00193609,1222.49362201,-.41897216,-.28867794]};
+const PCOL={MERKUR:[1,.8,.6],VENUS:[1,.96,.85],MARS:[1,.4,.15],JUPITER:[1,.86,.62],SATURN:[1,.84,.5]};
+function helio(p,t){const a=p[0]+p[6]*t,e=p[1]+p[7]*t,I=(p[2]+p[8]*t)*DEG,L=p[3]+p[9]*t,w=p[4]+p[10]*t,O=p[5]+p[11]*t,M=((L-w)%360)*DEG;let E=M;for(let i=0;i<7;i++)E-=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));
+  const x=a*(Math.cos(E)-e),y=a*Math.sqrt(1-e*e)*Math.sin(E),o=(w-O)*DEG,co=Math.cos(o),so=Math.sin(o),cO=Math.cos(O*DEG),sO=Math.sin(O*DEG),ci=Math.cos(I),si=Math.sin(I);
+  return [(co*cO-so*sO*ci)*x+(-so*cO-co*sO*ci)*y,(co*sO+so*cO*ci)*x+(-so*sO+co*cO*ci)*y,so*si*x+co*si*y];}
+const ecl=(v,ep)=>{const c=Math.cos(ep),s=Math.sin(ep),n=Math.hypot(v[0],v[1],v[2]);return [v[0]/n,(v[1]*c-v[2]*s)/n,(v[1]*s+v[2]*c)/n];};
+function solar(d,t){const ep=23.43928*DEG,er=helio(EL.ERDE,t),P=[];
+  for(const n of['MERKUR','VENUS','MARS','JUPITER','SATURN']){const h=helio(EL[n],t),g=[h[0]-er[0],h[1]-er[1],h[2]-er[2]],D=Math.hypot(...g),R=Math.hypot(...h);
+    const V0={MERKUR:-.4,VENUS:-4.4,MARS:-1.5,JUPITER:-9.4,SATURN:-8.9}[n],re=Math.hypot(...er),pa=Math.acos(clamp((R*R+D*D-re*re)/(2*R*D),-1,1))/DEG;
+    P.push({n,v:ecl(g,ep),m:V0+5*Math.log10(R*D)+{MERKUR:.033,VENUS:.013,MARS:.016,JUPITER:.005,SATURN:.03}[n]*pa});}
+  /* Mond aus der Erdmitte gesehen. Dass er bei uns bis zu 1 Grad tiefer steht, rechnet buildSky dazu */
+  const s=x=>Math.sin(x*DEG),c=x=>Math.cos(x*DEG),Lm=218.3165+13.17639648*d,D=297.8502+12.19074912*d,Ms=357.5291+.98560028*d,Mm=134.9634+13.06499295*d,F=93.2721+13.22935024*d;
+  const lo=Lm+6.289*s(Mm)+1.274*s(2*D-Mm)+.658*s(2*D)+.214*s(2*Mm)-.185*s(Ms)-.114*s(2*F)+.059*s(2*D-2*Mm)+.057*s(2*D-Ms-Mm)+.053*s(2*D+Mm)+.046*s(2*D-Ms)-.041*s(Ms-Mm)-.035*s(D)-.03*s(Ms+Mm);
+  const la=5.128*s(F)+.281*s(Mm+F)+.278*s(Mm-F)+.173*s(2*D-F)+.055*s(2*D-Mm+F)+.046*s(2*D-Mm-F)+.033*s(2*D+F);
+  const R=60.2666-3.2777*c(Mm)-.5799*c(2*D-Mm)-.4637*c(2*D),eo=(23.4393-.013*t)*DEG;
+  return {P,sun:ecl([-er[0],-er[1],-er[2]],ep),moon:ecl([c(la)*c(lo),c(la)*s(lo),s(la)],eo),R};}
+const inV=(o,g)=>o.ok&&o.u>0&&o.x>g&&o.x<W-g&&o.y>g;
+/* Landschaft: Hoehe ueber dem Horizont je Blickrichtung */
+const BLD=[[[138,0],[141,37],[150,37],[152,0]],[[154,0],[152.5,33],[163,33],[165,0]],[[176,0],[176,6],[190,6],[190,9],[204,9],[204,0]],[[229,0],[229,14],[232,17],[235,25],[238,17],[241,14],[241,0]],[[252,0],[252,8],[270,8],[270,11],[282,11],[282,0]],
+  [[289,0],[289,46],[295,46],[295,52],[304,52],[304,42],[310,42],[310,0]],[[317,0],[317,18],[320,18],[320,24],[317,24],[317,38],[329,38],[329,0]],[[337,0],[337,40],[351,40],[351,0]],[[362,0],[362,33],[375,33],[375,0]],[[386,0],[386,29],[391,32],[396,29],[396,0]],[[400,0],[400,29],[405,32],[410,29],[410,0]],
+  [[424,0],[424,37],[438,37],[438,0]],[[462,0],[462,36],[478,42],[478,0]],[[494,0],[494,9],[510,9],[510,0]],[[521,0],[521,42],[524,42],[530,53],[536,42],[539,42],[539,0]],[[554,0],[554,35],[559,40],[567,40],[572,35],[572,0]]];
+const BLX=[[[299.5,52],[299.5,64]],[[344,40],[344,51]],[[426,37],[431,32],[436,37]],[[464,37],[462,44]],[[470,39],[470,47]],[[477,42],[480,49]],[[524,42],[536,42]],[[150,20],[153,20]]];
+const TIPS=[[299.5,65],[344,52],[530,54],[141,38]];
+const HILL={0:[[0,9],[70,14],[150,26],[215,36],[250,40],[290,35],[360,29],[450,19],[540,13],[660,8],[800,4]],270:[[0,3],[180,4],[330,7],[470,14],[580,23],[690,30],[800,33]],90:[[0,5],[140,8],[290,5],[430,9],[600,6],[800,9]]};
+let LSC=1;                          /* Groesse der Landschaft je Display */
+function mkMask(){const c=document.createElement('canvas');c.width=PW;c.height=PH;const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,PW,PH);x.setTransform(S,0,0,S,0,0);
+  /* hinter den Ziffern ist der Himmel dunkler, damit man die Zeit gut lesen kann; hinter Haeusern und Bergen ist er weg */
+  x.fillStyle='#555';x.filter='blur('+(9*S)+'px)';for(const cx of DX)x.fillRect(cx-66,DCY-114,132,228);x.filter='none';x.fillStyle='#000';x.fillRect(0,HY,W,HH);
+  if(opt.view===180)for(const b of BLD){x.beginPath();b.forEach(([a,h],i)=>i?x.lineTo(a,HY-h*LSC):x.moveTo(a,HY-h*LSC));x.fill();}
+  else{x.beginPath();x.moveTo(0,HY);for(const [a,h] of HILL[opt.view])x.lineTo(a,HY-h*LSC);x.lineTo(W,HY);x.fill();}
+  const d=x.getImageData(0,0,PW,PH).data;for(let i=0;i<MASK.length;i++)MASK[i]=d[i*4]/255;}
+const DISH={x:668,y:0,a:-2.1};
+function buildLand(T){const g=NIGHT?.8:1,Y=h=>HY-h*LSC,c=OR;
+  ln(VI,.13*g,[6,HY,794,HY]);
+  for(let a=-50;a<=50;a+=10){const x=400+RS*2*Math.tan(a*DEG/2);ln(VI,.14*g,[x,HY+2,x,HY+(a%30?5:9)]);}
+  if(opt.view===180){for(const b of BLD)ln(c,.1*g,b.flatMap(([x,h])=>[x,Y(h)]));for(const b of BLX)ln(c,.1*g,b.flatMap(([x,h])=>[x,Y(h)]));
+    /* Warnlichter auf den Hochhaeusern */
+    TIPS.forEach(([x,h],i)=>{const u=(T*.62+i*.23)%1;if(u<.34)dot(RD,.9*Math.sin(u/.34*PI),x,Y(h));});}
+  else{ln(c,.1*g,HILL[opt.view].flatMap(([x,h])=>[x,Y(h)]));if(opt.view===0){ln(c,.1*g,[250,Y(40),250,Y(56)]);const u=(T*.62)%1;if(u<.34)dot(RD,.9*Math.sin(u/.34*PI),250,Y(57));}}
+  /* Bodenstation mit Schuessel, sucht langsam den Himmel ab */
+  const x=DISH.x,y=HY-19*LSC,a=DISH.a,r=19*LSC,ca=Math.cos(a),sa=Math.sin(a);DISH.y=y;
+  ln(GR,.2*g,[x-8,HY,x,y,x+8,HY]);const p=[];for(let i=-4;i<=4;i++){const q=i/4,d=q*q*.42-.3;p.push(x+(ca*d-sa*q)*r,y+(sa*d+ca*q)*r);}ln(GR,.26*g,p);ln(GR,.2*g,[p[0],p[1],p[16],p[17]]);ln(GR,.26*g,[x-ca*r*.3,y-sa*r*.3,x+ca*r*.62,y+sa*r*.62]);}
+
+/* Sternbilder: eins nach dem anderen leuchtet auf */
+const CH={i:-1,t0:0,next:2,last:[]};
+const CO=CONS.map(([n,l])=>({n,l,seg:l.flatMap(p=>p.slice(1).map((b,i)=>[p[i],b])),all:[...new Set(l.flat())]}));
+function pickCon(T){const ok=[];CO.forEach((c,i)=>{let n=0;for(const k of c.all){const s=SV[k];if(s.ok&&s.u>.04&&s.x>14&&s.x<W-14&&s.y>10)n++;}if(n>=c.all.length*.8&&!CH.last.includes(i))ok.push(i);});
+  CH.last.push(CH.i=ok.length?ok[rnd()*ok.length|0]:-1);if(CH.last.length>Math.min(5,ok.length))CH.last.shift();CH.t0=gridT(T,1);CH.next=T+(CH.i<0?1:8);if(CH.i<0){CH.last=[];return;}
+  if(!NIGHT)[...CO[CH.i].n].forEach((c,k)=>{if(c!==' ')sfx('tick',CH.t0+k*ST/2,{r:[1,1,1.498,1,.749,1,1.335,1][k%8],x:40+k*14});});}
+const RWAVE=[];                      /* Druckwellen bringen Sterne zum Flackern */
+const ta={},tb={};
+function skyLine(a,b,c,z,u0,u1,gap){/* Linie zwischen zwei Sternen, am Horizont und am Bildrand abgeschnitten, mit Luft um die Sterne */
+  if(!a.ok||!b.ok||a.u<0&&b.u<0)return;let A=a,B=b;if(a.u<0||b.u<0){const t=a.u/(a.u-b.u),o={r:lerp(a.r,b.r,t),f:lerp(a.f,b.f,t),u:0},n=Math.hypot(o.r,o.f);o.r/=n;o.f/=n;prj(o);if(a.u<0)A=o;else B=o;}
+  let x0=A.x,y0=A.y,x1=B.x,y1=B.y;const L=Math.hypot(x1-x0,y1-y0);if(L<gap*2.4||L>900)return;const g=gap/L,s0=lerp(g,1-g,u0),s1=lerp(g,1-g,u1);let p=s0,q=s1;const dx=x1-x0,dy=y1-y0;
+  for(const [d,r] of [[-dx,x0-4],[dx,W-4-x0],[-dy,y0-4]]){if(Math.abs(d)<1e-6){if(r<0)return;}else{const t=r/d;if(d<0){if(t>p)p=t;}else if(t<q)q=t;}}
+  if(p<q)ln(c,z,[x0+dx*p,y0+dy*p,x0+dx*q,y0+dy*q],1);}
+function buildSky(T,k){for(const s of SV)app(MJ,s.v,s);
+  /* nach einem Zeitsprung steht das gezeigte Sternbild vielleicht gar nicht mehr am Himmel: dann gleich das naechste */
+  if(CH.i>=0&&T<CH.next-.1){const c=CO[CH.i].all;let n=0;for(const k of c)if(SV[k].ok&&SV[k].u>0&&SV[k].x>0&&SV[k].x<W)n++;if(n<c.length*.5){CH.i=-1;CH.next=T;}}
+  if(T>CH.next&&!HOUR&&opt.cons)pickCon(T);
+  if(opt.cons)for(let i=0;i<CO.length;i++){const c=CO[i],hi=i===CH.i,e=T-CH.t0,fo=hi?1-clamp((e-6.6)/1,0,1):0,n=c.seg.length;
+    c.seg.forEach(([a,b],j)=>{const u=hi?ease(clamp(e/1.1*(n*.5+1)-j*.5,0,1)):0;
+      if(hi&&u>0&&fo>0)skyLine(SV[a],SV[b],[.2,.55,1],(.028+.36*fo)*k,0,u,6);if(u<1||fo<=0)skyLine(SV[a],SV[b],BL,.028*k,fo>0?u:0,1,6);});}
+  const tw=opt.flick?1:.6;
+  for(const i of SOD){const s=SV[i];if(!s.ok||s.u<.004||s.x<4||s.x>W-4||s.y<4)continue;
+    /* Luft: tief stehende Sterne sind schwaecher und funkeln staerker, helle sogar bunt */
+    const am=Math.min(12,1/(s.u+.08)),ex=Math.pow(10,-.4*.2*.6*(am-1)),q=1-s.u,a=(.1+.5*q*q*q)*tw,n=Math.sin(T*s.w1+s.p)*Math.sin(T*s.w2+s.p*1.7);let e=s.e*ex*(1+a*n)*k,c=s.c;
+    if(s.m<1.2&&s.u<.5){const b=.5*q*q*tw;c=[c[0]*(1+b*Math.sin(T*11+s.p)),c[1]*(1+b*.6*Math.sin(T*13.7+s.p*2)),c[2]*(1+b*Math.sin(T*17.3+s.p*3))];}
+    for(const w of RWAVE){const d=(Math.hypot(s.x-w.x,s.y-w.y)-w.r)/16;if(d>-3&&d<3)e*=1+3.2*Math.exp(-d*d);}
+    dot(c,e,s.x,s.y,1);}
+  /* Planeten mit Namen */
+  for(const p of SOL.P){const o=app(MJ,p.v,ta);if(!inV(o,10))continue;const e=clamp(1.15*Math.pow(10,-.4*.6*(p.m-.5)),.4,5)*k,x=o.x,y=o.y;dot(PCOL[p.n],e,x,y,1);if(DX.some(d=>Math.abs(x-d)<84&&Math.abs(y-DCY)<130))continue;const q=9,z=.2*k;
+    ln(PCOL[p.n],z,[x-q,y-q+5,x-q,y-q,x-q+5,y-q],1);ln(PCOL[p.n],z,[x+q-5,y+q,x+q,y+q,x+q,y+q-5],1);
+    const nm=p.n==='MERKUR'&&window.LANG!=='de'?'MERCURY':p.n,tx=x+16+txtW(nm,TH)>W-6?x-16-txtW(nm,TH):x+16;if(!DX.some(d=>Math.abs(tx+25-d)<104&&Math.abs(y-DCY)<128))txt(nm,tx,y-TH/2,TH,PCOL[p.n],.15*k,1);}
+  /* Mond mit richtiger Phase: Rand, Schattengrenze und ein paar Laengenkreise auf der hellen Seite */
+  const s3=SOL.sun,m3=SOL.moon,mo=app(MD,m3,ta);mo.u-=.0165*Math.sqrt(Math.max(0,1-mo.u*mo.u));prj(mo);
+  if(inV(mo,12)){const dt=m3[0]*s3[0]+m3[1]*s3[1]+m3[2]*s3[2],sn=Math.sqrt(Math.max(1e-6,1-dt*dt)),t=[0,1,2].map(i=>m3[i]+(s3[i]-m3[i]*dt)/sn*.03),q=app(MD,t,tb),a=Math.atan2(q.y-mo.y,q.x-mo.x),ca=Math.cos(a),sa=Math.sin(a),R=13,cp=dt,c=[1,.95,.8];
+    const arc=(f,z)=>{const p=[];for(let i=0;i<=14;i++){const h=-PI/2+PI*i/14,u=Math.cos(h)*R*f,v=Math.sin(h)*R;p.push(mo.x+u*ca-v*sa,mo.y+u*sa+v*ca);}ln(c,z*k,p,1);};
+    /* Elongation: Neumond cp=1 -> nur schmale Sichel, Vollmond cp=-1 -> ganze Scheibe */
+    arc(1,.5);arc(cp,.3);arc(-1,.04);const n=Math.round((1-cp)*2);for(let i=1;i<=n;i++)arc(lerp(cp,1,i/(n+1)),.07);}
+  /* Sonne */
+  const so=app(MJ,s3,ta);if(inV(so,16)){const c=[1,.72,.2],p=[];for(let i=0;i<=20;i++)p.push(so.x+11*Math.cos(i*TAU/20),so.y+11*Math.sin(i*TAU/20));ln(c,.9*k,p,1);for(let i=0;i<12;i++){const a=i*TAU/12+T*.12,r=i%2?19:23;ln(c,.5*k,[so.x+15*Math.cos(a),so.y+15*Math.sin(a),so.x+r*Math.cos(a),so.y+r*Math.sin(a)],1);}}}
+
+/* ================= 3D-Ziffern ================= Umrisse auf 6 x 10 Einheiten */
+const GL={'0':[[1,0,5,0,6,1,6,9,5,10,1,10,0,9,0,1],[2,2,4,2,4,8,2,8]],'1':[[2.5,0,4.1,0,4.1,10,2.1,10,2.1,2.7,.8,3.1,.8,1.3]],'2':[[0,0,5,0,6,1,6,5,5,6,2,6,2,8,6,8,6,10,0,10,0,5,1,4,4,4,4,2,0,2]],
+  '3':[[0,0,5,0,6,1,6,4.2,5.2,5,6,5.8,6,9,5,10,0,10,0,8,4,8,4,6,1,6,1,4,4,4,4,2,0,2]],'4':[[0,0,2,0,2,4,4,4,4,0,6,0,6,10,4,10,4,6,0,6]],'5':[[0,0,6,0,6,2,2,2,2,4,5,4,6,5,6,9,5,10,0,10,0,8,4,8,4,6,0,6]],
+  '6':[[1,0,6,0,6,2,2,2,2,4,5,4,6,5,6,9,5,10,1,10,0,9,0,1],[2,6,4,6,4,8,2,8]],'7':[[0,0,6,0,6,2,3.8,10,1.7,10,3.9,2,0,2]],'8':[[1,0,5,0,6,1,6,4.2,5.2,5,6,5.8,6,9,5,10,1,10,0,9,0,5.8,.8,5,0,4.2,0,1],[2,2,4,2,4,4,2,4],[2,6,4,6,4,8,2,8]],
+  '9':[[1,0,5,0,6,1,6,9,5,10,0,10,0,8,4,8,4,6,1,6,0,5,0,1],[2,2,4,2,4,4,2,4]],' ':[]};
+const U=24,DEP=46,CAM=1000,DX=[120,292,508,680];
+const DG=[0,1,2,3].map(()=>({ch:' ',old:' ',t0:-9,mode:'on'}));
+const dCol=d=>d<2?CY:MG,dZ=d=>(d<2?.5:.62)*(NIGHT?.5:1);
+const flipLen=.85;
+function setDigit(d,ch,t0,mode){const D=DG[d];D.old=D.ch;D.ch=ch;D.t0=t0;D.mode=mode||'flip';D.ed=null;}
+/* Eckpunkte einer Ziffer: vorne und hinten, gekippt um die Querachse (th), geschwenkt (yw), mit Perspektive */
+function geo(d,ch,th,yw){const ct=Math.cos(th),st=Math.sin(th),cy=Math.cos(yw),sy=Math.sin(yw),out=[];
+  for(const g of GL[ch]||[]){const F=[],B=[];for(let i=0;i<g.length;i+=2){const x=(g[i]-3)*U,y=(g[i+1]-5)*U;for(const [z0,P] of [[-DEP/2,F],[DEP/2,B]]){const y1=y*ct-z0*st,z1=y*st+z0*ct,x2=x*cy+z1*sy,z2=z1*cy-x*sy,f=CAM/(CAM+z2+DEP/2);P.push(400+(DX[d]-400+x2)*f,DCY+y1*f);}}out.push([F,B]);}
+  return out;}
+const sway=(T,d)=>(RM?.06:.2)*Math.sin(T*.55-d*.35);
+const close=p=>p.concat([p[0],p[1]]);
+function drawGeo(g,c,zf,zb){for(const [F,B] of g){if(zf>0)ln(c,zf,close(F));if(zb>0){ln(c,zb,close(B));for(let i=0;i<F.length;i+=2)ln(c,zb,[F[i],F[i+1],B[i],B[i+1]]);}}}
+const edges=g=>{const E=[];for(const [F] of g){const p=close(F);for(let i=2;i<p.length;i+=2){const L=Math.hypot(p[i]-p[i-2],p[i+1]-p[i-1]),n=Math.max(1,Math.round(L/52));for(let k=0;k<n;k++)E.push([lerp(p[i-2],p[i],k/n),lerp(p[i-1],p[i+1],k/n),lerp(p[i-2],p[i],(k+1)/n),lerp(p[i-1],p[i+1],(k+1)/n)]);}}return E;};
+function buildDigits(T){for(let d=0;d<4;d++){const D=DG[d],e=T-D.t0,c=dCol(d),z=dZ(d),yw=sway(T,d);if(D.mode==='gone')continue;
+  if(D.mode==='flip'&&e<flipLen){const p=ease(clamp(e/flipLen,0,1)),th=p<.5?-p*PI:(1-p)*PI,k=Math.sin(p*PI);drawGeo(geo(d,p<.5?D.old:D.ch,th,yw),c,z*(1-.3*k),z*(.12+.4*k));continue;}
+  if(D.mode==='asm'&&e<1.25){if(e<0)continue;/* die Striche fliegen aus der Explosion an ihren Platz */
+    if(!D.ed){D.ed=edges(geo(d,D.ch,0,0)).map(()=>{const a=rnd()*TAU,r=30+rnd()*120;return [400+Math.cos(a)*r,DCY+Math.sin(a)*r*.7,(rnd()-.5)*9,rnd()*.3,(rnd()-.5)*160];});}
+    const E=edges(geo(d,D.ch,0,yw));E.forEach((s,i)=>{const r=D.ed[i],q=clamp((e-r[3])/.9,0,1),p=ease(q),mx=(s[0]+s[2])/2,my=(s[1]+s[3])/2,x=lerp(r[0],mx,p)+Math.sin(p*PI)*r[4]*.5,y=lerp(r[1],my,p)-Math.sin(p*PI)*Math.abs(r[4])*.4,a=r[2]*(1-p),ca=Math.cos(a),sa=Math.sin(a),hx=(s[2]-s[0])/2,hy=(s[3]-s[1])/2;
+      ln(q<1?WH:c,z*(.35+.65*q),[x-hx*ca+hy*sa,y-hx*sa-hy*ca,x+hx*ca-hy*sa,y+hx*sa+hy*ca]);});continue;}
+  const gl=D.mode==='asm'?clamp((e-1.25)/.5,0,1):1;drawGeo(geo(d,D.ch,0,yw),c,z*(1+.9*(1-gl)),z*.11*gl);}}
+function buildColon(T){if(HOUR&&T-HOUR.t0>HT.boom&&T-HOUR.t0<HT.asm+1)return;const s=Date.now()/1000,f=s%1,a=(Math.floor(s)%4+ease(Math.min(1,f*2.6)))*PI/2+.4,z=(.14+.5*Math.exp(-f*4.5))*(NIGHT?.5:1),R=15;
+  for(const y0 of[DCY-50,DCY+50]){const v=[];for(let i=0;i<4;i++){const b=a+i*PI/2;v.push(400+Math.cos(b)*R,y0+Math.sin(b)*R*.3);}
+    ln(WH,z,[v[0],v[1],400,y0-R*1.15,v[4],v[5],400,y0+R*1.15,v[0],v[1],v[2],v[3],v[4],v[5],v[6],v[7],v[0],v[1]]);ln(WH,z,[v[2],v[3],400,y0-R*1.15,v[6],v[7],400,y0+R*1.15,v[2],v[3]]);}}
+
+/* ================= Zustand und Ablaeufe ================= */
+const ST=5335/44100;                 /* ein Sechzehntel der Musik bei 124 BPM. Schuesse, Treffer und Explosionen liegen auf diesem Raster */
+let NIGHT=false,LAST=0,INC=null,HOUR=null,TH=15,SHK=null;
+const EV=[],FRAG=[],SPK=[],RNG=[],SHOT=[],ZAP=[],MET=[];
+function at(t,d,fn){EV.push({t,d,fn});}
+function runEV(T){for(let g=0;g<400;g++){let bi=-1,bt=Infinity;for(let i=0;i<EV.length;i++)if(EV[i].t<=T&&EV[i].t<bt){bt=EV[i].t;bi=i;}if(bi<0)return;EV.splice(bi,1)[0].fn(T);}}
+const once=(I,k,c,f)=>{if(c&&!I.ev[k]){I.ev[k]=1;f();}};
+/* Funken: gluehen von Weiss ueber Gelb nach Rot aus; Truemmer: rotierende Linienstuecke */
+const HEAT=u=>u<.2?[1,.95,.8]:u<.5?[1,lerp(.9,.4,(u-.2)/.3),lerp(.6,.05,(u-.2)/.3)]:[1,lerp(.4,.06,(u-.5)/.5),.03];
+function sparks(x,y,n,v,T,o){o=o||{};for(let i=0;i<n&&SPK.length<620;i++){const a=o.a===undefined?rnd()*TAU:o.a+gs()*(o.da||.4),s=v*(.15+Math.pow(rnd(),.7))*(o.ring?.85+.15*rnd():1);SPK.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s*(o.sq||1),t0:T+rnd()*(o.dl||0),life:(o.life||1.3)*(.45+rnd()*.9),c:o.c||null,z:(o.z||1.1)*(.5+rnd()*.7),k:o.k||1.9});}}
+function frag(x0,y0,x1,y1,c,z,T,cx,cy,v){const mx=(x0+x1)/2,my=(y0+y1)/2,a=Math.atan2(my-cy,mx-cx)+gs()*.35,s=v*(.35+rnd()*.9);FRAG.push({x:mx,y:my,h:Math.hypot(x1-x0,y1-y0)/2,a:Math.atan2(y1-y0,x1-x0),va:gs()*5,vx:Math.cos(a)*s,vy:Math.sin(a)*s,t0:T,life:1.1+rnd()*1.2,c,z});}
+function ring(x,y,r,T,o){o=o||{};const w={x,y,R:r,t0:T,life:o.life||1.1,c:o.c||WH,z:o.z||.9,sq:o.sq||1,rot:o.rot||0,r:0};RNG.push(w);}
+function shake(T,a){if(!RM)SHK={t0:T,a};}
+function explode(x,y,k,T,c){sparks(x,y,Math.round(210*k),430*k,T,{life:1.5,z:1.3});sparks(x,y,Math.round(70*k),620*k,T,{life:.7,c:WH,z:1.2,k:3});
+  ring(x,y,430*k,T,{life:1.25,c:WH,z:1.1});ring(x,y,330*k,T+.05,{life:1.5,c:c||OR,z:.9,sq:.26,rot:-.35});shake(T,8*k);
+  for(let i=0;i<9*k;i++){const a=rnd()*TAU,r=(70+rnd()*150)*k;ZAP.push({t0:T+rnd()*.05,life:.22+rnd()*.16,jag:1,c:YE,z:1.2,x0:x,y0:y,x1:x+Math.cos(a)*r,y1:y+Math.sin(a)*r});}
+  SPK.push({x,y,vx:0,vy:0,t0:T,life:1.3,c:WH,z:7*k,k:1,core:1});}
+/* ---- Raumschiffe: Drahtgitter, Nase zeigt nach +z ---- */
+const SHIP={raid:{c:OR,c2:RD,v:{N:[0,0,44],L:[-42,4,-20],R:[42,4,-20],T:[0,-14,-8],B:[0,9,-12],a:[-15,-6,-28],b:[15,-6,-28],P:[-42,4,16],Q:[42,4,16]},l:['LNRTLBR','NTaL','TbR','abBa','NB','LP','RQ'],e:[[-9,-1,-28],[9,-1,-28]]},
+  guard:{c:GR,c2:CY,v:{N:[0,0,52],L:[-28,3,-22],R:[28,3,-22],T:[0,-12,-14],C:[0,4,-10],F:[-28,-14,-32],G:[28,-14,-32],H:[-10,0,14],I:[10,0,14]},l:['LNRCLTR','NT','TC','LF','RG','HTI'],e:[[0,0,-18]]}};
+const FOC=700;
+const norm=v=>{const n=Math.hypot(v[0],v[1],v[2])||1;return [v[0]/n,v[1]/n,v[2]/n];},cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const proj=(x,y,z)=>{const f=FOC/(FOC+Math.max(z,-520));return [400+x*f,DCY+y*f,f];};
+function shipAt(kind,P,F,roll,sc){const M=SHIP[kind],f=norm(F);let r=cross([0,-1,0],f);r=Math.hypot(...r)<.05?[1,0,0]:norm(r);const u=cross(f,r),c=Math.cos(roll),s=Math.sin(roll),R=[0,1,2].map(i=>r[i]*c+u[i]*s),Q=[0,1,2].map(i=>u[i]*c-r[i]*s);
+  const tr=v=>proj(P[0]+(R[0]*v[0]-Q[0]*v[1]+f[0]*v[2])*sc,P[1]+(R[1]*v[0]-Q[1]*v[1]+f[1]*v[2])*sc,P[2]+(R[2]*v[0]-Q[2]*v[1]+f[2]*v[2])*sc),V={};for(const k in M.v)V[k]=tr(M.v[k]);
+  return {M,V,tr,P,f,sc,nose:V.N,c:proj(...P)};}
+function drawShip(O,z,T,thr){const M=O.M,zz=z*clamp(.35+.8*O.c[2],.35,1.1);for(const l of M.l){const p=[];for(const ch of l)p.push(O.V[ch][0],O.V[ch][1]);ln(M.c,zz,p);}
+  /* Triebwerk: flackernde Flamme */
+  for(const e of M.e){const L=(16+12*Math.sin(T*47+e[0])+rnd()*8)*(thr||1),a=O.tr(e),b=O.tr([e[0],e[1],e[2]-L]);ln(M.c2,zz*1.1,[a[0],a[1],b[0],b[1]]);}}
+function breakShip(O,T,v){const M=O.M,[cx,cy]=O.c;for(const l of M.l)for(let i=1;i<l.length;i++){const a=O.V[l[i-1]],b=O.V[l[i]];frag(a[0],a[1],b[0],b[1],M.c,1,T,cx,cy,v);}}
+/* Flugbahn durch Stuetzpunkte [t,x,y,z], weich verbunden */
+function path(K,t){let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const a=K[Math.max(0,i-1)],b=K[i],c=K[i+1],d=K[Math.min(K.length-1,i+2)],h=c[0]-b[0],u=(t-b[0])/h,uu=u*u,u3=uu*u,o=[];
+  for(let k=1;k<4;k++){const m0=(c[k]-a[k])/(c[0]-a[0])*h,m1=(d[k]-b[k])/(d[0]-b[0])*h;o.push((2*u3-3*uu+1)*b[k]+(u3-2*uu+u)*m0+(-2*u3+3*uu)*c[k]+(u3-uu)*m1);}return o;}
+const dirOf=(fn,t)=>{const a=fn(t-.02),b=fn(t+.02);return [b[0]-a[0],b[1]-a[1],b[2]-a[2]];};
+const bank=(fn,t)=>{const a=dirOf(fn,t-.08),b=dirOf(fn,t+.08),h=v=>Math.atan2(v[0],v[2]);let d=h(b)-h(a);d=Math.atan2(Math.sin(d),Math.cos(d));return clamp(d*1.9,-1.25,1.25);};
+/* Lasertorpedo: heller Kern mit Funkenkreuz, die Spur macht der Leuchtstoff */
+function torp(x0,y0,x1,y1,T,dur,c,hit,s0,s1){SHOT.push({x0,y0,x1,y1,t0:T,dur,c,hit,s0:s0||.5,s1:s1||1,n:0});}
+function buildFX(T){
+  for(let i=SHOT.length-1;i>=0;i--){const s=SHOT[i],u=(T-s.t0)/s.dur;if(u<0)continue;if(u>=1){SHOT.splice(i,1);if(s.hit)s.hit(T);continue;}
+    const x=lerp(s.x0,s.x1,u),y=lerp(s.y0,s.y1,u),k=lerp(s.s0,s.s1,u),L=Math.hypot(s.x1-s.x0,s.y1-s.y0),dx=(s.x1-s.x0)/L,dy=(s.y1-s.y0)/L,q=Math.min(34*k,L*u);
+    ln(s.c,2.2,[x-dx*q,y-dy*q,x,y]);dot(WH,3.2*k,x,y);const a=T*23,r=9*k;for(let j=0;j<2;j++){const b=a+j*PI/2;ln(WH,1,[x-Math.cos(b)*r,y-Math.sin(b)*r,x+Math.cos(b)*r,y+Math.sin(b)*r]);}
+    if(++s.n%2===0)sparks(x,y,1,60,T,{c:s.c,life:.5,z:.7});}
+  for(let i=ZAP.length-1;i>=0;i--){const s=ZAP[i],e=T-s.t0,u=e/s.life;if(e<0)continue;if(u>=1){ZAP.splice(i,1);continue;}const A=s.z*(1-u)*(1-u)*(opt.flick?.7+.5*rnd():.95),dx=s.x1-s.x0,dy=s.y1-s.y0,L=Math.hypot(dx,dy);
+    if(s.jag){const p=[s.x0,s.y0],g=Math.min(1,u*3.2),n=5;for(let k=1;k<=n;k++){const f=k/n*g,o=(rnd()-.5)*L*.13;p.push(s.x0+dx*f-dy/L*o,s.y0+dy*f+dx/L*o);}ln(s.c,A,p);}
+    else{/* Laser der Bodenstation: grell, mit vibrierenden Raendern */const g=Math.min(1,e/.07),w=1-Math.pow(u,3);ln(WH,2.6*w,[s.x0,s.y0,s.x0+dx*g,s.y0+dy*g]);
+      for(const o0 of[-2.6,2.6]){const p=[],n=12;for(let k=0;k<=n;k++){const f=k/n*g,o=o0*(1+u*2.5)+(rnd()-.5)*(2+9*u);p.push(s.x0+dx*f-dy/L*o,s.y0+dy*f+dx/L*o);}ln(s.c,1.5*w,p);}}}
+  for(let i=RNG.length-1;i>=0;i--){const w=RNG[i],e=T-w.t0,u=e/w.life;if(e<0)continue;if(u>=1){RNG.splice(i,1);continue;}const r=w.r=w.R*eout(u),p=[],n=r<90?22:48,ca=Math.cos(w.rot),sa=Math.sin(w.rot);
+    for(let k=0;k<=n;k++){const a=k*TAU/n,X=Math.cos(a)*r,Y=Math.sin(a)*r*w.sq;p.push(w.x+X*ca-Y*sa,w.y+X*sa+Y*ca);}clipLn(w.c,w.z*Math.pow(1-u,1.6),p);}
+  RWAVE.length=0;for(const w of RNG)if(w.sq===1&&w.R>150&&T>w.t0)RWAVE.push(w);
+  for(let i=FRAG.length-1;i>=0;i--){const f=FRAG[i],e=T-f.t0,u=e/f.life;if(u>=1){FRAG.splice(i,1);continue;}const d=(1-Math.exp(-1.2*e))/1.2,x=f.x+f.vx*d,y=f.y+f.vy*d,a=f.a+f.va*d,c=Math.cos(a)*f.h,s=Math.sin(a)*f.h;if(x<5||x>W-5||y<5||y>HH-5)continue;ln(f.c,f.z*Math.pow(1-u,1.3),[x-c,y-s,x+c,y+s]);}
+  for(let i=SPK.length-1;i>=0;i--){const s=SPK[i],e=T-s.t0,u=e/s.life;if(e<0)continue;if(u>=1){SPK.splice(i,1);continue;}if(s.core){dot(s.c,s.z*Math.pow(1-u,3),s.x,s.y);continue;}
+    const q=Math.exp(-s.k*e),d=(1-q)/s.k,x=s.x+s.vx*d,y=s.y+s.vy*d;if(x<4||x>W-4||y<4||y>HH-4)continue;const z=s.z*Math.pow(1-u,1.2)*(opt.flick?.75+.5*rnd():1),c=s.c||HEAT(u),lx=s.vx*q*.022,ly=s.vy*q*.022;if(lx*lx+ly*ly>6)ln(c,z,[x-lx,y-ly,x,y]);else dot(c,z,x,y);}
+  for(let i=MET.length-1;i>=0;i--){const m=MET[i],e=T-m.t0;if(e<0)continue;const u=e/m.dur,nach=m.fb?1.5:.7;if(u>=1&&m.fb&&!m.x){m.x=1;sparks(m.x1,m.y1,46,150,T,{life:.9,c:[.75,1,.7]});ring(m.x1,m.y1,64,T,{life:.6,c:GR,z:.8});}if(e>m.dur+nach){MET.splice(i,1);continue;}
+    /* die leuchtende Spur bleibt noch kurz am Himmel stehen und verweht vom Anfang her */
+    const w=e-m.dur,va=clamp(w/nach,0,1),vb=Math.min(1,u);if(va<vb)ln(m.c,m.z*.22*(1-va),[lerp(m.x0,m.x1,va*.8),lerp(m.y0,m.y1,va*.8),lerp(m.x0,m.x1,vb),lerp(m.y0,m.y1,vb)],2);if(u>=1)continue;
+    const x=lerp(m.x0,m.x1,u),y=lerp(m.y0,m.y1,u),v=Math.max(0,u-.22),z=m.z*Math.sin(PI*Math.min(1,u*.86+.1));ln(m.c,z,[lerp(m.x0,m.x1,v),lerp(m.y0,m.y1,v),x,y],2);dot(WH,z*1.5,x,y,2);}}
+/* Linienzug am Bildrand aufteilen, damit der Strahl nicht ausserhalb zeichnet */
+function clipLn(c,z,p){let q=[];for(let i=0;i<p.length;i+=2){if(p[i]>3&&p[i]<W-3&&p[i+1]>3&&p[i+1]<HH-3)q.push(p[i],p[i+1]);else{ln(c,z,q);q=[];}}ln(c,z,q);}
+
+/* ================= Volle Stunde: Angriff auf die Zeit ================= */
+/* vier Takte, alles in Sechzehnteln: Schuesse auf 10, 13, 16, 19, Einschlaege je zwei spaeter, Explosion auf 28, neue Zeit auf 32 */
+const HT={shots:[[10,3],[13,2],[16,1],[19,0]],lock:20*ST,zap:27*ST,boom:28*ST,asm:32*ST,maeh:44*ST,still:48*ST,end:64*ST};
+const raidK=()=>{const yb=(DCY+120+HY)/2-14-DCY;return [[0,900,-120,2600],[.45,780,-10,1500],[.95,480,yb*.9,300],[1.26,310,yb*1.16,150],[1.62,110,yb*1.18,130],[1.97,-110,yb*1.16,130],[2.33,-335,yb*1.04,140],[2.68,-480,30,230],[3,-310,-90,330],[HT.boom,0,-12,200],[HT.boom+.3,260,30,120]];};
+function shatter(d,x,y,T){const D=DG[d],c=dCol(d);for(const s of edges(geo(d,D.ch,0,sway(T,d))))frag(s[0],s[1],s[2],s[3],c,dZ(d),T,x,y,250);D.mode='gone';D.ch=' ';sparks(x,y,34,330,T,{life:.9});ring(x,y,90,T,{life:.5,c,z:.9});shake(T,2.6);}
+function startHour(str,T){clearGags(T);HOUR={t0:T,str,ev:{},K:raidK()};
+  /* die Musik faengt mit dem Angriff neu an, damit alle Treffer auf ihren Schlaegen landen */
+  if(soundOn()&&opt.mus&&BUF.bf){if(MZ)musicStop(acAt(T));musicStart(acAt(T),-64);}sfx('alarm',T);}
+function applyNow(s,T){for(let d=0;d<4;d++)if(DG[d].ch!==s[d])setDigit(d,s[d],T+d*.12);shown=s;}
+function buildHour(T){const H=HOUR,q=T-H.t0;if(q<HT.boom){const fn=t=>path(H.K,t),P=fn(q),O=shipAt('raid',P,dirOf(fn,q),bank(fn,q),1.55);H.O=O;if(O.c[0]>-40&&O.c[0]<W+40)drawClip(O,1.1,T,1.2);
+    /* Zielkreuz der Bodenstation */
+    if(q>HT.lock){const u=clamp((q-HT.lock)/.8,0,1),r=lerp(150,34,eout(u)),a=(1-eout(u))*2.2,[x,y]=O.c;for(let i=0;i<4;i++){const b=a+PI/4+i*PI/2,c=Math.cos(b),s=Math.sin(b),px=x+c*r,py=y+s*r,w=r*.34;clipLn(GR,.8,[px+w*Math.cos(b+PI*.75),py+w*Math.sin(b+PI*.75),px,py,px+w*Math.cos(b-PI*.75),py+w*Math.sin(b-PI*.75)]);}}}}
+function drawClip(O,z,T,thr){let ok=true;for(const k in O.V){const v=O.V[k];if(v[0]<3||v[0]>W-3||v[1]<3||v[1]>HH-3)ok=false;}if(ok){drawShip(O,z,T,thr);return;}
+  const n0=LIST.length;drawShip(O,z,T,thr);const L=LIST.splice(n0);for(const s of L){const p=s.p;for(let i=2;i<p.length;i+=2){const a=[],n=8;for(let k=0;k<=n;k++)a.push(lerp(p[i-2],p[i],k/n),lerp(p[i-1],p[i+1],k/n));clipLn(s.c,s.z,a);}}}
+function stepHour(T){const H=HOUR;if(!H)return;const q=T-H.t0,fn=t=>path(H.K,t);
+  for(const [n,d] of HT.shots){const t=n*ST,t0=H.t0+t;once(H,'s'+d,q>=t,()=>{const O=shipAt('raid',fn(t),dirOf(fn,t),0,1.15),[x,y]=O.c,r=[.749,.891,1,1.122][d];
+    torp(x,y-8,DX[d]+gs()*16,DCY+30+gs()*22,t0,2*ST,RD,TT=>shatter(d,DX[d]+gs()*12,DCY+26,TT),.7,1.25);sfx('laser',t0,{r,x});sfx('hit',t0+2*ST,{r,x:DX[d]});sfx('boom',t0+2*ST,{v:.25,x:DX[d]});});}
+  if(q>HT.lock&&q<HT.boom+.2){const c=proj(...fn(Math.min(q,HT.boom)));DISH.a=Math.atan2(c[1]-DISH.y,c[0]-DISH.x);once(H,'lock',true,()=>sfx('lock',H.t0+HT.lock,{x:DISH.x}));}
+  once(H,'fly',q>=3*ST,()=>sfx('fly',H.t0+3*ST,{x:800,x2:0,d:2.2}));
+  once(H,'zap',q>=HT.zap,()=>{const c=proj(...fn(HT.boom));ZAP.push({t0:T,life:.42,c:GR,z:1,x0:DISH.x,y0:DISH.y,x1:c[0],y1:c[1]});sfx('zap',H.t0+HT.zap,{x:DISH.x});});
+  once(H,'boom',q>=HT.boom,()=>{const O=shipAt('raid',fn(HT.boom),dirOf(fn,HT.boom),bank(fn,HT.boom),1.55),[x,y]=O.c;breakShip(O,T,330);breakShip(O,T,190);explode(x,y,1,T);sfx('boom',H.t0+HT.boom);});
+  once(H,'asm',q>=HT.asm,()=>{const t0=H.t0+HT.asm;for(let d=0;d<4;d++)setDigit(d,H.str[d],t0+[1,0,.5,1.5][d]*ST,'asm');shown=H.str;sfx('asm',t0);});
+  once(H,'maeh',q>=HT.maeh,()=>sfx('maeh',H.t0+HT.maeh));
+  if(q>=HT.end)HOUR=null;}
+
+/* ================= Zwischenfaelle ================= */
+let lastInc='',incNext=0,gagReq=null;
+/* Sternschnuppenstroeme: Tag im Jahr, Ausstrahlungspunkt RA und Dec */
+const SHOW=[[3,230,49],[112,271,34],[126,338,-1],[211,340,-16],[224,48,58],[281,262,54],[294,95,16],[321,152,22],[348,112,33],[356,217,76]];
+const JUMPV=[620,-140,2600];
+const GAGS={
+ jagd:{dur:10.4,
+  init(T){const a=rnd()*TAU,s=rnd()<.5?1:-1,yb=(HY-DCY)*.2;const tgt=t=>{const u=clamp(t/1.5,-.4,1),k=1-eout(Math.max(0,u));return [s*(345*Math.sin(.95*t+.2)-k*900),yb+118*Math.sin(1.45*t+a)-k*60,430+330*Math.cos(.82*t+a)+k*900];};
+   const he=MZ?gridT(T+7.3,16)-T:64*ST;return {tgt,jump:rnd()<.45,next:T+16*ST,lag:.62,he,dur:he+2.5};},
+  step(I,e,T){const he=I.he,t1=I.t0+he,gun=()=>shipAt('guard',I.tgt(e-I.lag),dirOf(I.tgt,e-I.lag),0,1);
+    if(T>=I.next&&e<he-.9){const t0=I.next;do I.next+=[2,3,4,4,6][rnd()*5|0]*ST;while(I.next<T);const h=gun(),p=proj(...I.tgt(e+.24)),m=rnd()<.5?-1:1,X=clamp(p[0]+m*(34+rnd()*36),10,W-10);
+      torp(h.nose[0],h.nose[1],X,clamp(p[1]+(rnd()-.5)*80,10,HY-8),t0,2*ST,GR,TT=>sparks(clamp(p[0]+m*50,10,W-10),clamp(p[1],10,HY-8),5,80,TT,{c:GR,life:.4}),h.c[2],p[2]);sfx('laser',t0,{r:ton(),v:.85,x:h.nose[0]});sfx('hit',t0+2*ST,{r:1.4,v:.3,x:X});}
+    for(const n of[4,36])once(I,'fly'+n,e>=n*ST,()=>sfx('fly',I.t0+n*ST));
+    if(I.jump){once(I,'jr',e>=he-4*ST,()=>sfx('jump',t1-4*ST));once(I,'jp',e>=he,()=>{const c=proj(...I.tgt(e));ring(c[0],c[1],120,T,{life:.6,c:CY});ZAP.push({t0:T,life:.5,c:CY,z:1.3,x0:c[0],y0:c[1],x1:lerp(c[0],proj(...JUMPV)[0],.9),y1:lerp(c[1],proj(...JUMPV)[1],.9)});});}
+    else{once(I,'f',e>=he-4*ST,()=>{const h=gun(),p=proj(...I.tgt(he));torp(h.nose[0],h.nose[1],p[0],p[1],t1-4*ST,4*ST,GR,null,h.c[2]*1.5,p[2]*1.5);sfx('torp',t1-4*ST,{x:h.nose[0]});});
+      once(I,'x',e>=he,()=>{const O=shipAt('raid',I.tgt(e),dirOf(I.tgt,e),bank(I.tgt,e),1.45),k=clamp(O.c[2]*.75,.35,.7);breakShip(O,T,260);explode(O.c[0],O.c[1],k,T);sfx('boom',t1,{v:.85,x:O.c[0]});MDUCK=t1+12*ST;});}},
+  draw(I,e,T){if(e<I.he){const O=shipAt('raid',I.tgt(e),dirOf(I.tgt,e),bank(I.tgt,e),1.45);drawClip(O,.95,T,1.3);}
+    const t=e-I.lag,he=I.he+.4,x=Math.max(0,e-he),fn=u=>{const p=I.tgt(u),k=Math.max(0,u+I.lag-he);return [p[0],p[1]-k*k*160,p[2]+k*k*900];};if(t>-.4){const O=shipAt('guard',fn(t),dirOf(fn,t),bank(fn,t)+x*x*3,1.45);drawClip(O,.95*clamp(1.3-x*.55,0,1),T,1.2);}}},
+ schnuppen:{dur:8,
+  init(T){const d=new Date(SKYMS),y=new Date(d.getFullYear(),0,1),day=(d-y)/864e5+1,o={};
+   /* der Strom, dessen Hoehepunkt am naechsten liegt und dessen Ausstrahlungspunkt ueber dem Horizont steht */
+   const S2=SHOW.map(s=>({s,dd:Math.min(Math.abs(s[0]-day),365-Math.abs(s[0]-day)),v:unit(s[1]*DEG,s[2]*DEG)})).filter(q=>app(MJ,q.v,o).u>.05).sort((a,b)=>a.dd-b.dd),R=S2.length?app(MJ,S2[0].v,{}):{r:.3,f:.5,u:.8};
+   for(let i=0,k=0,t0=T+2*ST;i<160&&k<26&&t0<T+7.2;i++){const az=(rnd()-.5)*96*DEG,al=(8+rnd()*46)*DEG,P=[Math.cos(al)*Math.sin(az),Math.cos(al)*Math.cos(az),Math.sin(al)],c=P[0]*R.r+P[1]*R.f+P[2]*R.u,s=Math.sqrt(1-c*c);if(s<.12)continue;
+     const L=(13+rnd()*20)*DEG*Math.min(1,s*1.3),t=[(P[0]*c-R.r)/s,(P[1]*c-R.f)/s,(P[2]*c-R.u)/s],Q=[0,1,2].map(j=>P[j]*Math.cos(L)+t[j]*Math.sin(L)),a=prj({r:P[0],f:P[1],u:P[2]}),b=prj({r:Q[0],f:Q[1],u:Q[2]});if(Q[2]<.03||b.x<8||b.x>W-8||b.y<8)continue;
+     const fb=k%9===5,tk=t0,r=[.749,.891,1,1.189,1.335,1.498][rnd()*6|0];MET.push({t0,x0:a.x,y0:a.y,x1:b.x,y1:b.y,dur:fb?6*ST:.4+rnd()*.4,z:fb?5:2+rnd()*1.6,fb,c:fb?[.5,1,.55]:[.8,.92,1]});
+     at(tk,-4,()=>sfx('meteor',tk,{r:fb?.667:r,v:fb?1:.5,x:a.x,x2:b.x,d:.4}));if(fb)at(tk+6*ST,-4,()=>sfx('hit',tk+6*ST,{r:.84,v:.6,x:b.x}));k++;t0+=[1,2,2,3][rnd()*4|0]*ST;}
+   return {};},
+  step(){},end(){MET.length=0;}},
+ magnet:{dur:7.4,
+  init(T){const s=rnd()<.5?1:-1;sfx('magnet',T,{x:400+s*430,x2:400-s*430,d:6.8});return {s};},
+  step(I,e,T){const u=clamp((e-.2)/6.6,0,1),k=ease(clamp(e/1.2,0,1))*ease(clamp((7-e)/1.1,0,1));DIS.ms=k;DIS.mx=400+I.s*(430-860*u)+26*Math.sin(e*2.1);DIS.my=DCY+40+lerp(170,0,k)+46*Math.sin(e*1.5);DIS.on=k>.01;},
+  draw(I,e,T){drawMag(e,T);},
+  end(){DIS.ms=0;DIS.on=false;}},
+ ausfall:{dur:5.2,
+  init(T){if(MZ){const t=acAt(T);musicTo(t);musicStop(t);}MHOLD=T+40*ST;sfx('off',T);return {};},
+  step(I,e,T){const D=DIS;D.on=true;D.gain=1;D.tw=0;
+    if(e<.14){D.sx=D.sy=1;D.gain=.5+.6*rnd();}
+    else if(e<.5){const p=(e-.14)/.36;D.sy=Math.pow(1-p,2.4)+.002;D.sx=1+.05*p;D.gain=1+.8*p;}
+    else if(e<.82){const p=(e-.5)/.32;D.sy=.002;D.sx=Math.pow(1-p,2)+.001;D.gain=1.8*Math.max(.02,D.sx);}
+    else if(e<1.9){/* der Leuchtpunkt in der Mitte bleibt noch einen Moment stehen */D.sx=D.sy=.001;D.gain=.036*Math.exp(-(e-.82)*3.6);}
+    else if(e<2.25){D.gain=0;}
+    else if(e<2.5){const p=(e-2.25)/.25;D.sy=.004;D.sx=.85*Math.sin(p*PI);D.gain=1.5*Math.sin(p*PI);}
+    else if(e<3.3){D.gain=0;}
+    else{const t=e-3.3,q=Math.exp(-t*2.9);D.sx=1-Math.exp(-t*15);D.sy=1-Math.exp(-t*6.5)*Math.cos(t*13);D.tw=.75*q*Math.sin(t*15);D.gain=clamp(.12+t*2.2,0,1);}
+    once(I,'k1',e>=2.2,()=>{sfx('knock',I.t0+2.2);shake(T,5);});once(I,'k2',e>=3.05,()=>sfx('knock',I.t0+3.05,{r:1.08,v:.8}));once(I,'k3',e>=3.25,()=>{sfx('knock',I.t0+3.25,{r:.92,v:1.2});shake(T,9);});once(I,'on',e>=3.32,()=>sfx('on',I.t0+3.32));},
+  end(){Object.assign(DIS,{on:false,sx:1,sy:1,tw:0,gain:1});}},
+ lissajous:{dur:11.2,
+  /* waagerecht der Grundton, senkrecht das Intervall: Oktave 2:1, Quinte 3:2, Quarte 4:3, Terz 5:4 */
+  init(T){return {R:[[2,1],[3,2],[4,3],[5,4]]};},
+  step(I,e,T){const i=Math.min(3,e/2.8|0);once(I,'t'+i,e<11,()=>{const t=I.t0+i*2.8;tone(1,160,t,2.72);tone(I.R[i][0]/I.R[i][1],640,t,2.72);});},
+  draw(I,e,T){const i=Math.min(3,e/2.8|0),f=e-i*2.8,[a,b]=I.R[i],k=ease(clamp(f/.35,0,1))*ease(clamp((2.8-f)/.3,0,1)),p=[],n=150+i*30,ph=.35+f*.55,Y=Math.min(DCY-16,HY-DCY-16);
+    for(let j=0;j<=n;j++){const u=j*TAU/n;p.push(400+376*k*Math.sin(b*u+ph),DCY+Y*k*Math.sin(a*u));}LIST.push({c:AM,z:.62*k,p,m:0,d:0,q:26});
+    /* Zahlenverhaeltnis unten in der Mitte */I.lab=a+':'+b;}}
+};
+function startGag(type,T){if(HOUR||INC)return false;const G=GAGS[type];if(!G)return false;const t0=gridT(T,2),o=G.init(t0);if(!o)return false;INC=Object.assign({type,t0,dur:G.dur,ev:{}},o);return true;}
+function stepGag(T){if(gagReq&&!INC&&!HOUR){if(startGag(gagReq.type,T)||T>gagReq.until)gagReq=null;}
+  if(!INC)return;const G=GAGS[INC.type],e=T-INC.t0;if(e<0)return;if(e>=INC.dur){if(G.end)G.end(INC,T);INC=null;return;}G.step(INC,e,T);}
+function clearGags(T){gagReq=null;for(let i=EV.length-1;i>=0;i--)if(EV[i].d===-4)EV.splice(i,1);if(INC){const G=GAGS[INC.type];if(G.end)G.end(INC,T);INC=null;}SHOT.length=0;hush();}
+function schedInc(T){if(opt.inc==='off'){incNext=0;return;}const often=opt.inc==='often';if(!incNext){incNext=T+(often?14+rnd()*10:1500+rnd()*2400);return;}
+  if(T<incNext||INC||HOUR)return;if(NIGHT&&!often){incNext=T+60;return;}
+  const pool=Object.keys(GAGS);let tp=pool[rnd()*pool.length|0];if(tp===lastInc)tp=pool[(pool.indexOf(tp)+1)%pool.length];
+  if(startGag(tp,T)){lastInc=tp;incNext=T+(often?26+rnd()*16:2400+rnd()*2400);}else incNext=T+3;}
+/* ab und zu eine einzelne Sternschnuppe, einfach so */
+let spor=0;function sporadic(T){if(!spor){spor=T+20+rnd()*40;return;}if(T<spor)return;spor=T+35+rnd()*70;if(HOUR||INC)return;const x=60+rnd()*680,y=20+rnd()*(HY-190),a=PI*(.12+.76*rnd()),L=50+rnd()*70,t0=gridT(T,1);sfx('meteor',t0,{v:.5,r:[.891,1,1.335][rnd()*3|0],x});MET.push({t0,x0:x,y0:y,x1:clamp(x+Math.cos(a)*L,6,W-6),y1:Math.min(HY-6,y+Math.sin(a)*L),dur:.45,z:1.8,c:[.8,.92,1]});}
+
+/* ================= Ein Durchlauf: alles, was der Strahl zeichnen soll ================= */
+function buildHUD(T){const y=HY+(HH-HY-TH)/2+3,z=.34*(NIGHT?.7:1);
+  if(opt.cons&&CH.i>=0&&!HOUR){const e=T-CH.t0,n=CO[CH.i].n,k=clamp(Math.floor(e*2/ST),0,n.length),f=1-clamp((e-6.6)/1,0,1);txt(n.slice(0,k),14,y,TH,CY,z*f);}
+  const hz=Math.round(HZ)+' HZ';txt(hz,W-14-txtW(hz,TH),y,TH,GR,z*.8);
+  const s=INC&&INC.lab?INC.lab:String(opt.view).padStart(3,'0');txt(s,400-txtW(s,TH)/2,y,TH,INC&&INC.lab?AM:VI,z*(INC&&INC.lab?2:.9));}
+function build(T){LIST=[];if(DIS.on&&DIS.gain===0)return;
+  /* kleine Unruhe der Ablenkung und der Hochspannung: wenn viel leuchtet, wird das Bild etwas groesser */
+  const f=opt.flick?1:0;let ox=f*(.3*Math.sin(T*5.3)+.16*Math.sin(T*14.1)),oy=f*(.26*Math.sin(T*4.1+1)+.16*Math.sin(T*17.3));
+  if(SHK){const e=T-SHK.t0,a=SHK.a*Math.exp(-e*6);if(a<.1)SHK=null;else{ox+=a*S*Math.sin(e*71);oy+=a*S*Math.cos(e*59);}}
+  DIS.ox=ox;DIS.oy=oy;LOAD+=(loadB-LOAD)*.12;DIS.hv=1+f*clamp((LOAD-900)/90000,0,.016);
+  const dim=HOUR?1-.45*Math.sin(clamp((T-HOUR.t0)/HT.end,0,1)*PI):1;
+  buildDigits(T);buildColon(T);if(HOUR)buildHour(T);if(INC&&T>=INC.t0&&GAGS[INC.type].draw)GAGS[INC.type].draw(INC,T-INC.t0,T);
+  buildFX(T);buildHUD(T);buildLand(T);buildSky(T,(NIGHT?1.15:1)*dim);}
+
+/* Magnet: Hufeisen aus Strichen, vorne und hinten, dazu Feldlinien von Pol zu Pol. Sie pulsieren wie das Knurren im Ton */
+const MAGP=(()=>{const P=[],n=.46;for(let i=0;i<=12;i++){const a=PI*i/12;P.push([-Math.cos(a),.25+Math.sin(a)]);}P.push([1,-.95],[n,-.95]);for(let i=0;i<=8;i++){const a=PI*i/8;P.push([n*Math.cos(a),.25+n*Math.sin(a)]);}P.push([-n,-.95],[-1,-.95],P[0]);return P;})();
+function drawMag(e,T){const k=DIS.ms;if(k<.02)return;const s=50,d=.27,cx=DIS.mx,cy=DIS.my+58+(1-k)*130,a=(RM?.3:.7)*Math.sin(T*1.3),b=.22*Math.sin(T*.9+1),c=.12*Math.sin(T*2.6),ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),cc=Math.cos(c),sc=Math.sin(c);
+  const pr=(x,y,z)=>{const u=x*cc-y*sc,v=x*sc+y*cc,p=u*ca+z*sa,w=z*ca-u*sa,q=v*cb-w*sb,f=5/(5+v*sb+w*cb);return [cx+p*s*f,cy+q*s*f];};
+  const front=ca*cb>0?-d:d,go=(c,z,P)=>ln(c,z,P.flatMap(p=>pr(...p)),4);
+  for(const z of[d,-d]){const g=z===front?1:.42;go(RD,.85*g,MAGP.map(p=>[p[0],p[1],z]));for(const q of[-1,1])go(WH,.6*g,[[q,-.62,z],[q,-.95,z],[q*.46,-.95,z],[q*.46,-.62,z],[q,-.62,z]]);}
+  for(const i of[13,14,24,25])go(WH,.4,[[...MAGP[i],-d],[...MAGP[i],d]]);for(const i of[3,6,9,19])go(RD,.4,[[...MAGP[i],-d],[...MAGP[i],d]]);
+  const w=K0.wob(e);for(let i=0;i<4;i++){const h=.24+i*.27,r=.73+i*.09,P=[];for(let m=0;m<=14;m++){const A=PI*m/14,j=.02+.05*w;P.push([-r*Math.cos(A)+j*Math.sin(T*31+m*2+i),-1-h*(1+.12*w)*Math.sin(A)+j*Math.sin(T*43+m*3+i*2),0]);}go([.16,.5,1],(.5-.09*i)*(.3+.7*w)*k,P);}}
+
+/* ================= Klang ================= */
+/* Alle Klaenge werden einmal Abtastwert fuer Abtastwert gerechnet (nebenher in einem Worker) und danach nur noch abgespielt. So lassen sie sich spaeter als WAV aufs Board uebernehmen.
+   Kein Hall. Grundtoene unter 250 Hz, das Raue kommt aus Obertoenen, Uebersteuern und Zerhacken. Pfeifen darf nur der Bildausfall.
+   Die Funktion wird als Text an den Worker gegeben und darf deshalb nichts von aussen benutzen. */
+function KLANG(){
+const SR=44100,STN=5335,st=STN/SR,TA=Math.PI*2;                  /* st: ein Sechzehntel bei 124 BPM */
+let SD=1;const nr=()=>{SD=SD*16807%2147483647;return SD/2147483647*2-1;};
+const c01=u=>u<0?0:u>1?1:u,lin=(a,b,u)=>a+(b-a)*c01(u),mid=(a,b,u)=>a*Math.pow(b/a,c01(u)),dec=(t,d)=>t<0?0:Math.exp(-t/d),sat=Math.tanh,crush=(x,n)=>Math.round(x*n)/n;
+/* Saegezahn und Puls mit geglaetteten Kanten, sonst entstehen hohe Nebentoene */
+const blep=(t,d)=>{if(t<d){t/=d;return t+t-t*t-1;}if(t>1-d){t=(t-1)/d;return t*t+t+t+1;}return 0;};
+const Saw=p0=>{let p=p0||0;return f=>{const d=f/SR;p+=d;if(p>=1)p-=1;return 2*p-1-blep(p,d);};};
+const Pul=p0=>{let p=p0||0;return (f,w)=>{const d=f/SR;p+=d;if(p>=1)p-=1;let q=p+1-w;if(q>=1)q-=1;return (p<w?1:-1)+blep(p,d)-blep(q,d);};};
+const Sin=()=>{let p=0;return f=>{p+=f/SR;if(p>=1)p-=1;return Math.sin(TA*p);};};
+/* Hard Sync: der zweite Oszillator wird im Takt des ersten zurueckgesetzt. Klingt reissend, der Grundton bleibt tief */
+const Syn=()=>{let m=0,s=0;return (f,fs)=>{m+=f/SR;s+=fs/SR;if(m>=1){m-=1;s=m*fs/f;}s-=s|0;return 2*s-1;};};
+/* getaktetes Rauschen: je langsamer der Takt, desto mehr Knirschen und Brummen */
+const Shn=()=>{let p=1,v=0;return f=>{p+=f/SR;if(p>=1){p-=p|0;v=nr();}return v;};};
+const Chop=()=>{let p=0,y=0;return (f,d,lo)=>{p+=f/SR;if(p>=1)p-=1;y+=((p<d?1:lo||0)-y)*.06;return y;};};
+const Lp=()=>{let y=0,z=0;return (x,f)=>{const k=Math.min(1,TA*f/SR);y+=(x-y)*k;z+=(y-z)*k;return z;};};
+const Bp=()=>{let a=0,b=0;return (x,f,q)=>{const g=Math.tan(Math.PI*f/SR),k=1/q,h=1/(1+g*(g+k)),v=(a+g*(x-b))*h,w=b+g*v;a=2*v-a;b=2*w-b;return v*k;};};
+const Hp=()=>{let a=0,b=0;return (x,f)=>{const g=Math.tan(Math.PI*f/SR),k=1.414,h=1/(1+g*(g+k)),v=(a+g*(x-b))*h,w=b+g*v;a=2*v-a;b=2*w-b;return x-k*v-w;};};
+/* Kehle: Summton durch drei Formanten */
+const Voc=()=>{const o=Pul(),b=[Bp(),Bp(),Bp()];return (f,F,G,air)=>{const s=o(f,.14)+nr()*(air||.05);return b[0](s,F[0],5)*G[0]+b[1](s,F[1],7)*G[1]+b[2](s,F[2],8)*G[2];};};
+/* Klang rechnen; loop: zwei Runden, damit Anfang und Ende nahtlos zusammenpassen */
+function mk(dur,seed,fn,loop){SD=seed;const n=Math.round(dur*SR),b=new Float32Array(n);let dc=0;
+  for(let i=loop?-n:0;i<n;i++){const t=(i<0?i+n:i)/SR,x=fn(t,t/dur);dc+=(x-dc)*.004;if(i>=0)b[i]=x-dc;}
+  if(!loop){const e=SR*.004|0;for(let i=0;i<e;i++)b[n-1-i]*=i/e;}return b;}
+/* Lautheit: lautestes Stueck von 50 ms, tiefe Toene zaehlen weniger, weil man sie schwaecher hoert */
+function loud(b){const w=SR*.05|0;let lo=0,m=0;for(let i=0;i<b.length;i+=w){let s=0,n=0;for(let j=i;j<i+w&&j<b.length;j++,n++){lo+=(b[j]-lo)*.028;const v=b[j]-lo*.7;s+=v*v;}if(n>w/2||!i)m=Math.max(m,Math.sqrt(s/n));}return m;}
+const top=b=>{let q=0;for(const x of b)q=Math.max(q,Math.abs(x));return q||1;};
+function lvl(b,L){for(let r=0;r<3;r++){const q=top(b);if(L/(loud(b)||1)*q<.9)break;for(let i=0;i<b.length;i++)b[i]=sat(1.5*b[i]/q);}/* zu spitz: weich begrenzen */
+  const g=Math.min(L/(loud(b)||1),.92/top(b));for(let i=0;i<b.length;i++)b[i]*=g;return b;}
+/* Mitten anheben, bis genug Energie ueber 300 Hz liegt: ein kleiner Lautsprecher gibt die Tiefen kaum wieder */
+function mids(b,q){const h=Hp(),h2=Hp(),l=Lp(),n=b.length,m=new Float32Array(n);let aa=0,am=0,mm=0;
+  for(let i=0;i<n;i++){m[i]=l(h2(h(b[i],300),300),5200);aa+=b[i]*b[i];am+=b[i]*m[i];mm+=m[i]*m[i];}
+  let g=0;for(;g<6;g+=.25)if((mm*(1+g)*(1+g))/(aa+2*g*am+g*g*mm)>=q)break;if(g)for(let i=0;i<n;i++)b[i]+=g*m[i];return b;}
+const whine=b=>{const s=Sin(),n=b.length;for(let i=SR*.06|0;i<n;i++){const t=i/SR-.06;if(t>.75)break;b[i]+=.6*s(mid(2600,70,t/.62))*c01(t/.004)*dec(t,.24);}return b;};
+const note=n=>73.42*Math.pow(2,n/12);                             /* 0 = d */
+const bleat=(f0,f1,dur,size,seed)=>{const v=Voc(),l=Lp();return mk(dur,seed,(t,u)=>{const tr=Math.sin(TA*8.4*t),o=c01(t/.11),f=mid(f0,f1,u)*(1+.05*tr)*(1-.12*dec(t,.06));
+  return l(v(f,[lin(290,730,o)*size,lin(1000,1560,o)*size,2350*size],[1,.75*o,.4*o],.12)*(.62+.38*tr)*c01(t/.03)*c01((1-u)/.18),4200);});};
+/* Wabern des Magneten: Schwingungen je Sechzehntel, Schlag fuer Schlag schneller und wieder langsamer. Die Feldlinien im Bild pulsieren genauso */
+const WB=[.25,.25,.25,.5,.5,.5,1,1,1,1,.5,.5,.5,.25,.25,.25];
+const wob=t=>{let p=0,b=t/(4*st);for(let i=0;i<WB.length&&b>0;i++,b--)p+=WB[i]*4*Math.min(1,b);return .5-.5*Math.cos(TA*p);};
+const ease=p=>p<=0?0:p>=1?1:p<.5?2*p*p:1-2*(1-p)*(1-p);
+
+/* [Lautheit, Rechnung] */
+const SND={
+flip:[.12,()=>{const y=Syn(),l=Lp(),h=st/2,N=[0,3,5,12];return mk(h*4+.06,3,t=>{const k=Math.min(3,t/h|0),q=t-k*h,f=note(N[k]);return l(sat(2*y(f,f*lin(4.6,2.1,q*20)))*dec(q,.026),3000);});}],
+laser:[.15,()=>{const y=Syn(),l=Lp(),h=st/2;return mk(h*3+.05,5,t=>{const k=Math.min(2,t/h|0),q=t-k*h;return l(sat(2.2*y(98,mid(1350,180,q*16)))*[1,.72,.5][k]*dec(q,.032),4000);});}],
+torp:[.19,()=>{const v=Voc(),s=Saw(),l=Lp();return mk(.65,7,(t,u)=>{const w=.5+.5*Math.sin(TA*12*t-1.5),f=mid(82,55,u);return l(sat(2.6*(v(f,[lin(280,760,w),lin(650,1250,w),2300],[1,.8,.2])+.25*s(f/2)))*c01(t/.004)*dec(t,.3),3000);});}],
+hit:[.19,()=>{const n=Shn(),v=Voc(),l=Lp();return mk(.26,11,(t,u)=>l(crush(n(mid(5200,600,u*1.6)),4)*dec(t,.032)+1.9*v(mid(150,88,u),[690,1450,2300],[1,.7,.3],.2)*c01((t-.02)/.01)*dec(t-.02,.07),4200));}],
+boom:[.28,()=>{const n=Shn(),s=Sin(),c=Chop(),l=Lp();return mk(1.7,13,(t,u)=>{const k=Math.min(3,t/st|0),q=t-k*st,d=k<3?dec(q,.04):dec(q,.3);return l(sat(1.7*(n(mid(k<3?4200:2800,k<3?700:90,k<3?q*9:q*.9))*d*c(21,.65,.45)+.9*sat(3*s(mid(115,27,u*1.5)))*(k<3?dec(q,.06):dec(q,.35)))),mid(4000,450,u));});}],
+magnet:[.17,()=>{const v=Voc(),a=Saw(),l=Lp();return mk(7.05,17,t=>{const s=ease(c01(t/1.2))*ease(c01((7-t)/1.1)),w=wob(t),f=lin(49,65,s);return l(sat(lin(1.2,3,s)*(v(f,[lin(270,780,w),lin(620,1180,w),2250],[1,.8,.25],.1)+.2*a(f*1.012)))*s,lin(700,3000,s));});}],
+meteor:[.12,()=>{const n=Shn(),y=Syn(),l=Lp(),h=st/2;return mk(h*8,19,(t,u)=>{const k=t/h|0,q=t-k*h,f=note(12-k*2);return l(n(mid(6500,800,u))*.35*dec(t,.2)+sat(2*y(f,f*3.3))*dec(q,.024)*lin(.9,.35,u),mid(3600,1300,u));});}],
+lock:[.13,()=>{const y=Syn(),l=Lp(),h=st/2,N=[0,3,5,7,10,12];return mk(8*st,23,(t,u)=>{const k=t/h|0,q=t-k*h,f=note(N[k%6]);return l(sat(2*y(f,f*lin(2.1,4.4,u)))*(q<h*.62?1:0)*lin(.55,1,u),2900);});}],
+off:[.17,()=>{const a=Saw(),b=Pul(),l=Lp(),N=[0,0,12,0,3,0,10,7];let p=0;return mk(1.7,29,t=>{const v=Math.pow(1-c01(t/1.55),1.4);p+=v/SR;const k=p/st|0,q=p/st-k,f=note(N[k%8])*Math.max(v,.02);return t<1.55?l(sat(2.2*(a(f)+.6*b(f,.3)))*(q<.6?1:0),300+2600*v):l(0,900);});}],
+maeh:[.2,()=>{const x=bleat(172,150,.85,1,31),y=bleat(94,80,1,.78,33),n=Math.round(SR*2.05),b=new Float32Array(n),g=loud(x)/loud(y),o=SR;for(let i=0;i<x.length;i++)b[i]+=x[i];for(let i=0;i<y.length&&o+i<n;i++)b[o+i]+=y[i]*g;return b;}],
+beam:[.045,()=>{const o=Pul(),p=Pul(),c=Chop(),l=Lp();return mk(2,37,t=>l(o(43,.08)+.6*p(86,.3)*c(8.5,.5,.15),1300),true);}],
+/* Alarm: vier abgehackte Hupstoesse */
+alarm:[.15,()=>{const y=Syn(),l=Lp();return mk(8*st,67,t=>{const k=Math.min(3,t/(2*st)|0),q=t-k*2*st,f=note(k%2?0:3);return l(sat(2.4*y(f,f*lin(4.8,2.4,q*7)))*(q<1.45*st?1:0)*c01(q/.004),2900);});}],
+/* Vorbeiflug: brummender Antrieb, zerhackt im Sechzehntel, beim Vorbeifliegen tiefer */
+fly:[.1,()=>{const v=Voc(),a=Saw(),b=Saw(.4),c=Chop(),l=Lp();return mk(2.3,71,(t,u)=>{const s=Math.pow(Math.sin(Math.PI*u),1.4),f=mid(66,46,(u-.35)*2.6),w=Math.sin(Math.PI*c01(u*1.05));return l(sat(1.8*(v(f,[lin(280,700,w),lin(620,1150,w),2200],[1,.7,.2],.1)+.35*(a(f)+b(f*1.013))))*c(1/st,.6,.35)*s,lin(700,3000,s));});}],
+/* Hypersprung: vier Schritte Anlauf, dann der Schlag */
+jump:[.17,()=>{const y=Syn(),n=Shn(),s=Sin(),l=Lp();return mk(8*st,73,t=>{const v=t/(4*st),q0=t-4*st;if(q0<0){const h=v<.5?st/2:st/4,k=t/h|0,q=t-k*h,f=note([0,3,5,7,10,12][k%6]);return l((sat(2.2*y(f,f*lin(2,5,v)))*(q<h*.6?1:0)+n(mid(500,6000,v))*.4*v)*lin(.35,1,v),lin(1800,4200,v));}
+  return l(sat(2.5*s(mid(120,30,q0*5)))*dec(q0,.13)+n(mid(5000,300,q0*4))*dec(q0,.06)*.9,3600);});}],
+/* Laser der Bodenstation */
+zap:[.17,()=>{const y=Syn(),o=Pul(),n=Shn(),c=Chop(),l=Lp();return mk(.44,79,(t,u)=>l(crush(sat(2.6*(y(110,lin(620,300,u))+.5*o(55,.3))),6)*c(62,.6,.3)*(1-u*u*u)+n(2600)*.25*(1-u),4200));}],
+/* die Ziffern setzen sich zusammen: Rattern, dann rastet es ein */
+asm:[.12,()=>{const y=Syn(),o=[Pul(),Pul(.3),Pul(.6)],l=Lp(),h=st/2,N=[0,7,3,10,5,12];return mk(13*st,83,t=>{const k=t/h|0,q=t-k*h,f=note(N[k%6]);if(k<20)return l(sat(2*y(f,f*lin(2.2,4,k/20)))*dec(q,.02)*lin(.35,.9,k/20),3000);
+  const z=t-10*st;return l(sat(1.2*(o[0](note(0),.25)+o[1](note(7),.25)+o[2](note(12),.25)))*dec(z,.11),2600);});}],
+knock:[.2,()=>{const s=Sin(),n=Shn(),l=Lp();return mk(.18,89,t=>sat(2*s(mid(165,78,t*10)))*dec(t,.035)+l(n(9000),1400)*dec(t,.012)*1.6);}],
+/* Einschalten: Entmagnetisierspule, dazu darf die Roehre leise hochpfeifen */
+on:[.16,()=>{const o=Pul(),a=Saw(),s=Sin(),w=Sin(),l=Lp();return mk(1.7,97,(t,u)=>{const r=1+.6*Math.sin(TA*(9*t-1.8*t*t)),e=c01(t/.015)*dec(t,.42);return l(sat(2.4*(o(50,.3)+.5*a(100)))*r*e,lin(2200,600,u))+sat(2*s(mid(90,42,t*4)))*dec(t,.09)+.09*w(mid(320,2600,t/1.1))*c01(t/.2)*c01((1.2-t)/.35);});}],
+/* Lissajous: ein Summton als Schleife, zweimal abgespielt im Verhaeltnis der Figur */
+liss:[.1,()=>{const o=Pul(),a=Saw(.2),l=Lp();return mk(2,101,()=>l(sat(1.3*(o(73.5,.3)+.6*a(73.5))),1500),true);}],
+tick:[.04,()=>{const o=Pul(),l=Lp();return mk(.035,103,t=>l(o(147,.22)*(t<.024?1:0),2600));}]};
+
+/* Musik: Einzelschlaege, die der Ablauf unten zusammensetzt. Verhaeltnisse wie in der Hoerprobe "Trocken" */
+const MF=.28774,MAP={'0':0,'3':3,'5':5,a:-2,c:12,f:-5},amp=(b,g)=>{for(let i=0;i<b.length;i++)b[i]*=g*MF;return b;};
+const bass=n=>{const o=Pul(),p=Pul(.5),l=Lp(),f=note(n);return mids(mk(.1,51,t=>l(sat(1.8*(o(f,.24)+.6*p(f/2,.4)))*(t<.078?1:0),lin(1900,650,t*14))),.4);};
+const MUS={K:()=>{const s=Sin(),l=Lp();return amp(mk(.17,41,t=>l(sat(2.2*s(50+120*dec(t,.018)))*dec(t,.17*.3),2400)+nr()*dec(t,.0012)*.35),.85);},
+  S:()=>{const n=Shn(),s=Sin(),l=Lp();return amp(mk(.11,43,t=>l(n(9000)*dec(t,.11*.26)*.9+sat(2*s(185*(1+.5*dec(t,.01))))*dec(t,.11*.16)*.7,5200)),.55);},
+  H:()=>{let z=0;return amp(mk(.03,47,t=>{const x=nr(),y=x-z;z=x;return y*dec(t,.03*.28)*.5;}),.15);}};
+for(const k in MAP)MUS['b'+k]=()=>amp(bass(MAP[k]),.62);
+return {SR,st,wob,loud,names:[...Object.keys(MUS),...Object.keys(SND)],render:n=>MUS[n]?MUS[n]():lvl((n==='off'?whine:x=>x)(mids(SND[n][1](),.32)),SND[n][0])};
+}
+
+/* ================= Ton abspielen ================= */
+const LAT=.04,K0=KLANG(),BUF={},LIVE=[];                         /* LAT: so viel spaeter kommt der Ton, damit er genau auf dem Raster sitzen kann */
+let AC=null,MS=null,MU=null,MZ=null,HUM=null,humT=0,lastSV=-1,lastMV=1,MHOLD=0,MDUCK=0,SLOG=null,tonI=0,OFF=0,offT=-9;
+const soundOn=()=>!!(opt.snd&&AC&&AC.state==='running');
+function audioInit(){if(AC)return true;const A=window.AudioContext||window.webkitAudioContext;if(!A)return false;
+  try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
+  AC=new A();MS=AC.createGain();MS.gain.value=0;MS.connect(AC.destination);MU=AC.createGain();MU.connect(MS);loadSounds();return true;}
+function loadSounds(){const q=K0.names.slice(),put=(n,a)=>{const b=AC.createBuffer(1,a.length,K0.SR);b.getChannelData(0).set(a);BUF[n]=b;};
+  /* ohne Worker: ein Klang nach dem anderen zwischen den Bildern */
+  const slow=()=>{const n=q.shift();if(!n)return;if(!BUF[n])put(n,K0.render(n));setTimeout(slow,40);};
+  try{const u=URL.createObjectURL(new Blob(['const K=('+KLANG+')();for(const n of K.names){const b=K.render(n);postMessage([n,b],[b.buffer]);}postMessage(0);'],{type:'text/javascript'})),w=new Worker(u);
+    w.onmessage=e=>{if(e.data)put(...e.data);else{w.terminate();URL.revokeObjectURL(u);}};w.onerror=()=>{w.onerror=null;slow();};}catch(e){slow();}}
+function unlock(){if(!opt.snd||!audioInit())return;if(AC.state!=='running')AC.resume();}
+['pointerdown','keydown','touchend'].forEach(ev=>addEventListener(ev,unlock,{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend();else if(opt.snd)AC.resume();});
+/* Bild-Uhr -> Ton-Uhr. AC.currentTime springt in Bloecken von 3 bis 40 ms, deshalb wird der Abstand der beiden Uhren geglaettet. gridT: naechster Zeitpunkt, der auf ein Vielfaches von n Sechzehnteln der laufenden Musik faellt */
+function acAt(t){if(FROZEN)return AC.currentTime+LAT;const p=performance.now()/1000,o=AC.currentTime-p,d=p-offT;OFF=d>1||Math.abs(o-OFF)>.08?o:OFF+(o-OFF)*(1-Math.exp(-d/.5));offT=p;return t+OFF+LAT;}
+function gridT(T,n){if(!MZ||FROZEN||!soundOn())return T;const g=(acAt(T)-MZ.o)/(ST*n);return T+Math.max(0,Math.ceil(g-.05/n)-g)*ST*n;}
+/* Geraeusche rasten ein: liegt ein Zweiunddreissigstel direkt daneben, dann dort, sonst auf dem naechsten Schlag, der nicht hoerbar zu spaet kommt */
+function snap(t){if(!MZ)return t;const g=(t-MZ.o)/ST,n=Math.round(g*2)/2;if(Math.abs(n-g)*ST<.022)return MZ.o+n*ST;const c=Math.ceil(g);return MZ.o+((c-g)*ST<.09?c:Math.ceil(g*2)/2)*ST;}
+/* Tonhoehen fuer Schuesse: kleine Figur in d-Moll */
+const ton=()=>[1,.891,1,1.122,.891,.749][tonI++%6];
+function play(b,t,v,x,o){const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;s.playbackRate.value=o.r||1;g.gain.value=v;s.connect(g);let z=g;
+  if(AC.createStereoPanner&&x!==undefined){const p=AC.createStereoPanner(),f=v=>clamp((v-400)/400*.6,-.7,.7);p.pan.setValueAtTime(f(x),t);if(o.x2!==undefined)p.pan.linearRampToValueAtTime(f(o.x2),t+o.d);g.connect(p);z=p;}
+  z.connect(MS);const d=b.duration/(o.r||1);if(d>1.9||o.loop)LIVE.push({g,s,end:t+(o.dur||d)});return {s,g};}
+/* n: Name, at: Zeitpunkt des Ereignisses auf der Bild-Uhr (laengst vorbei: kein Ton), o: r Tonhoehe, v Lautstaerke, x Ort im Bild (x2 nach d Sekunden) */
+function sfx(n,at,o){o=o||{};if(!soundOn()||!BUF[n]||at<LAST-.3){if(SLOG)SLOG.push({n,at,t:null});return;}const t=Math.max(snap(acAt(at)),AC.currentTime);play(BUF[n],t,o.v===undefined?1:o.v,o.x,o).s.start(t);
+  if(SLOG)SLOG.push({n,at,t,late:t-acAt(at)+LAT,g:MZ?(t-MZ.o)/ST:null});}
+/* gehaltener Summton (Lissajous) */
+function tone(r,x,at,d){if(!soundOn()||!BUF.liss)return;const t=Math.max(acAt(at),AC.currentTime),{s,g}=play(BUF.liss,t,0,x,{r,loop:1,dur:d});s.loop=true;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+.06);g.gain.setValueAtTime(1,t+d-.12);g.gain.linearRampToValueAtTime(0,t+d);s.start(t);s.stop(t+d+.05);}
+/* lange Klaenge ausblenden, wenn die volle Stunde einen Gag abbricht */
+function hush(){if(!AC)return;const t=AC.currentTime;for(const l of LIVE.splice(0))if(l.end>t){l.g.gain.cancelScheduledValues(t);l.g.gain.setTargetAtTime(0,t,.03);try{l.s.stop(t+.3);}catch(e){}}}
+
+/* Musik: trocken, 124 BPM, Bass und Schlagzeug aus Einzelschlaegen. Jeder Buchstabe ist ein Takt; nach 32 Takten geht es von vorn los. Die Stundenshow hat eigene vier Takte */
+const BP={A:'0.0..0.0..0.3.0.',B:'0.0..0.0..0.a.c.',C:'0.0..0.0..5.3.0.',D:'0.0.0.0.f.f.a.a.',E:'0.....0...0.....',F:'3.3..3.3..3.5.3.',G:'a.a..a.a..a.0.a.',H:'0...............'};
+const SONG='AAABAACDEEEEAACDFFGGAACDHHHHAAAD',HSONG='ADHA';
+function musicStart(t,n){const g=AC.createGain();g.connect(MU);MZ={o:t-n*ST,n,g};}
+function musicStop(t){const g=MZ.g;g.gain.setValueAtTime(1,t);g.gain.linearRampToValueAtTime(0,t+.006);setTimeout(()=>g.disconnect(),1500);MZ=null;}
+function musicTo(t){for(;MZ.o+MZ.n*ST<t;MZ.n++){const n=MZ.n,b=n<0?HSONG[n+64>>4]:SONG[(n>>4)%32],p=n&15,at=Math.max(AC.currentTime,MZ.o+n*ST),D=b==='D',hit=k=>{const s=AC.createBufferSource();s.buffer=BUF[k];s.connect(MZ.g);s.start(at);};
+  if(BP[b][p]!=='.')hit('b'+BP[b][p]);if((D?'x.....x...x...x.':'x.....x...x.....')[p]==='x')hit('K');if((D?'....x.......x.xx':b==='H'?'....x..x.x..x...':'....x.......x...')[p]==='x')hit('S');if(b!=='E'&&p%4===2)hit('H');}}
+/* nach einer Explosion tritt die Musik kurz zurueck */
+function musVol(T){if(INC&&INC.type==='lissajous'&&T>=INC.t0)return 0;if(HOUR){const q=T-HOUR.t0;return q>HT.boom&&q<HT.still?.3:1;}return T<MDUCK?.35:1;}
+function music(T){const now=AC.currentTime;if(!opt.mus){if(MZ)musicStop(now+.02);return;}if(!BUF.bf)return;
+  if(!MZ){if(T<MHOLD-.15)return;musicStart(Math.max(now+.06,MHOLD?acAt(MHOLD):0),0);MHOLD=0;}
+  const v=musVol(T);if(v!==lastMV){MU.gain.setTargetAtTime(v,now,v<lastMV?.02:.15);lastMV=v;}
+  MZ.n=Math.max(MZ.n,Math.ceil((now-MZ.o)/ST));musicTo(now+.3);}
+/* Roehrenbrummen: Tonhoehe = echte Bildrate, je mehr Striche, desto rauer */
+function hum(T){if(!BUF.beam)return;if(!HUM){const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=BUF.beam;s.loop=true;f.type='lowpass';g.gain.value=0;s.connect(f);f.connect(g);g.connect(MS);s.start();HUM={s,f,g};}
+  if(T>humT&&T-humT<.1)return;humT=T;const t=AC.currentTime,e=INC&&INC.type==='ausfall'?T-INC.t0:-1,aus=e>=0&&e<3.3,u=clamp((LOAD-700)/1600,0,1);
+  HUM.s.playbackRate.setTargetAtTime(aus?.3:clamp(HZ/43,.6,1.5),t,aus?.3:.2);HUM.f.frequency.setTargetAtTime(500+2200*u,t,.1);HUM.g.gain.setTargetAtTime(aus?0:.6+.5*u,t,aus?.25:.15);}
+function sound(T){if(!AC)return;const v=opt.snd?NIGHT?.3:.5:0;if(v!==lastSV){lastSV=v;MS.gain.setTargetAtTime(v,AC.currentTime,.05);}if(soundOn()){acAt(T);hum(T);music(T);}}
+
+/* ================= Zeit, Bedienung, Hauptschleife ================= */
+const KEY='vektoruhr1',$=id=>document.getElementById(id);
+const opt=Object.assign({sp:0,h12:false,lead:true,real:false,disp:'d35',inc:'often',snd:false,mus:true,col:'neon',view:180,flick:false,cons:true},(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return {};}})());
+if(![0,90,180,270].includes(opt.view))opt.view=180;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(opt));}catch(e){}};
+let VB=Date.now(),VR=performance.now(),VK=opt.sp?60/opt.sp:1,shown=null,forceHourAt=0,ariaT=0;
+const vnow=()=>VB+(performance.now()-VR)*VK;
+function setSpeed(sp){forceHourAt=0;const v=vnow();VR=performance.now();VB=sp?v:Date.now();VK=sp?60/sp:1;}
+function timeStr(){const d=new Date(vnow());let h=d.getHours();if(opt.h12){h%=12;if(!h)h=12;}let hs=String(h).padStart(2,'0');if(!opt.lead&&hs[0]==='0')hs=' '+hs[1];return hs+String(d.getMinutes()).padStart(2,'0');}
+function update(T){const s=timeStr();
+  if(shown===null){shown=s;for(let d=0;d<4;d++)setDigit(d,s[d],T+.15+d*.1,'asm');return;}
+  if(HOUR&&!HOUR.ev.asm){HOUR.str=s;return;}
+  if(s===shown)return;
+  if(!HOUR&&s.slice(0,2)!==shown.slice(0,2)&&s.slice(2)==='00'){startHour(s,T);return;}
+  let k=0;const t0=gridT(T,1);for(let d=3;d>=0;d--)if(s[d]!==shown[d]){setDigit(d,s[d],t0+k*ST);sfx('flip',t0+k*ST,{r:[.667,.749,.891,1][d],v:k?.75:1,x:DX[d]});k++;}
+  shown=s;}
+function showHour(){if(HOUR)return;const d=new Date(vnow());d.setMinutes(59,0,0);VB+=d.getTime()-vnow();forceHourAt=performance.now()/1000+3.4;}
+function setDisp(){const d7=opt.disp==='d7';S=d7?1:.6;HH=d7?480:533.333;HY=d7?444:494;DCY=d7?166:196;TH=d7?13:16;LSC=d7?1:1.2;PW=d7?800:480;PH=d7?480:320;SIG=d7?.95:.7;RAD=d7?3:2;cv.width=PW;cv.height=PH;
+  FR=new Float32Array(PW*PH);FG=new Float32Array(PW*PH);FB=new Float32Array(PW*PH);MASK=new Float32Array(PW*PH);IM=ctx.createImageData(PW,PH);U32=new Uint32Array(IM.data.buffer);U32.fill(0xff000000);KW=PW/8;KA=new Uint8Array(KW*PH/8);B1=mkBloom(PW>>2,PH>>2);B2=mkBloom(Math.ceil(PW/16),Math.ceil(PH/16));spot();mkMask();LIST=[];LI=0;SPD=(d7?6.4e5:4.7e5);
+  $('dev').style.setProperty('--ar',d7?'5/3':'3/2');$('dev').style.setProperty('--mm',d7?'154.2mm':'74mm');
+  $('cap').textContent=d7?'Bigger screen for later, e.g. 7″ · 800 × 480 pixels':'JC3248W535 · 3.5″ IPS · 480 × 320 pixels';}
+function tick(T,dt){const weg=T-LAST-dt;LAST=T;if(weg>.02)fade(weg);const v=vnow(),hh=new Date(v).getHours();NIGHT=hh>=22||hh<6;
+  if(forceHourAt&&T>forceHourAt){forceHourAt=0;const d=new Date(v);if(!HOUR&&d.getMinutes()===59){d.setMinutes(60,0,500);VB+=d.getTime()-vnow();}}
+  skySet(v);if(!(HOUR&&T-HOUR.t0>HT.lock&&T-HOUR.t0<HT.boom+.2))DISH.a=-PI/2+1.05*Math.sin(T*.23);
+  update(T);runEV(T);stepHour(T);stepGag(T);schedInc(T);sporadic(T);
+  sound(T);
+  beam(T,dt);expose(dt);
+  if(T-hzT>.5){if(opt.flick){HZ=hzT?hzN/(T-hzT):50;}else HZ=dt>0?lerp(HZ,1/dt,.3):HZ;hzN=0;hzT=T;}
+  if(T>ariaT&&shown){ariaT=T+1;cv.setAttribute('aria-label',(window.LANG==='de'?'Vector Clock zeigt ':'Vector Clock showing ')+shown.slice(0,2).trim()+':'+shown.slice(2));}}
+let FROZEN=false;
+function frame(){if(!FROZEN){const T=performance.now()/1000;tick(T,Math.min(.06,Math.max(.001,T-LAST)));}requestAnimationFrame(frame);}
+$('dp35').checked=opt.disp!=='d7';$('dp7').checked=opt.disp==='d7';
+for(const v of[0,6,3])$('sp'+v).checked=opt.sp===v;
+$('ic0').checked=opt.inc==='off';$('ic1').checked=opt.inc==='rare';$('ic2').checked=opt.inc==='often';
+$('conen').checked=opt.col!=='green';$('cogrn').checked=opt.col==='green';
+for(const v of[0,90,180,270])$('vw'+v).checked=opt.view===v;
+for(const k of['snd','mus','flick','cons','h12','lead','real'])$(k).checked=!!opt[k];
+document.querySelectorAll('input[name=dp]').forEach(r=>r.addEventListener('change',()=>{opt.disp=r.value;save();setDisp();}));
+/* click statt nur change: auch ein schon gewaehlter Knopf (z. B. Echtzeit nach dem Stundenwechsel) setzt die Zeit zurueck */
+document.querySelectorAll('input[name=sp]').forEach(r=>{const f=()=>{const v=+r.value;setSpeed(v);opt.sp=v;save();};r.addEventListener('click',f);r.addEventListener('change',f);});
+document.querySelectorAll('input[name=ic]').forEach(r=>r.addEventListener('change',()=>{opt.inc=r.value;incNext=0;save();}));
+document.querySelectorAll('input[name=co]').forEach(r=>r.addEventListener('change',()=>{opt.col=r.value;save();}));
+document.querySelectorAll('input[name=vw]').forEach(r=>r.addEventListener('change',()=>{opt.view=+r.value;CH.i=-1;CH.last=[];CH.next=LAST+1;mkMask();save();}));
+$('snd').addEventListener('change',e=>{opt.snd=e.target.checked;save();if(opt.snd){if(audioInit())AC.resume();}else if(AC)setTimeout(()=>{if(!opt.snd)AC.suspend();},300);});
+for(const k of['mus','flick','cons','h12','lead'])$(k).addEventListener('change',e=>{opt[k]=e.target.checked;save();});
+$('real').addEventListener('change',e=>{opt.real=e.target.checked;save();$('dev').classList.toggle('real',opt.real);});
+$('plus').addEventListener('click',()=>{VB+=60000;});
+$('hour').addEventListener('click',showHour);
+for(const [id,tp] of [['gj','jagd'],['gs','schnuppen'],['gm','magnet'],['gb','ausfall'],['gl','lissajous']])$(id).addEventListener('click',()=>{gagReq={type:tp,until:LAST+4};});
+setDisp();$('dev').classList.toggle('real',!!opt.real);
+window.VKdbg={fn:{expose,beam,blur,out,build,get B1(){return B1;},get B2(){return B2;}},DG,EV,SPK,FRAG,RNG,DIS,CH,CO,SV,opt,get INC(){return INC;},get HOUR(){return HOUR;},get AC(){return AC;},get MS(){return MS;},get MZ(){return MZ;},get HUM(){return HUM;},get LOAD(){return LOAD;},BUF,K0,ST,HT,log(){return SLOG=[];},get HZ(){return HZ;},get STEPS(){return STEPS;},get LIST(){return LIST;},get SOL(){return SOL;},get NIGHT(){return NIGHT;},get F(){return [FR,FG,FB,PW,PH,KA];},start:t=>startGag(t,LAST),hour:showHour,addOff:ms=>{VB+=ms;},vnow,timeStr,skySet,solar,app,helio,horiz:v=>app(MJ,v,{}),
+  /* Standbild-Maschine zum Testen: Zeit anhalten und Bild fuer Bild weiterrechnen */
+  freeze:v=>{FROZEN=v;},run:(sec,fps,cb)=>{FROZEN=true;const dt=1/(fps||60);for(let i=0;i<Math.round(sec/dt);i++){tick(LAST+dt,dt);if(cb)cb(i);}return LAST;}};
+requestAnimationFrame(frame);
+}
+</script>
+<footer class="pubfoot"><p><a href="./">All fifteen clocks</a> · <a href="cloudchamber.html">← Cloud Chamber Clock</a> · <a href="cheerleader.html">Cheer Clock →</a> · <a href="./#impressum">Imprint</a> · <a href="./#datenschutz">Privacy policy</a></p></footer>
+<script>window.CC_DE={"Clocks":"Uhren","← All clocks":"← Alle Uhren","Next: Cheer Clock →":"Nächste: Cheer Clock →","The fifteenth clock for the same board: a vector screen. A single simulated electron beam draws everything, line by line: 3D digits, spaceships and the real starry sky over Frankfurt.":"Die fünfzehnte Uhr fürs selbe Board: ein Vektor-Bildschirm. Ein einziger simulierter Elektronenstrahl zeichnet alles, Linie für Linie: 3D-Ziffern, Raumschiffe und den echten Sternenhimmel über Frankfurt.","JC3248W535 · 3.5″ IPS · 480 × 320 pixels":"JC3248W535 · 3,5″ IPS · 480 × 320 Pixel","3.5″ · 480 × 320":"3,5″ · 480 × 320","Speed":"Tempo","Real time":"Echtzeit","1 min = 6 s":"1 Min = 6 s","1 min = 3 s":"1 Min = 3 s","+1 minute":"+1 Minute","Show the hour change":"Stundenwechsel zeigen","Mishaps":"Zwischenfälle","Off":"Aus","Rarely (≈ once an hour)":"Selten (≈ 1× pro Std.)","Often (demo)":"Oft (Demo)","Space chase":"Verfolgungsjagd","Shooting stars":"Sternschnuppen","Blackout":"Bildausfall","Phosphor":"Leuchtstoff","Phosphor green":"Phosphorgrün","Viewing direction":"Blickrichtung","Looking":"Blick nach","East":"Osten","South":"Süden","West":"Westen","North":"Norden","Sound":"Ton","On-board music":"Bordmusik","Flicker (caution: epilepsy)":"Flackern (Vorsicht bei Epilepsie)","Constellations":"Sternbilder","12-hour":"12 Stunden","Leading zero":"Führende Null","Actual size (approx.)":"Echtgröße (ca.)","1 beam for everything":"1 Strahl für alles","The whole picture is made of lines that a simulated electron beam draws one after another. The beam has momentum: at corners it slows down and glows brighter, and it overshoots its target by a tiny bit.":"Das ganze Bild besteht aus Linien, die ein simulierter Elektronenstrahl nacheinander zieht. Er hat Schwung: An Ecken bremst er ab und leuchtet dort heller, und er schießt ein winziges Stück über das Ziel hinaus.","Afterglow":"Nachleuchten","The beam makes a phosphor glow, and the glow then fades. Bright parts dim quickly, while a faint rest lingers. That’s why spaceships and torpedoes leave a trail.":"Der Strahl bringt einen Leuchtstoff zum Glühen, der danach verglimmt. Helles wird schnell dunkler, ein schwacher Rest bleibt länger stehen. Deshalb ziehen Raumschiffe und Torpedos einen Schweif.","Real flicker":"Echtes Flackern","The more lines there are in the picture, the longer the beam takes for one round and the less often it refreshes each line. The number at the bottom right of the screen shows how many rounds it manages per second. Flicker is off by default here; the checkbox turns it on. Take care if you have photosensitive epilepsy: the show on the hour then flashes more than three times a second.":"Je mehr Linien im Bild sind, desto länger braucht der Strahl für eine Runde, und desto seltener frischt er jede Linie auf. Wie oft pro Sekunde er gerade herumkommt, steht unten rechts im Bild. Hier ist das Flackern zunächst aus, das Häkchen schaltet es ein. Vorsicht bei lichtempfindlicher Epilepsie: In der Show zur vollen Stunde blitzt es dann öfter als dreimal pro Sekunde.","Real sky":"Echter Himmel","704 stars with their real brightness and colour, plus the Moon, the Sun and the planets, just as they stand over Frankfurt right now. That’s true during the day as well; you just can’t see the stars outside then. Every few seconds a constellation lights up and shows its name.":"704 Sterne mit echter Helligkeit und Farbe, dazu Mond, Sonne und Planeten, so wie sie gerade über Frankfurt stehen. Das gilt auch am Tag, nur sieht man die Sterne dann draußen nicht. Alle paar Sekunden leuchtet ein Sternbild mit Namen auf.","3D digits":"3D-Ziffern","Every digit is a wireframe solid that sways a little so you can see its depth. When the minute changes, it flips over.":"Jede Ziffer ist ein Körper aus Drahtgitter und pendelt leicht, damit man die Tiefe sieht. Beim Minutenwechsel klappt sie um.","5 gags":"5 Gags","Two spaceships chase each other. Shooting stars come from the direction they really come from at this time of year. A magnet bends the picture because it deflects the beam. In a blackout, only a knock on the case helps. And Lissajous figures show what an octave, a fifth, a fourth and a third look like. With “Sound” on, they buzz along.":"Zwei Raumschiffe jagen sich. Sternschnuppen kommen aus der Richtung, aus der sie zu dieser Jahreszeit wirklich kommen. Ein Magnet verbiegt das Bild, weil er den Strahl ablenkt. Bei einem Bildausfall hilft nur Klopfen. Und Lissajous-Figuren zeigen, wie Oktave, Quinte, Quarte und Terz aussehen. Mit „Ton“ brummen sie dazu.","On the beat":"Im Takt","Shots, hits and explosions lock on to the music and become part of the drums. On the hour something bleats. And the pitch of the tube’s hum in the background depends on the refresh rate at the bottom right.":"Schüsse, Treffer und Explosionen rasten auf die Musik ein und werden Teil des Schlagzeugs. Zur vollen Stunde blökt es. Und wie hoch die Röhre im Hintergrund brummt, hängt von der Bildrate unten rechts ab.",":00 Attack":":00 Angriff","On the hour a spaceship shoots the old time to pieces, digit by digit. Then the ground station’s laser hits it, and the new time assembles itself out of the explosion.":"Zur vollen Stunde schießt ein Raumschiff die alte Uhrzeit in Stücke, Ziffer für Ziffer. Dann trifft es der Laser der Bodenstation. Aus der Explosion setzt sich die neue Uhrzeit zusammen.","Night shift":"Nachtschicht","From 10 pm to 6 am the digits glow more dimly and the spaceships stay in the hangar, except in the demo. Only the attacker on the hour doesn’t play along.":"Von 22 bis 6 Uhr leuchten die Ziffern schwächer und die Raumschiffe bleiben im Hangar, außer in der Demo. Nur der Angreifer zur vollen Stunde hält sich nicht daran.","Prototype: shapes, flow and readability. The stars, the constellations, the Moon, the Sun and the planets are real, and so are their positions; the Sun, Moon and planets are accurate to a fraction of a degree. Only the way they are drawn cheats: the Moon is about seven times too big, bright and faint stars are closer together in brightness than in reality, and their colours are stronger. A digit change takes just under 1 second. On the hour the time is unreadable for just under 4 seconds. The beam is calculated step by step, with mass and damping, and writes into a glow buffer that fades a little in every frame. The ESP32 is meant to do it the same way. Neon colours need three glow buffers there, phosphor green only one. Without “Flicker” the beam finishes the whole picture in every frame. Star data: excerpt from the":"Prototyp: Formen, Ablauf und Lesbarkeit. Echt sind die Sterne, die Sternbilder, Mond, Sonne und Planeten samt ihrer Stellung; Sonne, Mond und Planeten stimmen auf einen Bruchteil eines Grades. Geschummelt ist nur bei der Darstellung: Der Mond ist etwa siebenmal zu groß, helle und schwache Sterne liegen näher beieinander als in Wirklichkeit, und ihre Farben sind kräftiger. Ein Ziffernwechsel dauert knapp 1 Sekunde. Zur vollen Stunde ist die Uhrzeit knapp 4 Sekunden lang nicht lesbar. Der Strahl wird Schritt für Schritt gerechnet, mit Masse und Dämpfung, und schreibt in einen Leuchtspeicher, der in jedem Bild etwas verglimmt. So soll es auch der ESP32 machen. Bunte Farben brauchen dort drei Leuchtspeicher, Phosphorgrün nur einen. Ohne „Flackern“ zeichnet der Strahl in jedem Bild alles fertig. Sterndaten: Auszug aus der","HYG database v4.4":"HYG-Datenbank v4.4","by David Nash, licence":"von David Nash, Lizenz","Bigger screen for later, e.g. 7″ · 800 × 480 pixels":"Größerer Screen für später, z. B. 7″ · 800 × 480 Pixel","All fifteen clocks":"Alle fünfzehn Uhren","Imprint":"Impressum","Privacy policy":"Datenschutz"};</script>
+<script>
+/* i18n.js - Sprachknopf EN/DE der oeffentlichen Galerie, von build.js in jede Seite eingebettet (am Ende von <body>).
+   Das HTML ist englisch (Standard). window.CC_DE haelt fuer genau diese Seite: englischer Text -> deutscher Text.
+   Die Wahl steht in localStorage 'cc-lang' und wird nur nach einem Klick gespeichert.
+   Texte, die die Seite spaeter selbst setzt (Display-Unterschrift), zieht ein MutationObserver nach;
+   ins Bild gezeichnete Woerter und das Vorlese-Etikett der Uhr fragen window.LANG. */
+(function () {
+  'use strict';
+  var KEY = 'cc-lang', DE = window.CC_DE || {}, EN = {}, cur = 'en', has = Object.prototype.hasOwnProperty, k;
+  for (k in DE) if (has.call(DE, k)) EN[DE[k]] = k;
+  var ATTRS = ['aria-label', 'title', 'alt'];
+
+  function tr(s, map) {
+    var t = s.replace(/\s+/g, ' ').trim();
+    if (!t || !has.call(map, t)) return null;
+    return /^\s*/.exec(s)[0] + map[t] + /\s*$/.exec(s)[0];
+  }
+  function apply(root, map) {
+    var v, i, j;
+    if (root.nodeType === 3) { if ((v = tr(root.nodeValue, map)) !== null) root.nodeValue = v; return; }
+    if (root.nodeType !== 1) return;
+    var w = document.createTreeWalker(root, 4 /* nur Text */), n;
+    while ((n = w.nextNode())) {
+      var p = n.parentNode ? n.parentNode.nodeName : '';
+      if (p === 'SCRIPT' || p === 'STYLE') continue;
+      if ((v = tr(n.nodeValue, map)) !== null) n.nodeValue = v;
+    }
+    var els = [root].concat(Array.prototype.slice.call(root.querySelectorAll('[aria-label],[title],[alt]')));
+    for (i = 0; i < els.length; i++) for (j = 0; j < ATTRS.length; j++) {
+      var a = els[i].getAttribute(ATTRS[j]);
+      if (a !== null && (v = tr(a, map)) !== null) els[i].setAttribute(ATTRS[j], v);
+    }
+  }
+  function set(l, save) {
+    if (l !== cur) {
+      var map = l === 'de' ? DE : EN, t;
+      apply(document.body, map);
+      if ((t = tr(document.title, map)) !== null) document.title = t;
+      cur = l;
+    }
+    window.LANG = l;
+    document.documentElement.lang = l;
+    var b = document.querySelectorAll('.lang button[data-lang]');
+    for (var i = 0; i < b.length; i++) b[i].setAttribute('aria-pressed', String(b[i].getAttribute('data-lang') === l));
+    if (save) try { localStorage.setItem(KEY, l); } catch (e) { /* privates Fenster: dann eben nur fuer diese Seite */ }
+    document.documentElement.classList.remove('cc-wait');
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('.lang button[data-lang]') : null;
+    if (b) set(b.getAttribute('data-lang') === 'de' ? 'de' : 'en', true);
+  });
+  if (window.MutationObserver) new MutationObserver(function (ms) {
+    if (cur !== 'de') return;
+    for (var i = 0; i < ms.length; i++) for (var j = 0; j < ms[i].addedNodes.length; j++) apply(ms[i].addedNodes[j], DE);
+  }).observe(document.body, { childList: true, subtree: true });
+  addEventListener('storage', function (e) { if (e.key === KEY) set(e.newValue === 'de' ? 'de' : 'en', false); });
+
+  var want = 'en';
+  try { if (localStorage.getItem(KEY) === 'de') want = 'de'; } catch (e) { /* kein Speicher: Englisch */ }
+  set(want, false);
+})();
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Cheer Clock & Co.
 
-Fourteen animated digital clocks where every digit is made of figures. The figures re-form whenever the minute changes; on the hour there’s a show, and little mishaps happen in between.
+Fifteen animated digital clocks. In almost all of them every digit is made of figures that re-form whenever the minute changes; on the hour there’s a show, and little mishaps happen in between.
 
 **Try them:** https://manhill-afk.github.io/cheer-clocks/
 
@@ -22,9 +22,12 @@ The pages run right in your browser, on your phone too. Turn on the sound on any
 | 12 | [Crop Circle Clock](https://manhill-afk.github.io/cheer-clocks/cropcircles.html) | A wheat field at night: four little UFOs press the time into the field as crop circles. On the hour the mothership arrives and beams up the cow. |
 | 13 | [Molecule Clock](https://manhill-afk.github.io/cheer-clocks/molecules.html) | A beaker in a lab: every digit is a molecule made of atoms with eyes, and the segments are its bonds. Every minute a little reaction runs, and on the hour elephant toothpaste fills the whole beaker. |
 | 14 | [Cloud Chamber Clock](https://manhill-afk.github.io/cheer-clocks/cloudchamber.html) | A real cloud chamber seen from above: every segment is a bundle of alpha particle tracks, with muons and electrons zipping through in between. On the hour an air shower of many parallel tracks passes through the chamber. |
+| 15 | [Vector Clock](https://manhill-afk.github.io/cheer-clocks/vector.html) | A vector screen like in old arcade machines: a simulated electron beam draws 3D digits, spaceships and the real starry sky over Frankfurt, line by line. On the hour a spaceship shoots the time to pieces. |
 
 The faces are meant for a small desk clock: an ESP32-S3 board with a 3.5″ display (480 × 320 pixels) and a speaker. The clock is in the works.
 
-**Deutsch:** Vierzehn animierte Digitaluhren, bei denen jede Ziffer aus Figuren besteht. Die Seiten laufen direkt im Browser, auch auf dem Handy. Der Knopf EN/DE oben auf jeder Seite schaltet auf Deutsch um.
+**Deutsch:** Fünfzehn animierte Digitaluhren, bei fast allen besteht jede Ziffer aus Figuren. Die Seiten laufen direkt im Browser, auch auf dem Handy. Der Knopf EN/DE oben auf jeder Seite schaltet auf Deutsch um.
+
+Star data in the Vector Clock: excerpt from the [HYG database v4.4](https://codeberg.org/astronexus/hyg) by David Nash, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 © 2026 Torsten Hillmann · Funktronix. Built with Claude, an AI by Anthropic. Imprint and privacy policy (Impressum, Datenschutz) are at the bottom of the gallery page.
