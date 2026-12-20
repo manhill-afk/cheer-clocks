@@ -1,8 +1,10 @@
 # Cheer Clock & Co.
 
-Fifteen animated digital clocks. In almost all of them every digit is made of figures that re-form whenever the minute changes; on the hour there’s a show, and little mishaps happen in between.
+Seventeen animated digital clocks. In almost all of them every digit is made of figures that re-form whenever the minute changes; on the hour there’s a show, and little mishaps happen in between.
 
 **Try them:** https://manhill-afk.github.io/cheer-clocks/
+
+**Warning:** the Zero-G Clock and the Waterworks Clock flicker and flash strongly. They start only after a click on a warning sign. If you have photosensitive epilepsy, please don’t start them.
 
 The pages run right in your browser, on your phone too. Turn on the sound on any page with the “Sound” checkbox. The pages are in English; the EN/DE button switches to German.
 
@@ -23,11 +25,13 @@ The pages run right in your browser, on your phone too. Turn on the sound on any
 | 13 | [Molecule Clock](https://manhill-afk.github.io/cheer-clocks/molecules.html) | A beaker in a lab: every digit is a molecule made of atoms with eyes, and the segments are its bonds. Every minute a little reaction runs, and on the hour elephant toothpaste fills the whole beaker. |
 | 14 | [Cloud Chamber Clock](https://manhill-afk.github.io/cheer-clocks/cloudchamber.html) | A real cloud chamber seen from above: every segment is a bundle of alpha particle tracks, with muons and electrons zipping through in between. On the hour an air shower of many parallel tracks passes through the chamber. |
 | 15 | [Vector Clock](https://manhill-afk.github.io/cheer-clocks/vector.html) | A vector screen like in old arcade machines: a simulated electron beam draws 3D digits, spaceships and the real starry sky over Frankfurt, line by line. On the hour a spaceship shoots the time to pieces. |
+| 16 | [Zero-G Clock](https://manhill-afk.github.io/cheer-clocks/zerog.html) | The time is made of water floating in a space station. Outside, the Earth drifts past as seen from the orbit of the ISS. On the hour the engine fires and all the water falls, the station spins, or the water dances to two loudspeakers. |
+| 17 | [Waterworks Clock](https://manhill-afk.github.io/cheer-clocks/waterworks.html) | Four pumps push water into glass tubes: what stands in them is the time, the rest sloshes around in the basin with a rubber duck. On the hour the whole clock gets cranked around, fountains dance to the music, or the basin boils. |
 
 The faces are meant for a small desk clock: an ESP32-S3 board with a 3.5″ display (480 × 320 pixels) and a speaker. The clock is in the works.
 
-**Deutsch:** Fünfzehn animierte Digitaluhren, bei fast allen besteht jede Ziffer aus Figuren. Die Seiten laufen direkt im Browser, auch auf dem Handy. Der Knopf EN/DE oben auf jeder Seite schaltet auf Deutsch um.
+**Deutsch:** Siebzehn animierte Digitaluhren, bei fast allen besteht jede Ziffer aus Figuren. Die Seiten laufen direkt im Browser, auch auf dem Handy. Der Knopf EN/DE oben auf jeder Seite schaltet auf Deutsch um.
 
-Star data in the Vector Clock: excerpt from the [HYG database v4.4](https://codeberg.org/astronexus/hyg) by David Nash, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Star data in the Vector Clock and the Zero-G Clock: excerpt from the [HYG database v4.4](https://codeberg.org/astronexus/hyg) by David Nash, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Coastlines in the Zero-G Clock: [Natural Earth](https://www.naturalearthdata.com/), public domain. Orbital elements of the ISS: [CelesTrak](https://celestrak.org/), as of 19 December 2026.
 
 © 2026 Torsten Hillmann · Funktronix. Built with Claude, an AI by Anthropic. Imprint and privacy policy (Impressum, Datenschutz) are at the bottom of the gallery page.
