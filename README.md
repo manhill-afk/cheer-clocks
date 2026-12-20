@@ -4,7 +4,7 @@ Seventeen animated digital clocks. In almost all of them every digit is made of 
 
 **Try them:** https://manhill-afk.github.io/cheer-clocks/
 
-**Warning:** the Zero-G Clock and the Waterworks Clock flicker and flash strongly. They start only after a click on a warning sign. If you have photosensitive epilepsy, please don’t start them.
+**Warning:** the Vector Clock, the Zero-G Clock and the Waterworks Clock flicker and flash strongly. They start only after a click on a warning sign. If you have photosensitive epilepsy, please don’t start them.
 
 The pages run right in your browser, on your phone too. Turn on the sound on any page with the “Sound” checkbox. The pages are in English; the EN/DE button switches to German.
 

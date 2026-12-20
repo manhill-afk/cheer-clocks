@@ -1120,7 +1120,7 @@ requestAnimationFrame(frame);
   function pick(v) {
     var f = document.getElementById('flick'), c = document.getElementById('cv');
     if (f.checked !== v) { f.checked = v; f.dispatchEvent(new Event('change')); }
-    d.classList.remove('warn'); s.remove(); UHR.freeze(false);
+    d.classList.remove('warn'); s.remove(); (window.UHR || window.VKdbg).freeze(false);
     c.tabIndex = -1; c.focus({ preventScroll: true });
   }
   document.getElementById('sgA').addEventListener('click', function () { pick(true); });
