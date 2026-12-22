@@ -19,6 +19,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script>try{window.LANG=localStorage.getItem('cc-lang')==='de'?'de':'en'}catch(e){window.LANG='en'}if(window.LANG==='de'){document.documentElement.classList.add('cc-wait');setTimeout(function(){document.documentElement.classList.remove('cc-wait')},1500)}</script>
 <style>.cc-wait body{visibility:hidden}</style>
+<script>(function(w,h){try{w.CC_FLICK=sessionStorage.getItem('cc-in')}catch(e){w.CC_FLICK=null}w.CC_GATE=w.CC_FLICK===null;if(w.CC_GATE)h.classList.add('cc-gate');})(window,document.documentElement)</script>
 <!-- Besucherzaehler ohne Cookies und ohne gespeicherte IP (GoatCounter) -->
 <script>window.goatcounter={path:function(){return location.pathname;}};</script>
 <script data-goatcounter="https://cheerclocks.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -69,9 +70,32 @@ button:hover{background:var(--ink);color:var(--bg)}
 .pubfoot{padding:0 max(4vw,16px) 34px}
 .pubfoot p{max-width:1000px;margin:0 auto;font-size:14px;color:var(--mut,#999)}
 .pubfoot a{color:inherit}
+
+/* Schild am Eingang: solange es steht, ist der Rest der Seite unsichtbar */
+.gate{display:none}
+.cc-gate,.cc-gate body{overflow:hidden}
+.cc-gate body{visibility:hidden}
+.cc-gate .gate{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;overflow:auto;background:#000;color:#fff;text-align:center}
+.cc-gate:not(.cc-wait) .gate{visibility:visible}
+.gate:focus{outline:0}
+.gate::before,.gate::after{content:"";flex:none;height:clamp(14px,2.2vw,22px);background:repeating-linear-gradient(-45deg,#ffb300 0 16px,#000 16px 32px)}
+.gbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(4vw,16px)}
+.gbar b{font:400 clamp(20px,3vw,26px)/1.1 Righteous,system-ui,sans-serif}
+.gin{margin:auto;display:flex;flex-direction:column;align-items:center;gap:clamp(12px,1.8vw,20px);padding:6px clamp(16px,5vw,48px) 26px}
+.gin svg{width:clamp(72px,14vw,140px);height:auto;flex:none}
+.gin h2{margin:0;font:400 clamp(30px,6.4vw,64px)/1.04 Righteous,system-ui,sans-serif;color:#ffb300;text-wrap:balance}
+.gin p{margin:0;max-width:33em;font-size:clamp(16px,2vw,20px);line-height:1.45;text-wrap:pretty}
+.gin .sm{font-size:clamp(14px,1.6vw,16px);color:#d8d2c4}
+.gin a{color:inherit}
+.gin div{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.gin button{font:600 18px/1.2 Outfit,system-ui,sans-serif;min-height:54px;padding:0 28px;border-radius:27px;border:2px solid #ffb300;background:transparent;color:#ffb300;cursor:pointer}
+.gin button:first-child,.gin button:hover{background:#ffb300;color:#14100a}
+.gin button:first-child:hover{background:#ffd06a;border-color:#ffd06a}
+.gin button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </style>
 </head>
 <body>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gtT" aria-describedby="gtD" tabindex="-1"><div class="gbar"><b>Cheer Clock &amp; Co.</b><div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="de" aria-pressed="false">DE</button></div></div><div class="gin"><svg viewBox="0 0 120 106" aria-hidden="true" fill="none" stroke="#ffb300" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M60 8 114 99H6Z"/><path d="M66 36 49 63h22L56 86" stroke-width="6"/></svg><h2 id="gtT">Warning: flashing lights!</h2><p id="gtD">Some of these clocks flicker and flash fast, just like old arcade machines. That can trigger seizures in people with photosensitive epilepsy. If that could be you, please don’t go in.</p><div><button type="button" id="gtA">Enter</button><button type="button" id="gtB">Enter without flicker</button></div><p class="sm">Even without flicker it still flashes in the shows and mishaps. If you feel unwell, look away and close the page.</p><p class="sm"><a href="./#impressum">Imprint</a> · <a href="./#datenschutz">Privacy policy</a></p></div></div>
 <header class="top">
   <nav class="pubnav" aria-label="Clocks"><a href="./">← All clocks</a><a class="nx" href="cloudchamber.html">Next: Cloud Chamber Clock →</a><div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="de" aria-pressed="false">DE</button></div></nav>
   <h1>Molecule Clock</h1>
@@ -955,8 +979,8 @@ window.MOdbg={MOL,PLAN,FREE,EV,SCI,ION,FOAM,get INC(){return INC;},get HOUR(){re
 requestAnimationFrame(frame);
 }
 </script>
-<footer class="pubfoot"><p><a href="./">All seventeen clocks</a> · <a href="cropcircles.html">← Crop Circle Clock</a> · <a href="cloudchamber.html">Cloud Chamber Clock →</a> · <a href="./#impressum">Imprint</a> · <a href="./#datenschutz">Privacy policy</a></p></footer>
-<script>window.CC_DE={"Clocks":"Uhren","← All clocks":"← Alle Uhren","Next: Cloud Chamber Clock →":"Nächste: Cloud Chamber Clock →","The thirteenth clock for the same board: every digit is a molecule and the segments are its bonds. Every minute a little chemical reaction runs in the beaker.":"Die dreizehnte Uhr fürs selbe Board: Jede Ziffer ist ein Molekül, die Segmente sind seine Bindungen. Zu jeder Minute läuft im Becherglas eine kleine chemische Reaktion.","JC3248W535 · 3.5″ IPS · 480 × 320 pixels":"JC3248W535 · 3,5″ IPS · 480 × 320 Pixel","3.5″ · 480 × 320":"3,5″ · 480 × 320","Speed":"Tempo","Real time":"Echtzeit","1 min = 6 s":"1 Min = 6 s","1 min = 3 s":"1 Min = 3 s","+1 minute":"+1 Minute","Show the hour change":"Stundenwechsel zeigen","Mishaps":"Zwischenfälle","Off":"Aus","Rarely (≈ once an hour)":"Selten (≈ 1× pro Std.)","Often (demo)":"Oft (Demo)","Noble gas":"Edelgas","Radical":"Radikal","Enzyme":"Enzym","UV light":"UV-Licht","Pop test":"Knallgasprobe","Sound":"Ton","Lab jazz":"Laborjazz","12-hour":"12 Stunden","Leading zero":"Führende Null","Actual size (approx.)":"Echtgröße (ca.)","1 bond = 1 segment":"1 Bindung = 1 Segment","Every digit is a hydrocarbon: carbon atoms sit at the corners and the segments are their bonds. Carbon has four bonds, and small hydrogen atoms fill the free spots.":"Jede Ziffer ist ein Kohlenwasserstoff: An den Ecken sitzen Kohlenstoff-Atome, die Segmente sind ihre Bindungen. Kohlenstoff hat vier Bindungen, freie Stellen füllen kleine Wasserstoff-Atome.","A reaction, not a flip":"Reaktion statt Umblättern","On a digit change, old bonds snap with sparks, spare atoms drift away, and new ones swim in and click into place like in a molecule kit.":"Beim Ziffernwechsel reißen alte Bindungen mit Funken, überzählige Atome treiben davon, neue schwimmen heran und klicken fest wie im Molekülbaukasten.","Ten molecules":"Zehn Moleküle","0: cyclohexane. 1: propane. 2 and 5: hexane. 3: 3-methylpentane. 4: isopentane. 6 and 9: ethylcyclobutane. 7: butane. 8: bicyclo[2.2.0]hexane. The analyser at the bottom separates them: each kind of molecule gets its own peak in the chromatogram, roughly in order of boiling point. Then it shows the total formula of the whole time with Σ, for example C₂₁H₄₂ at 16:08.":"0: Cyclohexan. 1: Propan. 2 und 5: Hexan. 3: 3-Methylpentan. 4: Isopentan. 6 und 9: Ethylcyclobutan. 7: Butan. 8: Bicyclo[2.2.0]hexan. Das Analysegerät unten trennt sie: Jede Molekülsorte bekommt im Chromatogramm einen eigenen Peak, ungefähr nach Siedepunkt sortiert. Danach zeigt es mit Σ die Summenformel der ganzen Uhrzeit, um 16:08 zum Beispiel C₂₁H₄₂.",":00 Elephant toothpaste":":00 Elefantenzahnpasta","The lab technician presses the red button, a giant pipette drips catalyst into the beaker, and colourful foam fills everything. When it collapses, the new hour is there.":"Die Laborantin drückt den roten Knopf, eine Riesenpipette tropft Katalysator ins Becherglas, und bunter Schaum füllt alles. Wenn er zerfällt, steht die neue Stunde da.","5 gags":"5 Gags","A noble gas floats past arrogantly and won’t bond with anyone. An OH radical steals a hydrogen atom and swims off as a contented water molecule. An enzyme nibbles off a bond and spits it back out. Under UV light the atoms put on sunglasses. And the pop test goes pop: hydrogen burns to water, so the safety goggles fog up.":"Ein Edelgas schwebt arrogant vorbei und will mit niemandem binden. Ein OH-Radikal klaut ein Wasserstoff-Atom und schwimmt als zufriedenes Wassermolekül davon. Ein Enzym knabbert eine Bindung ab und spuckt sie wieder aus. Unter UV-Licht setzen die Atome Sonnenbrillen auf. Und die Knallgasprobe macht Plopp: Wasserstoff verbrennt zu Wasser, also beschlägt die Schutzbrille.","Colon":"Doppelpunkt","A sodium ion and a chloride ion; as in real life, the chloride ion is almost twice as big. Opposites attract: they look at each other and pulse every second.":"Ein Natrium- und ein Chlorid-Ion, das Chlorid-Ion ist wie in echt fast doppelt so groß. Gegensätze ziehen sich an: Sie schauen sich an und pulsieren im Sekundentakt.","Night shift":"Nachtschicht","From 10 pm to 6 am the lab technician sleeps at the bench and the atoms are tired. On the hour, the alarm clock wakes her.":"Von 22 bis 6 Uhr schläft die Laborantin am Tisch, und die Atome sind müde. Zur vollen Stunde weckt sie der Wecker.","Prototype: shapes, flow and readability. Chemically, the molecules, names and formulas are right; the reactions are cartoon. A digit change takes just over 2 seconds; on the hour the time is unreadable for about 3 seconds. The beaker and lab bench are a fixed background image, atoms and foam bubbles are pre-rendered balls, and bonds are thick lines. The ESP32 can draw that directly; only the foam gets fewer, bigger bubbles there. Sound: with “Sound” you hear cracking, clicking, bubbling and hissing, with “Lab jazz” the music as well.":"Prototyp: Formen, Ablauf und Lesbarkeit. Chemisch stimmen Moleküle, Namen und Formeln, die Reaktionen sind Zeichentrick. Ein Ziffernwechsel dauert gut 2 Sekunden. Zur vollen Stunde ist die Uhrzeit etwa 3 Sekunden lang nicht lesbar. Becherglas und Labortisch sind ein festes Hintergrundbild, Atome und Schaumblasen sind vorgerenderte Kugeln, Bindungen sind dicke Linien. Das kann der ESP32 direkt zeichnen, nur der Schaum bekommt dort weniger und größere Blasen. Ton: Mit „Ton“ hörst du Knacken, Klicken, Blubbern und Zischen, mit „Laborjazz“ zusätzlich die Musik.","Bigger screen for later, e.g. 7″ · 800 × 480 pixels":"Größerer Screen für später, z. B. 7″ · 800 × 480 Pixel","All seventeen clocks":"Alle siebzehn Uhren","Imprint":"Impressum","Privacy policy":"Datenschutz"};</script>
+<footer class="pubfoot"><p><a href="./">All eighteen clocks</a> · <a href="cropcircles.html">← Crop Circle Clock</a> · <a href="cloudchamber.html">Cloud Chamber Clock →</a> · <a href="./#impressum">Imprint</a> · <a href="./#datenschutz">Privacy policy</a></p></footer>
+<script>window.CC_DE={"Warning: flashing lights!":"Achtung, Blitzlicht!","Some of these clocks flicker and flash fast, just like old arcade machines. That can trigger seizures in people with photosensitive epilepsy. If that could be you, please don’t go in.":"Einige dieser Uhren flackern und blitzen schnell, genau wie alte Spielautomaten. Das kann bei Menschen mit lichtempfindlicher Epilepsie Anfälle auslösen. Wenn dich das betreffen könnte, geh bitte nicht hinein.","Enter":"Reingehen","Enter without flicker":"Ohne Flackern reingehen","Even without flicker it still flashes in the shows and mishaps. If you feel unwell, look away and close the page.":"Auch ohne Flackern blitzt es in den Shows und Zwischenfällen. Wird dir unwohl, schau weg und schließ die Seite.","Imprint":"Impressum","Privacy policy":"Datenschutz","Clocks":"Uhren","← All clocks":"← Alle Uhren","Next: Cloud Chamber Clock →":"Nächste: Cloud Chamber Clock →","The thirteenth clock for the same board: every digit is a molecule and the segments are its bonds. Every minute a little chemical reaction runs in the beaker.":"Die dreizehnte Uhr fürs selbe Board: Jede Ziffer ist ein Molekül, die Segmente sind seine Bindungen. Zu jeder Minute läuft im Becherglas eine kleine chemische Reaktion.","JC3248W535 · 3.5″ IPS · 480 × 320 pixels":"JC3248W535 · 3,5″ IPS · 480 × 320 Pixel","3.5″ · 480 × 320":"3,5″ · 480 × 320","Speed":"Tempo","Real time":"Echtzeit","1 min = 6 s":"1 Min = 6 s","1 min = 3 s":"1 Min = 3 s","+1 minute":"+1 Minute","Show the hour change":"Stundenwechsel zeigen","Mishaps":"Zwischenfälle","Off":"Aus","Rarely (≈ once an hour)":"Selten (≈ 1× pro Std.)","Often (demo)":"Oft (Demo)","Noble gas":"Edelgas","Radical":"Radikal","Enzyme":"Enzym","UV light":"UV-Licht","Pop test":"Knallgasprobe","Sound":"Ton","Lab jazz":"Laborjazz","12-hour":"12 Stunden","Leading zero":"Führende Null","Actual size (approx.)":"Echtgröße (ca.)","1 bond = 1 segment":"1 Bindung = 1 Segment","Every digit is a hydrocarbon: carbon atoms sit at the corners and the segments are their bonds. Carbon has four bonds, and small hydrogen atoms fill the free spots.":"Jede Ziffer ist ein Kohlenwasserstoff: An den Ecken sitzen Kohlenstoff-Atome, die Segmente sind ihre Bindungen. Kohlenstoff hat vier Bindungen, freie Stellen füllen kleine Wasserstoff-Atome.","A reaction, not a flip":"Reaktion statt Umblättern","On a digit change, old bonds snap with sparks, spare atoms drift away, and new ones swim in and click into place like in a molecule kit.":"Beim Ziffernwechsel reißen alte Bindungen mit Funken, überzählige Atome treiben davon, neue schwimmen heran und klicken fest wie im Molekülbaukasten.","Ten molecules":"Zehn Moleküle","0: cyclohexane. 1: propane. 2 and 5: hexane. 3: 3-methylpentane. 4: isopentane. 6 and 9: ethylcyclobutane. 7: butane. 8: bicyclo[2.2.0]hexane. The analyser at the bottom separates them: each kind of molecule gets its own peak in the chromatogram, roughly in order of boiling point. Then it shows the total formula of the whole time with Σ, for example C₂₁H₄₂ at 16:08.":"0: Cyclohexan. 1: Propan. 2 und 5: Hexan. 3: 3-Methylpentan. 4: Isopentan. 6 und 9: Ethylcyclobutan. 7: Butan. 8: Bicyclo[2.2.0]hexan. Das Analysegerät unten trennt sie: Jede Molekülsorte bekommt im Chromatogramm einen eigenen Peak, ungefähr nach Siedepunkt sortiert. Danach zeigt es mit Σ die Summenformel der ganzen Uhrzeit, um 16:08 zum Beispiel C₂₁H₄₂.",":00 Elephant toothpaste":":00 Elefantenzahnpasta","The lab technician presses the red button, a giant pipette drips catalyst into the beaker, and colourful foam fills everything. When it collapses, the new hour is there.":"Die Laborantin drückt den roten Knopf, eine Riesenpipette tropft Katalysator ins Becherglas, und bunter Schaum füllt alles. Wenn er zerfällt, steht die neue Stunde da.","5 gags":"5 Gags","A noble gas floats past arrogantly and won’t bond with anyone. An OH radical steals a hydrogen atom and swims off as a contented water molecule. An enzyme nibbles off a bond and spits it back out. Under UV light the atoms put on sunglasses. And the pop test goes pop: hydrogen burns to water, so the safety goggles fog up.":"Ein Edelgas schwebt arrogant vorbei und will mit niemandem binden. Ein OH-Radikal klaut ein Wasserstoff-Atom und schwimmt als zufriedenes Wassermolekül davon. Ein Enzym knabbert eine Bindung ab und spuckt sie wieder aus. Unter UV-Licht setzen die Atome Sonnenbrillen auf. Und die Knallgasprobe macht Plopp: Wasserstoff verbrennt zu Wasser, also beschlägt die Schutzbrille.","Colon":"Doppelpunkt","A sodium ion and a chloride ion; as in real life, the chloride ion is almost twice as big. Opposites attract: they look at each other and pulse every second.":"Ein Natrium- und ein Chlorid-Ion, das Chlorid-Ion ist wie in echt fast doppelt so groß. Gegensätze ziehen sich an: Sie schauen sich an und pulsieren im Sekundentakt.","Night shift":"Nachtschicht","From 10 pm to 6 am the lab technician sleeps at the bench and the atoms are tired. On the hour, the alarm clock wakes her.":"Von 22 bis 6 Uhr schläft die Laborantin am Tisch, und die Atome sind müde. Zur vollen Stunde weckt sie der Wecker.","Prototype: shapes, flow and readability. Chemically, the molecules, names and formulas are right; the reactions are cartoon. A digit change takes just over 2 seconds; on the hour the time is unreadable for about 3 seconds. The beaker and lab bench are a fixed background image, atoms and foam bubbles are pre-rendered balls, and bonds are thick lines. The ESP32 can draw that directly; only the foam gets fewer, bigger bubbles there. Sound: with “Sound” you hear cracking, clicking, bubbling and hissing, with “Lab jazz” the music as well.":"Prototyp: Formen, Ablauf und Lesbarkeit. Chemisch stimmen Moleküle, Namen und Formeln, die Reaktionen sind Zeichentrick. Ein Ziffernwechsel dauert gut 2 Sekunden. Zur vollen Stunde ist die Uhrzeit etwa 3 Sekunden lang nicht lesbar. Becherglas und Labortisch sind ein festes Hintergrundbild, Atome und Schaumblasen sind vorgerenderte Kugeln, Bindungen sind dicke Linien. Das kann der ESP32 direkt zeichnen, nur der Schaum bekommt dort weniger und größere Blasen. Ton: Mit „Ton“ hörst du Knacken, Klicken, Blubbern und Zischen, mit „Laborjazz“ zusätzlich die Musik.","Bigger screen for later, e.g. 7″ · 800 × 480 pixels":"Größerer Screen für später, z. B. 7″ · 800 × 480 Pixel","All eighteen clocks":"Alle achtzehn Uhren"};</script>
 <script>
 /* i18n.js - Sprachknopf EN/DE der oeffentlichen Galerie, von build.js in jede Seite eingebettet (am Ende von <body>).
    Das HTML ist englisch (Standard). window.CC_DE haelt fuer genau diese Seite: englischer Text -> deutscher Text.
@@ -1018,6 +1042,50 @@ requestAnimationFrame(frame);
   var want = 'en';
   try { if (localStorage.getItem(KEY) === 'de') want = 'de'; } catch (e) { /* kein Speicher: Englisch */ }
   set(want, false);
+})();
+</script>
+<script>
+/* gate.js - das Epilepsie-Schild am Eingang, von build.js ganz ans Ende jeder Seite gesetzt.
+   Ein Klick gilt fuer den ganzen Besuch, also bis der Tab zu ist: sessionStorage 'cc-in' ist 1 (mit) oder 0 (ohne Flackern).
+   Wer schon drin ist, sieht kein Schild: das klaert ein Skript im Kopf der Seite vor dem ersten Bild (window.CC_FLICK, window.CC_GATE).
+   Stark blitzende Uhren stehen bis dahin still. Los geht es mit freeze(false) oder, bei den Seiten mit player.js, mit dem Ereignis cc-in. */
+(function () {
+  'use strict';
+  var d = document, g = d.getElementById('gate'), f = d.getElementById('flick'), u = window.UHR || window.VKdbg;
+
+  function merke(v) {
+    window.CC_FLICK = v;
+    try { sessionStorage.setItem('cc-in', v); } catch (e) { /* kein Speicher: gilt dann nur fuer diese Seite */ }
+  }
+  function los() {
+    var an = window.CC_FLICK !== '0';
+    if (f && f.checked !== an) { f.checked = an; f.dispatchEvent(new Event('change')); }
+    if (u && u.freeze) u.freeze(false);
+  }
+  function rein(v) {
+    var h = d.querySelector('h1');
+    merke(v);
+    window.CC_GATE = false;
+    d.documentElement.classList.remove('cc-gate');
+    los();
+    dispatchEvent(new Event('cc-in'));
+    h.tabIndex = -1;
+    h.focus({ preventScroll: true });
+  }
+
+  d.getElementById('gtA').addEventListener('click', function () { rein('1'); });
+  d.getElementById('gtB').addEventListener('click', function () { rein('0'); });
+  if (f) f.addEventListener('change', function () { if (!window.CC_GATE) merke(f.checked ? '1' : '0'); });
+  /* Zurueck-Knopf: die Seite kommt so wieder, wie sie war. Inzwischen kann das Schild weggeklickt oder das Haekchen geaendert sein.
+     Laedt der Browser sie neu, stellt er das Haekchen erst nach diesem Skript wieder auf den alten Stand: darum hier noch einmal */
+  addEventListener('pageshow', function (e) {
+    var v = null;
+    if (!e.persisted) { if (!window.CC_GATE) los(); return; }
+    try { v = sessionStorage.getItem('cc-in'); } catch (x) { return; }
+    if (v === null) return;
+    if (window.CC_GATE) rein(v); else { window.CC_FLICK = v; los(); }
+  });
+  if (window.CC_GATE) g.focus({ preventScroll: true }); else los();
 })();
 </script>
 </body>

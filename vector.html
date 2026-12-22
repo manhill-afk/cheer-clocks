@@ -19,6 +19,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script>try{window.LANG=localStorage.getItem('cc-lang')==='de'?'de':'en'}catch(e){window.LANG='en'}if(window.LANG==='de'){document.documentElement.classList.add('cc-wait');setTimeout(function(){document.documentElement.classList.remove('cc-wait')},1500)}</script>
 <style>.cc-wait body{visibility:hidden}</style>
+<script>(function(w,h){try{w.CC_FLICK=sessionStorage.getItem('cc-in')}catch(e){w.CC_FLICK=null}w.CC_GATE=w.CC_FLICK===null;if(w.CC_GATE)h.classList.add('cc-gate');})(window,document.documentElement)</script>
 <!-- Besucherzaehler ohne Cookies und ohne gespeicherte IP (GoatCounter) -->
 <script>window.goatcounter={path:function(){return location.pathname;}};</script>
 <script data-goatcounter="https://cheerclocks.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -71,30 +72,36 @@ button:hover{background:var(--ink);color:var(--bg)}
 .pubfoot p{max-width:1000px;margin:0 auto;font-size:14px;color:var(--mut,#999)}
 .pubfoot a{color:inherit}
 
-/* Warnschild: liegt ueber dem schwarzen Bildschirm, dahinter steht die Uhr still */
-.dev.warn{display:grid}
-.dev.warn>*{grid-area:1/1}
-.dev.warn canvas{align-self:start;cursor:default}
-.sign{position:relative;width:0;min-width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,1.8vw,20px);padding:clamp(34px,5vw,56px) clamp(14px,4vw,48px);background:#000;border-radius:3px;text-align:center}
-.sign::before,.sign::after{content:"";position:absolute;left:0;right:0;height:clamp(14px,2.2vw,22px);background:repeating-linear-gradient(-45deg,#ffb300 0 16px,#000 16px 32px)}
-.sign::before{top:0}.sign::after{bottom:0}
-.sign svg{width:clamp(72px,14vw,140px);height:auto;flex:none}
-.sign h2{margin:0;font:400 clamp(30px,6.4vw,64px)/1.04 Righteous,system-ui,sans-serif;color:#ffb300;text-wrap:balance}
-.sign p{max-width:33em;font-size:clamp(16px,2vw,20px);line-height:1.45;color:#fff;text-wrap:pretty}
-.sign .sm{font-size:clamp(14px,1.6vw,16px);color:#d8d2c4}
-.sign .go{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.sign button{min-height:54px;padding:0 28px;border-radius:27px;font-size:18px;border-color:#ffb300;color:#ffb300}
-.sign button:first-child,.sign button:hover{background:#ffb300;color:#14100a}
-.sign button:first-child:hover{background:#ffd06a;border-color:#ffd06a}
-.sign button:focus-visible{outline-color:#fff}
+/* Schild am Eingang: solange es steht, ist der Rest der Seite unsichtbar */
+.gate{display:none}
+.cc-gate,.cc-gate body{overflow:hidden}
+.cc-gate body{visibility:hidden}
+.cc-gate .gate{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;overflow:auto;background:#000;color:#fff;text-align:center}
+.cc-gate:not(.cc-wait) .gate{visibility:visible}
+.gate:focus{outline:0}
+.gate::before,.gate::after{content:"";flex:none;height:clamp(14px,2.2vw,22px);background:repeating-linear-gradient(-45deg,#ffb300 0 16px,#000 16px 32px)}
+.gbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(4vw,16px)}
+.gbar b{font:400 clamp(20px,3vw,26px)/1.1 Righteous,system-ui,sans-serif}
+.gin{margin:auto;display:flex;flex-direction:column;align-items:center;gap:clamp(12px,1.8vw,20px);padding:6px clamp(16px,5vw,48px) 26px}
+.gin svg{width:clamp(72px,14vw,140px);height:auto;flex:none}
+.gin h2{margin:0;font:400 clamp(30px,6.4vw,64px)/1.04 Righteous,system-ui,sans-serif;color:#ffb300;text-wrap:balance}
+.gin p{margin:0;max-width:33em;font-size:clamp(16px,2vw,20px);line-height:1.45;text-wrap:pretty}
+.gin .sm{font-size:clamp(14px,1.6vw,16px);color:#d8d2c4}
+.gin a{color:inherit}
+.gin div{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.gin button{font:600 18px/1.2 Outfit,system-ui,sans-serif;min-height:54px;padding:0 28px;border-radius:27px;border:2px solid #ffb300;background:transparent;color:#ffb300;cursor:pointer}
+.gin button:first-child,.gin button:hover{background:#ffb300;color:#14100a}
+.gin button:first-child:hover{background:#ffd06a;border-color:#ffd06a}
+.gin button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </style>
 </head>
 <body>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gtT" aria-describedby="gtD" tabindex="-1"><div class="gbar"><b>Cheer Clock &amp; Co.</b><div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="de" aria-pressed="false">DE</button></div></div><div class="gin"><svg viewBox="0 0 120 106" aria-hidden="true" fill="none" stroke="#ffb300" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M60 8 114 99H6Z"/><path d="M66 36 49 63h22L56 86" stroke-width="6"/></svg><h2 id="gtT">Warning: flashing lights!</h2><p id="gtD">Some of these clocks flicker and flash fast, just like old arcade machines. That can trigger seizures in people with photosensitive epilepsy. If that could be you, please don’t go in.</p><div><button type="button" id="gtA">Enter</button><button type="button" id="gtB">Enter without flicker</button></div><p class="sm">Even without flicker it still flashes in the shows and mishaps. If you feel unwell, look away and close the page.</p><p class="sm"><a href="./#impressum">Imprint</a> · <a href="./#datenschutz">Privacy policy</a></p></div></div>
 <header class="top">
   <nav class="pubnav" aria-label="Clocks"><a href="./">← All clocks</a><a class="nx" href="zerog.html">Next: Zero-G Clock →</a><div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="de" aria-pressed="false">DE</button></div></nav>
   <h1>Vector Clock</h1>
   <p>The fifteenth clock for the same board: a vector screen. A single simulated electron beam draws everything, line by line: 3D digits, spaceships and the real starry sky over Frankfurt.</p>
-  <div class="wrap"><div class="dev warn" id="dev"><canvas id="cv" role="img" aria-label="Vector Clock"></canvas><div class="sign" id="sign" role="group" aria-labelledby="sgT" aria-describedby="sgD"><svg viewBox="0 0 120 106" aria-hidden="true" fill="none" stroke="#ffb300" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M60 8 114 99H6Z"/><path d="M66 36 49 63h22L56 86" stroke-width="6"/></svg><h2 id="sgT">Warning: flashing lights!</h2><p id="sgD">This clock flickers and flashes fast, just like an old arcade machine. That can trigger seizures in people with photosensitive epilepsy. If that could be you, please don’t start it.</p><div class="go"><button type="button" id="sgA">Start the clock</button><button type="button" id="sgB">Start without flicker</button></div><p class="sm">Even without flicker it still flashes in the shows and mishaps. If you feel unwell, look away and close the page.</p></div></div></div>
+  <div class="wrap"><div class="dev" id="dev"><canvas id="cv" role="img" aria-label="Vector Clock"></canvas></div></div>
   <div class="cap" id="cap">JC3248W535 · 3.5″ IPS · 480 × 320 pixels</div>
 </header>
 
@@ -207,6 +214,12 @@ function dep1(F,c,x,y,e){const ix=Math.round(x),iy=Math.round(y);if(!(ix>=RAD&&i
   for(let j=0;j<n;j++,o+=PW){const r=wy[j]*e*c,q=CUT[j];for(let i=q;i<n-q;i++)F[o+i]+=wx[i]*r;}}
 /* Verzerrungen des ganzen Bildes: Wackeln, Hochspannung, Magnet, Bildausfall */
 const DIS={ox:0,oy:0,hv:1,sx:1,sy:1,on:false,mx:0,my:0,ms:0,tw:0,gain:1};
+/* Einschalten, t Sekunden nach dem Knopf, dieselbe Kurve wie am Geraet (firmware/core/roehre.cpp): Die Kondensatoren der Hochspannung laden sich auf und schwingen nach. Das Bild schiesst ueber, verdreht sich und wabert aus */
+const AN=2;let AN0=0,ANW=0;                                      /* AN0: da ging die Roehre an, 0 = noch dunkel */
+function roehreAn(t){const D=DIS;D.on=true;if(t<0){D.gain=0;return;}const k=Math.exp(-3*t);
+  D.sx=1-Math.exp(-15*t)+.08*k*Math.sin(19*t);D.sy=1-Math.exp(-4*t)*Math.cos(14*t);D.tw=.95*Math.exp(-2.2*t)*Math.sin(15*t)*clamp((AN-t)*2,0,1);D.gain=Math.min(1,.12+2.2*t)*(1+.3*k*Math.sin(28*t));}
+/* der erste Durchlauf schaltet ein. Ist der Ton an, wartet er kurz, bis das Pfeifen dazu fertig gerechnet ist */
+function einschalten(T){if(AN0)return;if(!ANW)ANW=T;if(RM)AN0=T-AN;else if(!(opt.snd&&AC&&!(soundOn()&&BUF.on)&&T-ANW<1.5)){AN0=T+.1;sfx('on',AN0);}}
 function beamAt(x,y,e,mask){
   if(mask===4){dep(x,y,e);return;}                               /* der Magnet selbst bleibt unverzerrt */
   if(mask){const ix=x|0,iy=y|0;if(ix<0||iy<0||ix>=PW||iy>=PH)return;e*=MASK[iy*PW+ix];if(e<=0)return;}
@@ -311,8 +324,8 @@ const ecl=(v,ep)=>{const c=Math.cos(ep),s=Math.sin(ep),n=Math.hypot(v[0],v[1],v[
 function solar(d,t){const ep=23.43928*DEG,er=helio(EL.ERDE,t),P=[];
   for(const n of['MERKUR','VENUS','MARS','JUPITER','SATURN']){const h=helio(EL[n],t),g=[h[0]-er[0],h[1]-er[1],h[2]-er[2]],D=Math.hypot(...g),R=Math.hypot(...h);
     const V0={MERKUR:-.4,VENUS:-4.4,MARS:-1.5,JUPITER:-9.4,SATURN:-8.9}[n],re=Math.hypot(...er),pa=Math.acos(clamp((R*R+D*D-re*re)/(2*R*D),-1,1))/DEG;
-    P.push({n,v:ecl(g,ep),m:V0+5*Math.log10(R*D)+{MERKUR:.033,VENUS:.013,MARS:.016,JUPITER:.005,SATURN:.03}[n]*pa});}
-  /* Mond aus der Erdmitte gesehen. Dass er bei uns bis zu 1 Grad tiefer steht, rechnet buildSky dazu */
+    P.push({n,v:ecl(g,ep),near:D<re,m:V0+5*Math.log10(R*D)+{MERKUR:.033,VENUS:.013,MARS:.016,JUPITER:.005,SATURN:.03}[n]*pa});}
+  /* Mond aus der Erdmitte gesehen. Dass er bei uns bis zu 1 Grad tiefer steht, rechnet buildSky dazu. near: der Planet ist naeher als die Sonne */
   const s=x=>Math.sin(x*DEG),c=x=>Math.cos(x*DEG),Lm=218.3165+13.17639648*d,D=297.8502+12.19074912*d,Ms=357.5291+.98560028*d,Mm=134.9634+13.06499295*d,F=93.2721+13.22935024*d;
   const lo=Lm+6.289*s(Mm)+1.274*s(2*D-Mm)+.658*s(2*D)+.214*s(2*Mm)-.185*s(Ms)-.114*s(2*F)+.059*s(2*D-2*Mm)+.057*s(2*D-Ms-Mm)+.053*s(2*D+Mm)+.046*s(2*D-Ms)-.041*s(Ms-Mm)-.035*s(D)-.03*s(Ms+Mm);
   const la=5.128*s(F)+.281*s(Mm+F)+.278*s(Mm-F)+.173*s(2*D-F)+.055*s(2*D-Mm+F)+.046*s(2*D-Mm-F)+.033*s(2*D+F);
@@ -352,13 +365,16 @@ function pickCon(T){const ok=[];CO.forEach((c,i)=>{let n=0;for(const k of c.all)
   CH.last.push(CH.i=ok.length?ok[rnd()*ok.length|0]:-1);if(CH.last.length>Math.min(5,ok.length))CH.last.shift();CH.t0=gridT(T,1);CH.next=T+(CH.i<0?1:8);if(CH.i<0){CH.last=[];return;}
   /* Sternbilder erscheinen lautlos: ein Ton alle 8 s wird zur Benachrichtigung */}
 const RWAVE=[];                      /* Druckwellen bringen Sterne zum Flackern */
-const ta={},tb={};
+const ta={},tb={},tso={},tmo={};
 function skyLine(a,b,c,z,u0,u1,gap){/* Linie zwischen zwei Sternen, am Horizont und am Bildrand abgeschnitten, mit Luft um die Sterne */
   if(!a.ok||!b.ok||a.u<0&&b.u<0)return;let A=a,B=b;if(a.u<0||b.u<0){const t=a.u/(a.u-b.u),o={r:lerp(a.r,b.r,t),f:lerp(a.f,b.f,t),u:0},n=Math.hypot(o.r,o.f);o.r/=n;o.f/=n;prj(o);if(a.u<0)A=o;else B=o;}
   let x0=A.x,y0=A.y,x1=B.x,y1=B.y;const L=Math.hypot(x1-x0,y1-y0);if(L<gap*2.4||L>900)return;const g=gap/L,s0=lerp(g,1-g,u0),s1=lerp(g,1-g,u1);let p=s0,q=s1;const dx=x1-x0,dy=y1-y0;
   for(const [d,r] of [[-dx,x0-4],[dx,W-4-x0],[-dy,y0-4]]){if(Math.abs(d)<1e-6){if(r<0)return;}else{const t=r/d;if(d<0){if(t>p)p=t;}else if(t<q)q=t;}}
   if(p<q)ln(c,z,[x0+dx*p,y0+dy*p,x0+dx*q,y0+dy*q],1);}
 function buildSky(T,k){for(const s of SV)app(MJ,s.v,s);
+  /* Sonne und Mond verdecken, was hinter ihnen steht */
+  const s3=SOL.sun,m3=SOL.moon,so=app(MJ,s3,tso),mo=app(MD,m3,tmo);mo.u-=.0165*Math.sqrt(Math.max(0,1-mo.u*mo.u));prj(mo);const sunOn=inV(so,16),moonOn=inV(mo,12);
+  const hid=(o,near)=>moonOn&&Math.hypot(o.x-mo.x,o.y-mo.y)<13||sunOn&&!near&&Math.hypot(o.x-so.x,o.y-so.y)<11;
   /* nach einem Zeitsprung steht das gezeigte Sternbild vielleicht gar nicht mehr am Himmel: dann gleich das naechste */
   if(CH.i>=0&&T<CH.next-.1){const c=CO[CH.i].all;let n=0;for(const k of c)if(SV[k].ok&&SV[k].u>0&&SV[k].x>0&&SV[k].x<W)n++;if(n<c.length*.5){CH.i=-1;CH.next=T;}}
   if(T>CH.next&&!HOUR&&opt.cons)pickCon(T);
@@ -366,24 +382,28 @@ function buildSky(T,k){for(const s of SV)app(MJ,s.v,s);
     c.seg.forEach(([a,b],j)=>{const u=hi?ease(clamp(e/1.1*(n*.5+1)-j*.5,0,1)):0;
       if(hi&&u>0&&fo>0)skyLine(SV[a],SV[b],[.2,.55,1],(.028+.36*fo)*k,0,u,6);if(u<1||fo<=0)skyLine(SV[a],SV[b],BL,.028*k,fo>0?u:0,1,6);});}
   const tw=opt.flick?1:.6;
-  for(const i of SOD){const s=SV[i];if(!s.ok||s.u<.004||s.x<4||s.x>W-4||s.y<4)continue;
+  for(const i of SOD){const s=SV[i];if(!s.ok||s.u<.004||s.x<4||s.x>W-4||s.y<4||hid(s))continue;
     /* Luft: tief stehende Sterne sind schwaecher und funkeln staerker, helle sogar bunt */
-    const am=Math.min(12,1/(s.u+.08)),ex=Math.pow(10,-.4*.2*.6*(am-1)),q=1-s.u,a=(.1+.5*q*q*q)*tw,n=Math.sin(T*s.w1+s.p)*Math.sin(T*s.w2+s.p*1.7);let e=s.e*ex*(1+a*n)*k,c=s.c;
+    const am=Math.min(12,1/(s.u+.08)),ex=Math.pow(10,-.4*.2*.6*(am-1)),q=1-s.u,a=(.34+.5*q*q*q)*tw,n=Math.sin(T*s.w1+s.p)*Math.sin(T*s.w2+s.p*1.7);let e=s.e*ex*(1+a*n)*k,c=s.c;
     if(s.m<1.2&&s.u<.5){const b=.5*q*q*tw;c=[c[0]*(1+b*Math.sin(T*11+s.p)),c[1]*(1+b*.6*Math.sin(T*13.7+s.p*2)),c[2]*(1+b*Math.sin(T*17.3+s.p*3))];}
     for(const w of RWAVE){const d=(Math.hypot(s.x-w.x,s.y-w.y)-w.r)/16;if(d>-3&&d<3)e*=1+3.2*Math.exp(-d*d);}
     dot(c,e,s.x,s.y,1);}
-  /* Planeten mit Namen */
-  for(const p of SOL.P){const o=app(MJ,p.v,ta);if(!inV(o,10))continue;const e=clamp(1.15*Math.pow(10,-.4*.6*(p.m-.5)),.4,5)*k,x=o.x,y=o.y;dot(PCOL[p.n],e,x,y,1);if(DX.some(d=>Math.abs(x-d)<84&&Math.abs(y-DCY)<130))continue;const q=9,z=.2*k;
-    ln(PCOL[p.n],z,[x-q,y-q+5,x-q,y-q,x-q+5,y-q],1);ln(PCOL[p.n],z,[x+q-5,y+q,x+q,y+q,x+q,y+q-5],1);
-    const nm=p.n==='MERKUR'&&window.LANG!=='de'?'MERCURY':p.n,tx=x+16+txtW(nm,TH)>W-6?x-16-txtW(nm,TH):x+16;if(!DX.some(d=>Math.abs(tx+25-d)<104&&Math.abs(y-DCY)<128))txt(nm,tx,y-TH/2,TH,PCOL[p.n],.15*k,1);}
+  /* Planeten mit Zeichen und Namen. Beides faellt weg, wenn der Planet vor oder hinter Sonne oder Mond steht, und kein Name laeuft durch etwas hindurch */
+  const full=[],show=[],hits=(o,r,b)=>Math.hypot(o.x-clamp(o.x,b[0],b[2]),o.y-clamp(o.y,b[1],b[3]))<r,atSM=b=>sunOn&&hits(so,25,b)||moonOn&&hits(mo,15,b);
+  for(const p of SOL.P){const o=app(MJ,p.v,ta),x=o.x,y=o.y;if(!inV(o,10)||hid(o,p.near))continue;dot(PCOL[p.n],clamp(1.15*Math.pow(10,-.4*.6*(p.m-.5)),.4,5)*k,x,y,1);
+    const b=[x-9,y-9,x+9,y+9];if(DX.some(d=>Math.abs(x-d)<84&&Math.abs(y-DCY)<130)||atSM(b))continue;full.push(b);show.push([p.n,x,y]);}
+  for(const [n,x,y] of show){const q=9,z=.2*k,c=PCOL[n];ln(c,z,[x-q,y-q+5,x-q,y-q,x-q+5,y-q],1);ln(c,z,[x+q-5,y+q,x+q,y+q,x+q,y+q-5],1);
+    const nm=n==='MERKUR'&&window.LANG!=='de'?'MERCURY':n;const w=txtW(nm,TH),h=TH/2;
+    for(const tx of[x+16,x-16-w]){const b=[tx,y-h,tx+w,y+h];/* rechts daneben, sonst links, sonst gar nicht */
+      if(tx<=6||tx+w>=W-6||DX.some(d=>Math.abs(tx+25-d)<104&&Math.abs(y-DCY)<128)||atSM(b)||full.some(f=>b[0]<=f[2]+4&&b[2]>=f[0]-4&&b[1]<=f[3]+4&&b[3]>=f[1]-4))continue;
+      txt(nm,tx,y-h,TH,c,.15*k,1);full.push(b);break;}}
   /* Mond mit richtiger Phase: Rand, Schattengrenze und ein paar Laengenkreise auf der hellen Seite */
-  const s3=SOL.sun,m3=SOL.moon,mo=app(MD,m3,ta);mo.u-=.0165*Math.sqrt(Math.max(0,1-mo.u*mo.u));prj(mo);
-  if(inV(mo,12)){const dt=m3[0]*s3[0]+m3[1]*s3[1]+m3[2]*s3[2],sn=Math.sqrt(Math.max(1e-6,1-dt*dt)),t=[0,1,2].map(i=>m3[i]+(s3[i]-m3[i]*dt)/sn*.03),q=app(MD,t,tb),a=Math.atan2(q.y-mo.y,q.x-mo.x),ca=Math.cos(a),sa=Math.sin(a),R=13,cp=dt,c=[1,.95,.8];
+  if(moonOn){const dt=m3[0]*s3[0]+m3[1]*s3[1]+m3[2]*s3[2],sn=Math.sqrt(Math.max(1e-6,1-dt*dt)),t=[0,1,2].map(i=>m3[i]+(s3[i]-m3[i]*dt)/sn*.03),q=app(MD,t,tb),a=Math.atan2(q.y-mo.y,q.x-mo.x),ca=Math.cos(a),sa=Math.sin(a),R=13,cp=dt,c=[1,.95,.8];
     const arc=(f,z)=>{const p=[];for(let i=0;i<=14;i++){const h=-PI/2+PI*i/14,u=Math.cos(h)*R*f,v=Math.sin(h)*R;p.push(mo.x+u*ca-v*sa,mo.y+u*sa+v*ca);}ln(c,z*k,p,1);};
     /* Elongation: Neumond cp=1 -> nur schmale Sichel, Vollmond cp=-1 -> ganze Scheibe */
     arc(1,.5);arc(cp,.3);arc(-1,.04);const n=Math.round((1-cp)*2);for(let i=1;i<=n;i++)arc(lerp(cp,1,i/(n+1)),.07);}
   /* Sonne */
-  const so=app(MJ,s3,ta);if(inV(so,16)){const c=[1,.72,.2],p=[];for(let i=0;i<=20;i++)p.push(so.x+11*Math.cos(i*TAU/20),so.y+11*Math.sin(i*TAU/20));ln(c,.9*k,p,1);for(let i=0;i<12;i++){const a=i*TAU/12+T*.12,r=i%2?19:23;ln(c,.5*k,[so.x+15*Math.cos(a),so.y+15*Math.sin(a),so.x+r*Math.cos(a),so.y+r*Math.sin(a)],1);}}}
+  if(sunOn){const c=[1,.72,.2],p=[];for(let i=0;i<=20;i++)p.push(so.x+11*Math.cos(i*TAU/20),so.y+11*Math.sin(i*TAU/20));ln(c,.9*k,p,1);for(let i=0;i<12;i++){const a=i*TAU/12+T*.12,r=i%2?19:23;ln(c,.5*k,[so.x+15*Math.cos(a),so.y+15*Math.sin(a),so.x+r*Math.cos(a),so.y+r*Math.sin(a)],1);}}}
 
 /* ================= 3D-Ziffern ================= Umrisse auf 6 x 10 Einheiten */
 const GL={'0':[[1,0,5,0,6,1,6,9,5,10,1,10,0,9,0,1],[2,2,4,2,4,8,2,8]],'1':[[2.5,0,4.1,0,4.1,10,2.1,10,2.1,2.7,.8,3.1,.8,1.3]],'2':[[0,0,5,0,6,1,6,5,5,6,2,6,2,8,6,8,6,10,0,10,0,5,1,4,4,4,4,2,0,2]],
@@ -531,7 +551,7 @@ const GAGS={
   step(I,e,T){const u=clamp((e-.2)/6.6,0,1),k=ease(clamp(e/1.2,0,1))*ease(clamp((7-e)/1.1,0,1));DIS.ms=k;DIS.mx=400+I.s*(430-860*u)+26*Math.sin(e*2.1);DIS.my=DCY+40+lerp(170,0,k)+46*Math.sin(e*1.5);DIS.on=k>.01;},
   draw(I,e,T){drawMag(e,T);},
   end(){DIS.ms=0;DIS.on=false;}},
- ausfall:{dur:5.2,
+ ausfall:{dur:3.3+AN,
   init(T){if(MZ){const t=acAt(T);musicTo(t);musicStop(t);}MHOLD=T+40*ST;sfx('off',T);return {};},
   step(I,e,T){const D=DIS;D.on=true;D.gain=1;D.tw=0;
     if(e<.14){D.sx=D.sy=1;D.gain=.5+.6*rnd();}
@@ -541,7 +561,7 @@ const GAGS={
     else if(e<2.25){D.gain=0;}
     else if(e<2.5){const p=(e-2.25)/.25;D.sy=.004;D.sx=.85*Math.sin(p*PI);D.gain=1.5*Math.sin(p*PI);}
     else if(e<3.3){D.gain=0;}
-    else{const t=e-3.3,q=Math.exp(-t*2.9);D.sx=1-Math.exp(-t*15);D.sy=1-Math.exp(-t*6.5)*Math.cos(t*13);D.tw=.75*q*Math.sin(t*15);D.gain=clamp(.12+t*2.2,0,1);}
+    else roehreAn(e-3.3);
     once(I,'k1',e>=2.2,()=>{sfx('knock',I.t0+2.2);shake(T,5);});once(I,'k2',e>=3.05,()=>sfx('knock',I.t0+3.05,{r:1.08,v:.8}));once(I,'k3',e>=3.25,()=>{sfx('knock',I.t0+3.25,{r:.92,v:1.2});shake(T,9);});once(I,'on',e>=3.32,()=>sfx('on',I.t0+3.32));},
   end(){Object.assign(DIS,{on:false,sx:1,sy:1,tw:0,gain:1});}},
  lissajous:{dur:11.2,
@@ -552,9 +572,9 @@ const GAGS={
     for(let j=0;j<=n;j++){const u=j*TAU/n;p.push(400+376*k*Math.sin(b*u+ph),DCY+Y*k*Math.sin(a*u));}LIST.push({c:AM,z:.62*k,p,m:0,d:0,q:26});
     /* Zahlenverhaeltnis unten in der Mitte */I.lab=a+':'+b;}}
 };
-function startGag(type,T){if(HOUR||INC)return false;const G=GAGS[type];if(!G)return false;const t0=gridT(T,2),o=G.init(t0);if(!o)return false;INC=Object.assign({type,t0,dur:G.dur,ev:{}},o);return true;}
+function startGag(type,T){if(HOUR||INC||!AN0||T<AN0+AN)return false;const G=GAGS[type];if(!G)return false;const t0=gridT(T,2),o=G.init(t0);if(!o)return false;INC=Object.assign({type,t0,dur:G.dur,ev:{}},o);return true;}
 function stepGag(T){if(gagReq&&!INC&&!HOUR){if(startGag(gagReq.type,T)||T>gagReq.until)gagReq=null;}
-  if(!INC)return;const G=GAGS[INC.type],e=T-INC.t0;if(e<0)return;if(e>=INC.dur){if(G.end)G.end(INC,T);INC=null;return;}G.step(INC,e,T);}
+  if(!INC){const e=AN0?T-AN0:-1;if(e<AN)roehreAn(e);else if(DIS.on)Object.assign(DIS,{on:false,sx:1,sy:1,tw:0,gain:1});return;}const G=GAGS[INC.type],e=T-INC.t0;if(e<0)return;if(e>=INC.dur){if(G.end)G.end(INC,T);INC=null;return;}G.step(INC,e,T);}
 function clearGags(T){gagReq=null;for(let i=EV.length-1;i>=0;i--)if(EV[i].d===-4)EV.splice(i,1);if(INC){const G=GAGS[INC.type];if(G.end)G.end(INC,T);INC=null;}SHOT.length=0;hush();}
 function schedInc(T){if(opt.inc==='off'){incNext=0;return;}const often=opt.inc==='often';if(!incNext){incNext=T+(often?14+rnd()*10:1500+rnd()*2400);return;}
   if(T<incNext||INC||HOUR)return;if(NIGHT&&!often){incNext=T+60;return;}
@@ -679,10 +699,10 @@ const soundOn=()=>!!(opt.snd&&AC&&AC.state==='running');
 function audioInit(){if(AC)return true;const A=window.AudioContext||window.webkitAudioContext;if(!A)return false;
   try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
   AC=new A();MS=AC.createGain();MS.gain.value=0;MS.connect(AC.destination);MU=AC.createGain();MU.connect(MS);loadSounds();return true;}
-function loadSounds(){const q=K0.names.slice(),put=(n,a)=>{const b=AC.createBuffer(1,a.length,K0.SR);b.getChannelData(0).set(a);BUF[n]=b;};
+function loadSounds(){const q=['on',...K0.names],/* das Einschalten zuerst, es wird sofort gebraucht */put=(n,a)=>{const b=AC.createBuffer(1,a.length,K0.SR);b.getChannelData(0).set(a);BUF[n]=b;};
   /* ohne Worker: ein Klang nach dem anderen zwischen den Bildern */
   const slow=()=>{const n=q.shift();if(!n)return;if(!BUF[n])put(n,K0.render(n));setTimeout(slow,40);};
-  try{const u=URL.createObjectURL(new Blob(['const K=('+KLANG+')();for(const n of K.names){const b=K.render(n);postMessage([n,b],[b.buffer]);}postMessage(0);'],{type:'text/javascript'})),w=new Worker(u);
+  try{const u=URL.createObjectURL(new Blob(['const K=('+KLANG+')();for(const n of ["on",...K.names]){const b=K.render(n);postMessage([n,b],[b.buffer]);}postMessage(0);'],{type:'text/javascript'})),w=new Worker(u);
     w.onmessage=e=>{if(e.data)put(...e.data);else{w.terminate();URL.revokeObjectURL(u);}};w.onerror=()=>{w.onerror=null;slow();};}catch(e){slow();}}
 function unlock(){if(!opt.snd||!audioInit())return;if(AC.state!=='running')AC.resume();}
 ['pointerdown','keydown','touchend'].forEach(ev=>addEventListener(ev,unlock,{passive:true}));
@@ -720,7 +740,7 @@ function music(T){const now=AC.currentTime;if(!opt.mus){if(MZ)musicStop(now+.02)
   MZ.n=Math.max(MZ.n,Math.ceil((now-MZ.o)/ST));musicTo(now+.3);}
 /* Roehrenbrummen: Tonhoehe = echte Bildrate, je mehr Striche, desto rauer */
 function hum(T){if(!BUF.beam)return;if(!HUM){const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=BUF.beam;s.loop=true;f.type='lowpass';g.gain.value=0;s.connect(f);f.connect(g);g.connect(MS);s.start();HUM={s,f,g};}
-  if(T>humT&&T-humT<.1)return;humT=T;const t=AC.currentTime,e=INC&&INC.type==='ausfall'?T-INC.t0:-1,aus=e>=0&&e<3.3,u=clamp((LOAD-700)/1600,0,1);
+  if(T>humT&&T-humT<.1)return;humT=T;const t=AC.currentTime,e=INC&&INC.type==='ausfall'?T-INC.t0:-1,aus=!AN0||T<AN0||e>=0&&e<3.3,u=clamp((LOAD-700)/1600,0,1);
   HUM.s.playbackRate.setTargetAtTime(aus?.3:clamp(HZ/43,.6,1.5),t,aus?.3:.2);HUM.f.frequency.setTargetAtTime(500+2200*u,t,.1);HUM.g.gain.setTargetAtTime(aus?0:.6+.5*u,t,aus?.25:.15);}
 function sound(T){if(!AC)return;const v=opt.snd?NIGHT?.3:.5:0;if(v!==lastSV){lastSV=v;MS.gain.setTargetAtTime(v,AC.currentTime,.05);}if(soundOn()){acAt(T);hum(T);music(T);}}
 
@@ -748,13 +768,13 @@ function setDisp(){const d7=opt.disp==='d7';S=d7?1:.6;HH=d7?480:533.333;HY=d7?44
   $('cap').textContent=d7?'Bigger screen for later, e.g. 7″ · 800 × 480 pixels':'JC3248W535 · 3.5″ IPS · 480 × 320 pixels';}
 function tick(T,dt){const weg=T-LAST-dt;LAST=T;if(weg>.02)fade(weg);const v=vnow(),hh=new Date(v).getHours();NIGHT=hh>=22||hh<6;
   if(forceHourAt&&T>forceHourAt){forceHourAt=0;const d=new Date(v);if(!HOUR&&d.getMinutes()===59){d.setMinutes(60,0,500);VB+=d.getTime()-vnow();}}
-  skySet(v);if(!(HOUR&&T-HOUR.t0>HT.lock&&T-HOUR.t0<HT.boom+.2))DISH.a=-PI/2+1.05*Math.sin(T*.23);
+  einschalten(T);skySet(v);if(!(HOUR&&T-HOUR.t0>HT.lock&&T-HOUR.t0<HT.boom+.2))DISH.a=-PI/2+1.05*Math.sin(T*.23);
   update(T);runEV(T);stepHour(T);stepGag(T);schedInc(T);sporadic(T);
   sound(T);
   beam(T,dt);expose(dt);
   if(T-hzT>.5){if(opt.flick){HZ=hzT?hzN/(T-hzT):50;}else HZ=dt>0?lerp(HZ,1/dt,.3):HZ;hzN=0;hzT=T;}
   if(T>ariaT&&shown){ariaT=T+1;cv.setAttribute('aria-label',(window.LANG==='de'?'Vector Clock zeigt ':'Vector Clock showing ')+shown.slice(0,2).trim()+':'+shown.slice(2));}}
-let FROZEN=true; /* bis das Warnschild weggeklickt ist */
+let FROZEN=true; /* gate.js laesst sie los */
 function frame(){requestAnimationFrame(frame);/* zuerst das naechste Bild bestellen: so haelt ein Fehler die Uhr nicht an */if(FROZEN)return;const T=performance.now()/1000;tick(T,Math.min(.06,Math.max(.001,T-LAST)));}
 $('dp35').checked=opt.disp!=='d7';$('dp7').checked=opt.disp==='d7';
 for(const v of[0,6,3])$('sp'+v).checked=opt.sp===v;
@@ -781,22 +801,8 @@ window.VKdbg={fn:{expose,beam,blur,out,build,get B1(){return B1;},get B2(){retur
 requestAnimationFrame(frame);
 }
 </script>
-<script>
-/* Warnschild: Die Uhr laeuft erst nach einem Klick los */
-(function () {
-  var d = document.getElementById('dev'), s = document.getElementById('sign');
-  function pick(v) {
-    var f = document.getElementById('flick'), c = document.getElementById('cv');
-    if (f.checked !== v) { f.checked = v; f.dispatchEvent(new Event('change')); }
-    d.classList.remove('warn'); s.remove(); (window.UHR || window.VKdbg).freeze(false);
-    c.tabIndex = -1; c.focus({ preventScroll: true });
-  }
-  document.getElementById('sgA').addEventListener('click', function () { pick(true); });
-  document.getElementById('sgB').addEventListener('click', function () { pick(false); });
-})();
-</script>
-<footer class="pubfoot"><p><a href="./">All seventeen clocks</a> · <a href="cloudchamber.html">← Cloud Chamber Clock</a> · <a href="zerog.html">Zero-G Clock →</a> · <a href="./#impressum">Imprint</a> · <a href="./#datenschutz">Privacy policy</a></p></footer>
-<script>window.CC_DE={"Clocks":"Uhren","← All clocks":"← Alle Uhren","Next: Zero-G Clock →":"Nächste: Zero-G Clock →","The fifteenth clock for the same board: a vector screen. A single simulated electron beam draws everything, line by line: 3D digits, spaceships and the real starry sky over Frankfurt.":"Die fünfzehnte Uhr fürs selbe Board: ein Vektor-Bildschirm. Ein einziger simulierter Elektronenstrahl zeichnet alles, Linie für Linie: 3D-Ziffern, Raumschiffe und den echten Sternenhimmel über Frankfurt.","Warning: flashing lights!":"Achtung, Blitzlicht!","This clock flickers and flashes fast, just like an old arcade machine. That can trigger seizures in people with photosensitive epilepsy. If that could be you, please don’t start it.":"Diese Uhr flackert und blitzt schnell, genau wie ein alter Spielautomat. Das kann bei Menschen mit lichtempfindlicher Epilepsie Anfälle auslösen. Wenn dich das betreffen könnte, starte sie bitte nicht.","Start the clock":"Uhr starten","Start without flicker":"Ohne Flackern starten","Even without flicker it still flashes in the shows and mishaps. If you feel unwell, look away and close the page.":"Auch ohne Flackern blitzt es in den Shows und Zwischenfällen. Wird dir unwohl, schau weg und schließ die Seite.","JC3248W535 · 3.5″ IPS · 480 × 320 pixels":"JC3248W535 · 3,5″ IPS · 480 × 320 Pixel","3.5″ · 480 × 320":"3,5″ · 480 × 320","Speed":"Tempo","Real time":"Echtzeit","1 min = 6 s":"1 Min = 6 s","1 min = 3 s":"1 Min = 3 s","+1 minute":"+1 Minute","Show the hour change":"Stundenwechsel zeigen","Mishaps":"Zwischenfälle","Off":"Aus","Rarely (≈ once an hour)":"Selten (≈ 1× pro Std.)","Often (demo)":"Oft (Demo)","Space chase":"Verfolgungsjagd","Shooting stars":"Sternschnuppen","Blackout":"Bildausfall","Phosphor":"Leuchtstoff","Phosphor green":"Phosphorgrün","Viewing direction":"Blickrichtung","Looking":"Blick nach","East":"Osten","South":"Süden","West":"Westen","North":"Norden","Sound":"Ton","On-board music":"Bordmusik","Flicker (caution: epilepsy)":"Flackern (Vorsicht bei Epilepsie)","Constellations":"Sternbilder","12-hour":"12 Stunden","Leading zero":"Führende Null","Actual size (approx.)":"Echtgröße (ca.)","1 beam for everything":"1 Strahl für alles","The whole picture is made of lines that a simulated electron beam draws one after another. The beam has momentum: at corners it slows down and glows brighter, and it overshoots its target by a tiny bit.":"Das ganze Bild besteht aus Linien, die ein simulierter Elektronenstrahl nacheinander zieht. Er hat Schwung: An Ecken bremst er ab und leuchtet dort heller, und er schießt ein winziges Stück über das Ziel hinaus.","Afterglow":"Nachleuchten","The beam makes a phosphor glow, and the glow then fades. Bright parts dim quickly, while a faint rest lingers. That’s why spaceships and torpedoes leave a trail.":"Der Strahl bringt einen Leuchtstoff zum Glühen, der danach verglimmt. Helles wird schnell dunkler, ein schwacher Rest bleibt länger stehen. Deshalb ziehen Raumschiffe und Torpedos einen Schweif.","Real flicker":"Echtes Flackern","The more lines there are in the picture, the longer the beam takes for one round and the less often it refreshes each line. The number at the bottom right of the screen shows how many rounds it manages per second. If the flicker bothers you, turn it off with the checkbox.":"Je mehr Linien im Bild sind, desto länger braucht der Strahl für eine Runde, und desto seltener frischt er jede Linie auf. Wie oft pro Sekunde er gerade herumkommt, steht unten rechts im Bild. Wen das Flackern stört, der schaltet es mit dem Häkchen ab.","Real sky":"Echter Himmel","704 stars with their real brightness and colour, plus the Moon, the Sun and the planets, just as they stand over Frankfurt right now. That’s true during the day as well; you just can’t see the stars outside then. Every few seconds a constellation lights up and shows its name.":"704 Sterne mit echter Helligkeit und Farbe, dazu Mond, Sonne und Planeten, so wie sie gerade über Frankfurt stehen. Das gilt auch am Tag, nur sieht man die Sterne dann draußen nicht. Alle paar Sekunden leuchtet ein Sternbild mit Namen auf.","3D digits":"3D-Ziffern","Every digit is a wireframe solid that sways a little so you can see its depth. When the minute changes, it flips over.":"Jede Ziffer ist ein Körper aus Drahtgitter und pendelt leicht, damit man die Tiefe sieht. Beim Minutenwechsel klappt sie um.","5 gags":"5 Gags","Two spaceships chase each other. Shooting stars come from the direction they really come from at this time of year. A magnet bends the picture because it deflects the beam. In a blackout, only a knock on the case helps. And Lissajous figures show what an octave, a fifth, a fourth and a third look like. With “Sound” on, they buzz along.":"Zwei Raumschiffe jagen sich. Sternschnuppen kommen aus der Richtung, aus der sie zu dieser Jahreszeit wirklich kommen. Ein Magnet verbiegt das Bild, weil er den Strahl ablenkt. Bei einem Bildausfall hilft nur Klopfen. Und Lissajous-Figuren zeigen, wie Oktave, Quinte, Quarte und Terz aussehen. Mit „Ton“ brummen sie dazu.","On the beat":"Im Takt","Shots, hits and explosions lock on to the music and become part of the drums. On the hour something bleats. And the pitch of the tube’s hum in the background depends on the refresh rate at the bottom right.":"Schüsse, Treffer und Explosionen rasten auf die Musik ein und werden Teil des Schlagzeugs. Zur vollen Stunde blökt es. Und wie hoch die Röhre im Hintergrund brummt, hängt von der Bildrate unten rechts ab.",":00 Attack":":00 Angriff","On the hour a spaceship shoots the old time to pieces, digit by digit. Then the ground station’s laser hits it, and the new time assembles itself out of the explosion.":"Zur vollen Stunde schießt ein Raumschiff die alte Uhrzeit in Stücke, Ziffer für Ziffer. Dann trifft es der Laser der Bodenstation. Aus der Explosion setzt sich die neue Uhrzeit zusammen.","Night shift":"Nachtschicht","From 10 pm to 6 am the digits glow more dimly and the spaceships stay in the hangar, except in the demo. Only the attacker on the hour doesn’t play along.":"Von 22 bis 6 Uhr leuchten die Ziffern schwächer und die Raumschiffe bleiben im Hangar, außer in der Demo. Nur der Angreifer zur vollen Stunde hält sich nicht daran.","Prototype: shapes, flow and readability. The stars, the constellations, the Moon, the Sun and the planets are real, and so are their positions; the Sun, Moon and planets are accurate to a fraction of a degree. Only the way they are drawn cheats: the Moon is about seven times too big, bright and faint stars are closer together in brightness than in reality, and their colours are stronger. A digit change takes just under 1 second. On the hour the time is unreadable for just under 4 seconds. The beam is calculated step by step, with mass and damping, and writes into a glow buffer that fades a little in every frame. The ESP32 is meant to do it the same way. Neon colours need three glow buffers there, phosphor green only one. Without “Flicker” the beam finishes the whole picture in every frame. Star data: excerpt from the":"Prototyp: Formen, Ablauf und Lesbarkeit. Echt sind die Sterne, die Sternbilder, Mond, Sonne und Planeten samt ihrer Stellung; Sonne, Mond und Planeten stimmen auf einen Bruchteil eines Grades. Geschummelt ist nur bei der Darstellung: Der Mond ist etwa siebenmal zu groß, helle und schwache Sterne liegen näher beieinander als in Wirklichkeit, und ihre Farben sind kräftiger. Ein Ziffernwechsel dauert knapp 1 Sekunde. Zur vollen Stunde ist die Uhrzeit knapp 4 Sekunden lang nicht lesbar. Der Strahl wird Schritt für Schritt gerechnet, mit Masse und Dämpfung, und schreibt in einen Leuchtspeicher, der in jedem Bild etwas verglimmt. So soll es auch der ESP32 machen. Bunte Farben brauchen dort drei Leuchtspeicher, Phosphorgrün nur einen. Ohne „Flackern“ zeichnet der Strahl in jedem Bild alles fertig. Sterndaten: Auszug aus der","HYG database v4.4":"HYG-Datenbank v4.4","by David Nash, licence":"von David Nash, Lizenz","Bigger screen for later, e.g. 7″ · 800 × 480 pixels":"Größerer Screen für später, z. B. 7″ · 800 × 480 Pixel","All seventeen clocks":"Alle siebzehn Uhren","Imprint":"Impressum","Privacy policy":"Datenschutz"};</script>
+<footer class="pubfoot"><p><a href="./">All eighteen clocks</a> · <a href="cloudchamber.html">← Cloud Chamber Clock</a> · <a href="zerog.html">Zero-G Clock →</a> · <a href="./#impressum">Imprint</a> · <a href="./#datenschutz">Privacy policy</a></p></footer>
+<script>window.CC_DE={"Warning: flashing lights!":"Achtung, Blitzlicht!","Some of these clocks flicker and flash fast, just like old arcade machines. That can trigger seizures in people with photosensitive epilepsy. If that could be you, please don’t go in.":"Einige dieser Uhren flackern und blitzen schnell, genau wie alte Spielautomaten. Das kann bei Menschen mit lichtempfindlicher Epilepsie Anfälle auslösen. Wenn dich das betreffen könnte, geh bitte nicht hinein.","Enter":"Reingehen","Enter without flicker":"Ohne Flackern reingehen","Even without flicker it still flashes in the shows and mishaps. If you feel unwell, look away and close the page.":"Auch ohne Flackern blitzt es in den Shows und Zwischenfällen. Wird dir unwohl, schau weg und schließ die Seite.","Imprint":"Impressum","Privacy policy":"Datenschutz","Clocks":"Uhren","← All clocks":"← Alle Uhren","Next: Zero-G Clock →":"Nächste: Zero-G Clock →","The fifteenth clock for the same board: a vector screen. A single simulated electron beam draws everything, line by line: 3D digits, spaceships and the real starry sky over Frankfurt.":"Die fünfzehnte Uhr fürs selbe Board: ein Vektor-Bildschirm. Ein einziger simulierter Elektronenstrahl zeichnet alles, Linie für Linie: 3D-Ziffern, Raumschiffe und den echten Sternenhimmel über Frankfurt.","JC3248W535 · 3.5″ IPS · 480 × 320 pixels":"JC3248W535 · 3,5″ IPS · 480 × 320 Pixel","3.5″ · 480 × 320":"3,5″ · 480 × 320","Speed":"Tempo","Real time":"Echtzeit","1 min = 6 s":"1 Min = 6 s","1 min = 3 s":"1 Min = 3 s","+1 minute":"+1 Minute","Show the hour change":"Stundenwechsel zeigen","Mishaps":"Zwischenfälle","Off":"Aus","Rarely (≈ once an hour)":"Selten (≈ 1× pro Std.)","Often (demo)":"Oft (Demo)","Space chase":"Verfolgungsjagd","Shooting stars":"Sternschnuppen","Blackout":"Bildausfall","Phosphor":"Leuchtstoff","Phosphor green":"Phosphorgrün","Viewing direction":"Blickrichtung","Looking":"Blick nach","East":"Osten","South":"Süden","West":"Westen","North":"Norden","Sound":"Ton","On-board music":"Bordmusik","Flicker (caution: epilepsy)":"Flackern (Vorsicht bei Epilepsie)","Constellations":"Sternbilder","12-hour":"12 Stunden","Leading zero":"Führende Null","Actual size (approx.)":"Echtgröße (ca.)","1 beam for everything":"1 Strahl für alles","The whole picture is made of lines that a simulated electron beam draws one after another. The beam has momentum: at corners it slows down and glows brighter, and it overshoots its target by a tiny bit.":"Das ganze Bild besteht aus Linien, die ein simulierter Elektronenstrahl nacheinander zieht. Er hat Schwung: An Ecken bremst er ab und leuchtet dort heller, und er schießt ein winziges Stück über das Ziel hinaus.","Afterglow":"Nachleuchten","The beam makes a phosphor glow, and the glow then fades. Bright parts dim quickly, while a faint rest lingers. That’s why spaceships and torpedoes leave a trail.":"Der Strahl bringt einen Leuchtstoff zum Glühen, der danach verglimmt. Helles wird schnell dunkler, ein schwacher Rest bleibt länger stehen. Deshalb ziehen Raumschiffe und Torpedos einen Schweif.","Real flicker":"Echtes Flackern","The more lines there are in the picture, the longer the beam takes for one round and the less often it refreshes each line. The number at the bottom right of the screen shows how many rounds it manages per second. If the flicker bothers you, turn it off with the checkbox.":"Je mehr Linien im Bild sind, desto länger braucht der Strahl für eine Runde, und desto seltener frischt er jede Linie auf. Wie oft pro Sekunde er gerade herumkommt, steht unten rechts im Bild. Wen das Flackern stört, der schaltet es mit dem Häkchen ab.","Real sky":"Echter Himmel","704 stars with their real brightness and colour, plus the Moon, the Sun and the planets, just as they stand over Frankfurt right now. That’s true during the day as well; you just can’t see the stars outside then. Every few seconds a constellation lights up and shows its name.":"704 Sterne mit echter Helligkeit und Farbe, dazu Mond, Sonne und Planeten, so wie sie gerade über Frankfurt stehen. Das gilt auch am Tag, nur sieht man die Sterne dann draußen nicht. Alle paar Sekunden leuchtet ein Sternbild mit Namen auf.","3D digits":"3D-Ziffern","Every digit is a wireframe solid that sways a little so you can see its depth. When the minute changes, it flips over.":"Jede Ziffer ist ein Körper aus Drahtgitter und pendelt leicht, damit man die Tiefe sieht. Beim Minutenwechsel klappt sie um.","5 gags":"5 Gags","Two spaceships chase each other. Shooting stars come from the direction they really come from at this time of year. A magnet bends the picture because it deflects the beam. In a blackout, only a knock on the case helps. And Lissajous figures show what an octave, a fifth, a fourth and a third look like. With “Sound” on, they buzz along.":"Zwei Raumschiffe jagen sich. Sternschnuppen kommen aus der Richtung, aus der sie zu dieser Jahreszeit wirklich kommen. Ein Magnet verbiegt das Bild, weil er den Strahl ablenkt. Bei einem Bildausfall hilft nur Klopfen. Und Lissajous-Figuren zeigen, wie Oktave, Quinte, Quarte und Terz aussehen. Mit „Ton“ brummen sie dazu.","On the beat":"Im Takt","Shots, hits and explosions lock on to the music and become part of the drums. On the hour something bleats. And the pitch of the tube’s hum in the background depends on the refresh rate at the bottom right.":"Schüsse, Treffer und Explosionen rasten auf die Musik ein und werden Teil des Schlagzeugs. Zur vollen Stunde blökt es. Und wie hoch die Röhre im Hintergrund brummt, hängt von der Bildrate unten rechts ab.",":00 Attack":":00 Angriff","On the hour a spaceship shoots the old time to pieces, digit by digit. Then the ground station’s laser hits it, and the new time assembles itself out of the explosion.":"Zur vollen Stunde schießt ein Raumschiff die alte Uhrzeit in Stücke, Ziffer für Ziffer. Dann trifft es der Laser der Bodenstation. Aus der Explosion setzt sich die neue Uhrzeit zusammen.","Night shift":"Nachtschicht","From 10 pm to 6 am the digits glow more dimly and the spaceships stay in the hangar, except in the demo. Only the attacker on the hour doesn’t play along.":"Von 22 bis 6 Uhr leuchten die Ziffern schwächer und die Raumschiffe bleiben im Hangar, außer in der Demo. Nur der Angreifer zur vollen Stunde hält sich nicht daran.","Prototype: shapes, flow and readability. The stars, the constellations, the Moon, the Sun and the planets are real, and so are their positions; the Sun, Moon and planets are accurate to a fraction of a degree. Only the way they are drawn cheats: the Moon is about seven times too big, bright and faint stars are closer together in brightness than in reality, and their colours are stronger. A digit change takes just under 1 second. On the hour the time is unreadable for just under 4 seconds. The beam is calculated step by step, with mass and damping, and writes into a glow buffer that fades a little in every frame. The ESP32 is meant to do it the same way. Neon colours need three glow buffers there, phosphor green only one. Without “Flicker” the beam finishes the whole picture in every frame. Star data: excerpt from the":"Prototyp: Formen, Ablauf und Lesbarkeit. Echt sind die Sterne, die Sternbilder, Mond, Sonne und Planeten samt ihrer Stellung; Sonne, Mond und Planeten stimmen auf einen Bruchteil eines Grades. Geschummelt ist nur bei der Darstellung: Der Mond ist etwa siebenmal zu groß, helle und schwache Sterne liegen näher beieinander als in Wirklichkeit, und ihre Farben sind kräftiger. Ein Ziffernwechsel dauert knapp 1 Sekunde. Zur vollen Stunde ist die Uhrzeit knapp 4 Sekunden lang nicht lesbar. Der Strahl wird Schritt für Schritt gerechnet, mit Masse und Dämpfung, und schreibt in einen Leuchtspeicher, der in jedem Bild etwas verglimmt. So soll es auch der ESP32 machen. Bunte Farben brauchen dort drei Leuchtspeicher, Phosphorgrün nur einen. Ohne „Flackern“ zeichnet der Strahl in jedem Bild alles fertig. Sterndaten: Auszug aus der","HYG database v4.4":"HYG-Datenbank v4.4","by David Nash, licence":"von David Nash, Lizenz","Bigger screen for later, e.g. 7″ · 800 × 480 pixels":"Größerer Screen für später, z. B. 7″ · 800 × 480 Pixel","All eighteen clocks":"Alle achtzehn Uhren"};</script>
 <script>
 /* i18n.js - Sprachknopf EN/DE der oeffentlichen Galerie, von build.js in jede Seite eingebettet (am Ende von <body>).
    Das HTML ist englisch (Standard). window.CC_DE haelt fuer genau diese Seite: englischer Text -> deutscher Text.
@@ -858,6 +864,50 @@ requestAnimationFrame(frame);
   var want = 'en';
   try { if (localStorage.getItem(KEY) === 'de') want = 'de'; } catch (e) { /* kein Speicher: Englisch */ }
   set(want, false);
+})();
+</script>
+<script>
+/* gate.js - das Epilepsie-Schild am Eingang, von build.js ganz ans Ende jeder Seite gesetzt.
+   Ein Klick gilt fuer den ganzen Besuch, also bis der Tab zu ist: sessionStorage 'cc-in' ist 1 (mit) oder 0 (ohne Flackern).
+   Wer schon drin ist, sieht kein Schild: das klaert ein Skript im Kopf der Seite vor dem ersten Bild (window.CC_FLICK, window.CC_GATE).
+   Stark blitzende Uhren stehen bis dahin still. Los geht es mit freeze(false) oder, bei den Seiten mit player.js, mit dem Ereignis cc-in. */
+(function () {
+  'use strict';
+  var d = document, g = d.getElementById('gate'), f = d.getElementById('flick'), u = window.UHR || window.VKdbg;
+
+  function merke(v) {
+    window.CC_FLICK = v;
+    try { sessionStorage.setItem('cc-in', v); } catch (e) { /* kein Speicher: gilt dann nur fuer diese Seite */ }
+  }
+  function los() {
+    var an = window.CC_FLICK !== '0';
+    if (f && f.checked !== an) { f.checked = an; f.dispatchEvent(new Event('change')); }
+    if (u && u.freeze) u.freeze(false);
+  }
+  function rein(v) {
+    var h = d.querySelector('h1');
+    merke(v);
+    window.CC_GATE = false;
+    d.documentElement.classList.remove('cc-gate');
+    los();
+    dispatchEvent(new Event('cc-in'));
+    h.tabIndex = -1;
+    h.focus({ preventScroll: true });
+  }
+
+  d.getElementById('gtA').addEventListener('click', function () { rein('1'); });
+  d.getElementById('gtB').addEventListener('click', function () { rein('0'); });
+  if (f) f.addEventListener('change', function () { if (!window.CC_GATE) merke(f.checked ? '1' : '0'); });
+  /* Zurueck-Knopf: die Seite kommt so wieder, wie sie war. Inzwischen kann das Schild weggeklickt oder das Haekchen geaendert sein.
+     Laedt der Browser sie neu, stellt er das Haekchen erst nach diesem Skript wieder auf den alten Stand: darum hier noch einmal */
+  addEventListener('pageshow', function (e) {
+    var v = null;
+    if (!e.persisted) { if (!window.CC_GATE) los(); return; }
+    try { v = sessionStorage.getItem('cc-in'); } catch (x) { return; }
+    if (v === null) return;
+    if (window.CC_GATE) rein(v); else { window.CC_FLICK = v; los(); }
+  });
+  if (window.CC_GATE) g.focus({ preventScroll: true }); else los();
 })();
 </script>
 </body>
