@@ -365,15 +365,15 @@ function hat(t,g,open){nz(t,open?.22:.035,'highpass',7500,g);}
 function bassN(t,f){const o=AC.createOscillator();o.type='sawtooth';o.frequency.value=f;const lp=filt('lowpass',1400,6);lp.frequency.setValueAtTime(1400,t);lp.frequency.exponentialRampToValueAtTime(180,t+.18);
   const g=AC.createGain();env(g,t,.15,.005,.2);o.connect(lp);lp.connect(g);g.connect(MS);o.start(t);o.stop(t+.3);}
 function clav(t){for(const f of[164.8,207.7,293.7,370]){const o=AC.createOscillator();o.type='square';o.frequency.value=f;const b=filt('bandpass',1500,1.5),g=AC.createGain();env(g,t,.022,.004,.09);o.connect(b);b.connect(g);g.connect(MS);o.start(t);o.stop(t+.15);}}
-function whoosh(t){const b=nz(t,.35,'bandpass',600,.05,1);b.frequency.exponentialRampToValueAtTime(2000,t+.3);}
-function scratch(t){const n=noise(t,.6),b=filt('bandpass',800,3),g=AC.createGain();b.frequency.setValueAtTime(400,t);for(let i=0;i<4;i++)b.frequency.linearRampToValueAtTime(i%2?400:2400,t+.13*(i+1));env(g,t,.16,.01,.55);n.connect(b);b.connect(g);g.connect(MS);}
+function whoosh(t){const b=nz(t,.35,'bandpass',600,.5,1);b.frequency.exponentialRampToValueAtTime(2000,t+.3);}
+function scratch(t){const n=noise(t,.6),b=filt('bandpass',800,3),g=AC.createGain();b.frequency.setValueAtTime(400,t);for(let i=0;i<4;i++)b.frequency.linearRampToValueAtTime(i%2?400:2400,t+.13*(i+1));env(g,t,1.92,.01,.55);n.connect(b);b.connect(g);g.connect(MS);}
 function whistle(t){for(const[o0,d]of[[0,.16],[.24,.5]]){const o=AC.createOscillator();o.frequency.value=2700;const l=AC.createOscillator();l.frequency.value=28;const lg=AC.createGain();lg.gain.value=180;l.connect(lg);lg.connect(o.frequency);
-  const g=AC.createGain();env(g,t+o0,.07,.01,d);o.connect(g);g.connect(MS);o.start(t+o0);o.stop(t+o0+d+.05);l.start(t+o0);l.stop(t+o0+d+.05);}}
-function crash(t){nz(t,1.6,'highpass',4500,.12);}
-function cheer(t){const n=noise(t,2.2),b=filt('bandpass',950,.7),g=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=8;lg.gain.value=.04;l.connect(lg);lg.connect(g.gain);
-  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.13,t+.3);g.gain.setValueAtTime(.13,t+1.2);g.gain.linearRampToValueAtTime(.0001,t+2);n.connect(b);b.connect(g);g.connect(MS);l.start(t);l.stop(t+2.1);}
+  const g=AC.createGain();env(g,t+o0,.196,.01,d);o.connect(g);g.connect(MS);o.start(t+o0);o.stop(t+o0+d+.05);l.start(t+o0);l.stop(t+o0+d+.05);}}
+function crash(t){nz(t,1.6,'highpass',4500,.384);}
+function cheer(t){const n=noise(t,2.2),b=filt('bandpass',950,.7),g=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=8;lg.gain.value=.128;l.connect(lg);lg.connect(g.gain);
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.416,t+.3);g.gain.setValueAtTime(.416,t+1.2);g.gain.linearRampToValueAtTime(.0001,t+2);n.connect(b);b.connect(g);g.connect(MS);l.start(t);l.stop(t+2.1);}
 function boing(t){const o=AC.createOscillator();o.frequency.setValueAtTime(320,t);o.frequency.exponentialRampToValueAtTime(110,t+.6);const l=AC.createOscillator();l.frequency.value=12;const lg=AC.createGain();lg.gain.value=40;l.connect(lg);lg.connect(o.frequency);
-  const g=AC.createGain();env(g,t,.12,.02,.6);o.connect(g);g.connect(MS);o.start(t);o.stop(t+.7);l.start(t);l.stop(t+.7);}
+  const g=AC.createGain();env(g,t,.264,.02,.6);o.connect(g);g.connect(MS);o.start(t);o.stop(t+.7);l.start(t);l.stop(t+.7);}
 const BASS={0:82.41,3:82.41,6:98,7:110,10:82.41,12:146.83,13:123.47,14:110},CLAV=[2,5,10,13];
 function playStep(n,ac,ts){
   if(HOUR&&ts>=HOUR.t0&&ts<HOUR.t0+2*BEAT)return;
@@ -567,6 +567,7 @@ requestAnimationFrame(frame);
   'use strict';
   var d = document, g = d.getElementById('gate'), f = d.getElementById('flick'), u = window.UHR || window.VKdbg;
 
+  function nix() {}
   function merke(v) {
     window.CC_FLICK = v;
     try { sessionStorage.setItem('cc-in', v); } catch (e) { /* kein Speicher: gilt dann nur fuer diese Seite */ }
@@ -581,6 +582,7 @@ requestAnimationFrame(frame);
     merke(v);
     window.CC_GATE = false;
     d.documentElement.classList.remove('cc-gate');
+    if (!f) removeEventListener('unload', nix);
     los();
     dispatchEvent(new Event('cc-in'));
     h.tabIndex = -1;
@@ -599,6 +601,10 @@ requestAnimationFrame(frame);
     if (v === null) return;
     if (window.CC_GATE) rein(v); else { window.CC_FLICK = v; los(); }
   });
+  /* Firefox gibt einer Seite aus dem Zurueck-Speicher den sessionStorage von damals mit: Das Schild kaeme noch einmal, und wer das Flackern
+     inzwischen in einer anderen Uhr abgeschaltet hat, bekaeme es zurueck. Mit einem unload-Lauscher hebt Firefox die Seite nicht auf,
+     sondern laedt sie beim Zurueckgehen neu. Noetig ist das nur mit Haekchen oder solange das Schild steht; Chrome macht es von selbst richtig. */
+  if (/ Firefox\//.test(navigator.userAgent) && (f || window.CC_GATE)) addEventListener('unload', nix);
   if (window.CC_GATE) g.focus({ preventScroll: true }); else los();
 })();
 </script>

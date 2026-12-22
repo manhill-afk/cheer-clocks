@@ -628,6 +628,7 @@ requestAnimationFrame(frame);
   'use strict';
   var d = document, g = d.getElementById('gate'), f = d.getElementById('flick'), u = window.UHR || window.VKdbg;
 
+  function nix() {}
   function merke(v) {
     window.CC_FLICK = v;
     try { sessionStorage.setItem('cc-in', v); } catch (e) { /* kein Speicher: gilt dann nur fuer diese Seite */ }
@@ -642,6 +643,7 @@ requestAnimationFrame(frame);
     merke(v);
     window.CC_GATE = false;
     d.documentElement.classList.remove('cc-gate');
+    if (!f) removeEventListener('unload', nix);
     los();
     dispatchEvent(new Event('cc-in'));
     h.tabIndex = -1;
@@ -660,6 +662,10 @@ requestAnimationFrame(frame);
     if (v === null) return;
     if (window.CC_GATE) rein(v); else { window.CC_FLICK = v; los(); }
   });
+  /* Firefox gibt einer Seite aus dem Zurueck-Speicher den sessionStorage von damals mit: Das Schild kaeme noch einmal, und wer das Flackern
+     inzwischen in einer anderen Uhr abgeschaltet hat, bekaeme es zurueck. Mit einem unload-Lauscher hebt Firefox die Seite nicht auf,
+     sondern laedt sie beim Zurueckgehen neu. Noetig ist das nur mit Haekchen oder solange das Schild steht; Chrome macht es von selbst richtig. */
+  if (/ Firefox\//.test(navigator.userAgent) && (f || window.CC_GATE)) addEventListener('unload', nix);
   if (window.CC_GATE) g.focus({ preventScroll: true }); else los();
 })();
 </script>
