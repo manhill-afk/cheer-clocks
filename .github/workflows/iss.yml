@@ -1,0 +1,36 @@
+# Fresh orbital elements of the ISS (iss.csv) for the Zero-G Clock and the real clock, every five days.
+# The visitors' browsers never ask CelesTrak themselves, so nobody's IP address goes there.
+name: ISS orbit
+on:
+  schedule:
+    - cron: '23 4 */5 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: iss-orbit
+jobs:
+  orbit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - name: Fetch
+        run: node .github/bahn-holen.js iss.csv || { sleep 600; node .github/bahn-holen.js iss.csv; }
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGE: https://manhill-afk.github.io/cheer-clocks/iss.csv
+        run: |
+          if git diff --quiet -- iss.csv; then echo 'Nothing new'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -q -m 'Fresh orbital elements of the ISS' -- iss.csv
+          git push -q
+          # A push with this token does not start a Pages build, so ask for one and wait until the page has the new file
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+          for i in $(seq 20); do
+            sleep 30
+            if curl -fsS "$PAGE?$GITHUB_RUN_ID-$i" -o /tmp/live.csv && cmp -s /tmp/live.csv iss.csv; then echo 'Live'; exit 0; fi
+          done
+          echo 'The page still has the old elements'; exit 1

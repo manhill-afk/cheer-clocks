@@ -162,7 +162,7 @@ button:hover{background:var(--ink);color:var(--bg)}
 
 <script>
 {
-window.CC_CLOCK={"js":"device/clock.js?v=2791607d81","wasm":"device/clock.wasm?v=2c222b4cc9","size":4169902};
+window.CC_CLOCK={"js":"device/clock.js?v=6e9260d497","wasm":"device/clock.wasm?v=466b3d22f8","size":3145860};
 /* player.js - laesst das Programm der echten Uhr im Browser laufen: C++ als WebAssembly, die Bruecke steht in firmware/menue-test/glue.cpp.
    build.js setzt es in die Seiten aus public/pages/ ein, dazu als window.CC_CLOCK, wo das Programm liegt und wie gross es ist. */
 const $ = id => document.getElementById(id), W = 480, H = 320;
@@ -256,6 +256,23 @@ function player(o) {
     $('ld').textContent = window.LANG === 'de' ? 'Das hat nicht geklappt. Bitte lade die Seite neu.' : 'That didn’t work. Please reload the page.';
   });
   return P;
+}
+
+/* Bahndaten der ISS (window.CC_BAHN, liegen neben der Seite): das Programm prueft und uebernimmt sie. wo zeigt mit satz(Datum) an, welche gelten */
+async function bahn(M, wo, satz) {
+  if (!window.CC_BAHN) return;
+  try {
+    const r = await fetch(window.CC_BAHN), b = new Uint8Array(await r.arrayBuffer());
+    if (!r.ok || b.length > 2000) return;
+    const p = M._g_bahnText();
+    M.HEAPU8.set(b, p);
+    M.HEAPU8[p + b.length] = 0;
+    const t = M._g_bahn();                           /* Stand der Daten, 0 = nicht zu gebrauchen: dann gilt die eingebaute Bahn */
+    if (!t) return;
+    const zeig = () => { wo.textContent = satz(new Date(t * 1000).toLocaleDateString(window.LANG === 'de' ? 'de-DE' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })); };
+    zeig();
+    new MutationObserver(zeig).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  } catch (e) { console.info('Bahndaten:', e.message); }
 }
 
 const KEY = 'neonuhr1';
