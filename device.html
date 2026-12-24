@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The real clock · Cheer Clock &amp; Co.</title>
 <script>window.CC_BAHN='iss.csv'</script>
-<meta name="description" content="The program of the little desk clock, live in your browser: six clocks and a menu made of light, with its very own llama funk. Swipe down for the menu, swipe sideways to change the clock.">
+<meta name="description" content="The program of the little desk clock, live in your browser: six clocks, a menu made of light with its very own llama funk, and now two games. In EYEBALL you play ball with an eye, in MIA you roll dice and lie.">
 <meta name="theme-color" content="#4b1fa0">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cheer Clock &amp; Co.">
 <meta property="og:title" content="The real clock">
-<meta property="og:description" content="The program of the little desk clock, live in your browser: six clocks and a menu made of light, with its very own llama funk. Swipe down for the menu, swipe sideways to change the clock.">
+<meta property="og:description" content="The program of the little desk clock, live in your browser: six clocks, a menu made of light with its very own llama funk, and now two games. In EYEBALL you play ball with an eye, in MIA you roll dice and lie.">
 <meta property="og:url" content="https://manhill-afk.github.io/cheer-clocks/device.html">
 <meta property="og:image" content="https://manhill-afk.github.io/cheer-clocks/img/device.jpg">
 <meta property="og:image:width" content="800">
@@ -36,7 +36,8 @@ h1{font:400 clamp(32px,5vw,52px)/1.05 Righteous,system-ui,sans-serif;margin-bloc
 .top p{margin-block:0;font-size:17px;color:#e8defc}
 .wrap{overflow-x:auto;margin-top:22px}
 .dev{max-width:1000px;margin:0 auto;background:#0b0d10;border-radius:18px;padding:clamp(8px,2%,20px);box-shadow:0 22px 50px rgba(15,0,50,.55)}
-.scn{position:relative;overflow:hidden;border-radius:3px;background:#000;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.scn{position:relative;overflow:hidden;border-radius:3px;background:#000;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;outline:0}
+.scn:focus-visible:not(.zeiger){box-shadow:0 0 0 3px #ffd23c}
 .scn canvas{display:block;width:100%;height:auto;aspect-ratio:3/2;background:#000}
 .dev.real{width:max-content;max-width:none}.dev.real canvas{width:74mm}
 .ov{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:16px;text-align:center;background:#000;color:#e8defc}
@@ -53,6 +54,7 @@ h1{font:400 clamp(32px,5vw,52px)/1.05 Righteous,system-ui,sans-serif;margin-bloc
 button{font:600 16px Outfit,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
 button:hover{background:var(--ink);color:var(--bg)}
 button:focus-visible{outline:3px solid #e0a020;outline-offset:2px}
+.play{background:#ffd23c;border-color:#ffd23c;color:#14100a}.play:hover{background:#ffe48a;border-color:#ffe48a;color:#14100a}
 #menu{background:#ff4fa3;border-color:#ff4fa3;color:#1b0713}#menu:hover{background:#ff8cc4;border-color:#ff8cc4}
 .tg{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500;cursor:pointer}
 .tg input{width:22px;height:22px;accent-color:#7b4be0;margin:0}
@@ -100,12 +102,12 @@ button:focus-visible{outline:3px solid #e0a020;outline-offset:2px}
 </style>
 </head>
 <body>
-<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gtT" aria-describedby="gtD" tabindex="-1"><div class="gbar"><b>Cheer Clock &amp; Co.</b><div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="de" aria-pressed="false">DE</button></div></div><div class="gin"><svg viewBox="0 0 120 106" aria-hidden="true" fill="none" stroke="#ffb300" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M60 8 114 99H6Z"/><path d="M66 36 49 63h22L56 86" stroke-width="6"/></svg><h2 id="gtT">Warning: flashing lights!</h2><p id="gtD">Some of these clocks flicker and flash fast, just like old arcade machines. That can trigger seizures in people with photosensitive epilepsy. If that could be you, please don’t go in.</p><div><button type="button" id="gtA">Enter</button><button type="button" id="gtB">Enter without flicker</button></div><p class="sm">Even without flicker it still flashes in the shows and mishaps. If you feel unwell, look away and close the page.</p><p class="sm"><a href="./#impressum">Imprint</a> · <a href="./#datenschutz">Privacy policy</a></p></div></div>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gtT" aria-describedby="gtD" tabindex="-1"><div class="gbar"><b>Cheer Clock &amp; Co.</b><div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="de" aria-pressed="false">DE</button></div></div><div class="gin"><svg viewBox="0 0 120 106" aria-hidden="true" fill="none" stroke="#ffb300" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M60 8 114 99H6Z"/><path d="M66 36 49 63h22L56 86" stroke-width="6"/></svg><h2 id="gtT">Warning: flashing lights!</h2><p id="gtD">Some of these clocks flicker and flash fast, just like old arcade machines. That can trigger seizures in people with photosensitive epilepsy. If that could be you, please don’t go in.</p><div><button type="button" id="gtA">Enter</button><button type="button" id="gtB">Enter without flicker</button></div><p class="sm">Even without flicker it still flashes in the shows, mishaps and games. If you feel unwell, look away and close the page.</p><p class="sm"><a href="./#impressum">Imprint</a> · <a href="./#datenschutz">Privacy policy</a></p></div></div>
 <header class="top">
   <nav class="pubnav" aria-label="Clocks"><a href="./">← All clocks</a><a class="nx" href="cheerleader.html">Next: Cheer Clock →</a><div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="de" aria-pressed="false">DE</button></div></nav>
   <h1>The real clock</h1>
-  <p>This is the program of the little desk clock, the same one that runs on the device: six clocks and a menu made of light with a beat of its own. Swipe down in the picture to open it. It’s best with the sound on.</p>
-  <div class="wrap"><div class="dev" id="dev"><div class="scn" id="scn">
+  <p>This is the program of the little desk clock, the same one that runs on the device: six clocks, two games and a menu made of light with a beat of its own. Swipe down in the picture to open it. It’s best with the sound on.</p>
+  <div class="wrap"><div class="dev" id="dev"><div class="scn" id="scn" tabindex="0">
     <canvas id="cv" width="480" height="320" role="img" aria-label="Screen of the clock"></canvas>
     <div class="ov" id="dark"></div>
     <div class="ov" id="nm" hidden></div>
@@ -117,6 +119,10 @@ button:focus-visible{outline:3px solid #e0a020;outline-offset:2px}
 
 <section class="band">
   <div class="ctl">
+    <div class="grp">
+      <button id="play-eyeball" class="play" type="button">Play EYEBALL</button>
+      <button id="play-mia" class="play" type="button">Play MIA</button>
+    </div>
     <div class="grp">
       <button id="menu" type="button">Open the menu</button>
       <button id="prev" type="button">Previous clock</button>
@@ -134,6 +140,10 @@ button:focus-visible{outline:3px solid #e0a020;outline-offset:2px}
   </div>
   <div class="facts">
     <div><b>Swiping</b><p>Swipe down to open the menu, swipe sideways to change the clock. Tap the picture to set off a little mishap, or a puff of air in Zero-G.</p></div>
+    <div><b>2 games</b><p>Both are in the menu under “Arcade”, and the buttons above take you straight there. A game stays open until you leave; after a few minutes without a finger it just goes quiet. Your browser remembers wins and records. You can delete them in the Arcade, below the card of the game.</p></div>
+    <div><b>EYEBALL: play ball with an eye</b><p>Put your finger next to the eye and drag it up and down, your paddle follows. With a mouse, hold the button while you drag; on a computer the mouse wheel and the arrow keys work too. First to five points wins, but only with a lead of two, or at eleven at the latest.</p></div>
+    <div><b>EYEBALL: five opponents</b><p>Easy, medium, hard, then the cheater, who only plays as well as it has to, and last of all the Eagle Eye. One tap on the title page takes you back to 1972. And the little moon up there isn’t just for decoration.</p></div>
+    <div><b>MIA: lying with dice</b><p>Against four opponents, or for two players passing the device back and forth. Only you see your dice. Call something higher than the call before, and if you can’t, lie. If you get caught lying, or shout “Liar!” when it was true, you lose a life. The highest roll of all is 21: Mia.</p></div>
     <div><b>Llama funk</b><p>The menu has its own beat, and everything dances along. If you drag a slider, you turn the filter of the bass as well: muffled on the left, quacking on the right.</p></div>
     <div><b>Menu</b><p>Drag or tap to set volume and brightness. The speaker mutes everything, the note turns off just the music. After 20 seconds without a finger the menu closes by itself.</p></div>
     <div><b>6 clocks</b><p>Cheerleaders, Breakdance, Bowling, Vector, Neon Break and Zero-G already run on the device. The others are to follow one by one.</p></div>
@@ -142,14 +152,14 @@ button:focus-visible{outline:3px solid #e0a020;outline-offset:2px}
     <div><b>Zero-G: how accurate?</b><p>The device fetches fresh orbital elements once a day. As long as its time is exact, that keeps it within about 15 km of the real ISS, two seconds of flight. Every second it is off adds about 8 km. This website gets new ones every five days, so here it can be up to 50 km. Without any new data it would be around 1000 km after a month. <span id="stand">This page uses the elements of 19 December 2026.</span></p></div>
     <div><b>Zero-G: hands on</b><p>The ball of water sticks to your finger, so you can drag and throw it. Rest your finger next to it until a ring opens, then drag: now you are painting with light. The menu always works: start in the top quarter and swipe down.</p></div>
     <div><b>Picture tube</b><p>Between the painted clocks and the ones made of light, the screen goes off and on again like an old TV set. The picture wobbles until the voltage is steady.</p></div>
-    <div><b>All by itself</b><p>If you like, the clock changes every 1, 5, 15 or 60 minutes, or once a day shortly after midnight, always in the middle of a minute. Nothing changes around the full hour, so the show can run undisturbed.</p></div>
+    <div><b>All by itself</b><p>If you like, the clock changes every 1, 5, 15 or 60 minutes, or once a day shortly after midnight, always in the middle of a minute. Nothing changes around the full hour, so the show can run undisturbed, or while a game is open.</p></div>
   </div>
-  <p class="note">The real program is running here, compiled for the browser. On the device an ESP32-S3 draws the picture, 28 to 59 times a second when things are calm, depending on the clock, and about 34 times for the menu. Here your computer or phone does that. The Wi-Fi can only be set up on the device. The vector clock shows 704 real stars, Zero-G 913. They are in the right places, but more colourful and more alike in brightness than in reality, and the moon is five to seven times too big. Stars: excerpt from the <a href="https://codeberg.org/astronexus/hyg">HYG database v4.4</a> by David Nash, licence <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Coastlines: <a href="https://www.naturalearthdata.com/">Natural Earth</a>. Orbital elements of the ISS: <a href="https://celestrak.org/">CelesTrak</a>.</p>
+  <p class="note">The real program is running here, compiled for the browser. On the device an ESP32-S3 draws the picture, 28 to 59 times a second when things are calm, depending on the clock, about 34 times for the menu and mostly 31 to 41 times in the games. Here your computer or phone does that. The Wi-Fi can only be set up on the device. The vector clock shows 704 real stars, Zero-G 913. They are in the right places, but more colourful and more alike in brightness than in reality, and the moon is five to seven times too big. Stars: excerpt from the <a href="https://codeberg.org/astronexus/hyg">HYG database v4.4</a> by David Nash, licence <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Coastlines: <a href="https://www.naturalearthdata.com/">Natural Earth</a>. Orbital elements of the ISS: <a href="https://celestrak.org/">CelesTrak</a>.</p>
 </section>
 
 <script>
 {
-window.CC_CLOCK={"js":"device/clock.js?v=6e9260d497","wasm":"device/clock.wasm?v=466b3d22f8","size":3145860};
+window.CC_CLOCK={"js":"device/clock.js?v=7e2f512d62","wasm":"device/clock.wasm?v=739e724b4f","size":3991221};
 /* player.js - laesst das Programm der echten Uhr im Browser laufen: C++ als WebAssembly, die Bruecke steht in firmware/menue-test/glue.cpp.
    build.js setzt es in die Seiten aus public/pages/ ein, dazu als window.CC_CLOCK, wo das Programm liegt und wie gross es ist. */
 const $ = id => document.getElementById(id), W = 480, H = 320;
@@ -157,7 +167,7 @@ const cv = $('cv'), cx = cv.getContext('2d'), img = new ImageData(W, H);
 
 /* o: blatt   Nummer der Uhr im Geraet, -1 = das ganze Geraet
       opt     Einstellungen der Seite, hier zaehlt opt.snd (Ton)
-      start   nach dem ersten Bild, bild(M, t) vor jedem weiteren */
+      start   nach dem ersten Bild, bild(M, t) vor jedem weiteren. Gibt start etwas zurueck, steht der Name der ersten Uhr nicht da */
 function player(o) {
   const P = window.CC_PLAYER = { M: null, an: false, ton };          /* global nur fuer shots.js und zum Testen */
   let AC = null, last = 0, titel = 0, titelBis = 0, licht = -1;
@@ -208,7 +218,7 @@ function player(o) {
     const M = P.M;
     M._g_flackern($('flick').checked ? 1 : 0);
     M._g_anfang(window.LANG === 'de' ? 1 : 0, o.opt.snd ? 1 : 0, o.blatt);
-    if (o.start) o.start(M);
+    if (o.start && o.start(M) === 'ohne Namen') titel = M._g_titel();
     P.an = true;
     last = performance.now();
     $('load').hidden = true;
@@ -262,13 +272,38 @@ async function bahn(M, wo, satz) {
   } catch (e) { console.info('Bahndaten:', e.message); }
 }
 
-const KEY = 'geraet1';
+const KEY = 'geraet1', SPIEL = 3;                    /* Geraet::SPIEL */
+const SPIELE = ['mia', 'eyeball'];                   /* Zeilen in SPIELE (core/geraet.cpp), build.js prueft sie. device.html#eyeball faengt gleich mit dem Spiel an. Kein Element darf so heissen, sonst rollt der Browser dorthin */
 const opt = Object.assign({ snd: false, real: false }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })());
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(opt)); } catch (e) { /* privates Fenster: gilt dann nur fuer diese Seite */ } };
+/* Siege, Rekorde und was die Gegner gelernt haben, liegen im Browser. Geschrieben wird nur, was sich hier geaendert hat: nebenan kann das andere Spiel offen sein */
+const stand = [], ort = i => 'cc-' + SPIELE[i] + '1', inhalt = (M, i) => { const p = M._g_merk(i); return JSON.stringify(Array.from(M.HEAPU8.subarray(p, p + M._g_merkLang(i)))); };
+let merkN = 0, taste = 0, vorhin = 0;
+function erinnern(M) {
+  SPIELE.forEach((s, i) => {
+    try { const a = JSON.parse(localStorage.getItem(ort(i))); if (Array.isArray(a) && a.length === M._g_merkLang(i)) M.HEAPU8.set(a, M._g_merk(i)); } catch (e) { /* dann faengt es vorn an */ }
+    stand[i] = inhalt(M, i);
+  });
+}
+function merken(M) {
+  SPIELE.forEach((s, i) => { const a = inhalt(M, i); if (a !== stand[i]) try { localStorage.setItem(ort(i), a); stand[i] = a; } catch (e) { /* privates Fenster: gilt dann nur fuer diese Seite */ } });
+}
+const s = $('scn'), zeige = wie => s.scrollIntoView({ block: s.offsetHeight < innerHeight ? 'nearest' : 'start', behavior: wie });   /* der ganze Bildschirm soll zu sehen sein */
 const P = player({
   blatt: -1, opt,
-  start: M => bahn(M, $('stand'), d => window.LANG === 'de' ? 'Diese Seite rechnet mit den Daten vom ' + d + '.' : 'This page uses the elements of ' + d + '.'),
-  bild: M => {
+  start: M => {
+    erinnern(M);
+    bahn(M, $('stand'), d => window.LANG === 'de' ? 'Diese Seite rechnet mit den Daten vom ' + d + '.' : 'This page uses the elements of ' + d + '.');
+    const nr = SPIELE.indexOf(location.hash.slice(1));
+    if (nr < 0) return;
+    M._g_spiel(nr);                                  /* von der Startseite gleich ins Spiel */
+    zeige('auto');
+    return 'ohne Namen';
+  },
+  bild: (M, t) => {
+    if (taste) M._g_regler(0, 0, taste * 2.4 * Math.min((t - vorhin) / 1000, .1));   /* gehaltene Pfeiltaste: der Schlaeger wandert weiter */
+    vorhin = t;
+    if (M._g_merkN() !== merkN) { merkN = M._g_merkN(); merken(M); }
     $('wifi').hidden = !M._g_seite();
     const l = !!M._g_laut();                         /* im Menue der Uhr laesst sich der Ton auch schalten */
     if (l !== opt.snd) { opt.snd = $('snd').checked = l; save(); P.ton(); }
@@ -285,13 +320,13 @@ for (const k of ['snd', 'real']) {
 }
 $('dev').classList.toggle('real', !!opt.real);
 const knopf = (id, f) => $(id).addEventListener('click', () => { if (P.an) f(P.M); });
+SPIELE.forEach((n, i) => knopf('play-' + n, M => { if (M._g_seite()) M._g_weiter(); M._g_spiel(i); zeige('smooth'); }));
 knopf('menu', M => M._g_menue());
 knopf('prev', M => M._g_wechsel(-1));
 knopf('next', M => M._g_wechsel(1));
 knopf('plus', M => M._g_minute());
 knopf('hour', M => M._g_stunde());
 knopf('back', M => M._g_weiter());
-const s = $('scn');
 function finger(art, e) {
   if (!P.an) return;
   const r = cv.getBoundingClientRect();
@@ -300,15 +335,32 @@ function finger(art, e) {
 s.addEventListener('pointerdown', e => {
   if (e.target.id === 'back') return;
   e.preventDefault();
+  s.classList.add('zeiger');                         /* Rahmen nur fuer Leute, die mit der Tabtaste herkommen */
+  s.focus({ preventScroll: true });
   try { s.setPointerCapture(e.pointerId); } catch (x) { /* geht auch ohne */ }
   finger(0, e);
 });
 s.addEventListener('pointermove', e => finger(1, e));
 for (const n of ['pointerup', 'pointercancel']) s.addEventListener(n, e => finger(2, e));
+/* Mausrad und Pfeiltasten lenken in EYEBALL, sobald man einmal ins Bild getippt hat. Sonst rollt die Seite wie immer */
+const lenkt = () => P.an && document.activeElement === s && P.M._g_modus() === SPIEL;
+s.addEventListener('wheel', e => {
+  if (!lenkt()) return;
+  e.preventDefault();
+  P.M._g_regler(0, 0, -Math.max(-1, Math.min(1, e.deltaY / (e.deltaMode ? 3 : 100))) * .2);
+}, { passive: false });
+s.addEventListener('keydown', e => {
+  const d = e.key === 'ArrowUp' ? 1 : e.key === 'ArrowDown' ? -1 : 0;
+  if (!d || !lenkt()) return;
+  e.preventDefault();
+  if (!e.repeat) { taste = d; P.M._g_regler(0, 0, d * .16); }
+});
+s.addEventListener('keyup', e => { if (e.key === 'ArrowUp' && taste > 0 || e.key === 'ArrowDown' && taste < 0) taste = 0; });
+s.addEventListener('blur', () => { taste = 0; s.classList.remove('zeiger'); });
 }
 </script>
 <footer class="pubfoot"><p><a href="./">All eighteen clocks</a> · <a href="neonbreak.html">← Neon Break Clock</a> · <a href="cheerleader.html">Cheer Clock →</a> · <a href="./#impressum">Imprint</a> · <a href="./#datenschutz">Privacy policy</a></p></footer>
-<script>window.CC_DE={"The real clock · Cheer Clock & Co.":"Die echte Uhr · Cheer Clock & Co.","Warning: flashing lights!":"Achtung, Blitzlicht!","Some of these clocks flicker and flash fast, just like old arcade machines. That can trigger seizures in people with photosensitive epilepsy. If that could be you, please don’t go in.":"Einige dieser Uhren flackern und blitzen schnell, genau wie alte Spielautomaten. Das kann bei Menschen mit lichtempfindlicher Epilepsie Anfälle auslösen. Wenn dich das betreffen könnte, geh bitte nicht hinein.","Enter":"Reingehen","Enter without flicker":"Ohne Flackern reingehen","Even without flicker it still flashes in the shows and mishaps. If you feel unwell, look away and close the page.":"Auch ohne Flackern blitzt es in den Shows und Zwischenfällen. Wird dir unwohl, schau weg und schließ die Seite.","Imprint":"Impressum","Privacy policy":"Datenschutz","Clocks":"Uhren","← All clocks":"← Alle Uhren","Next: Cheer Clock →":"Nächste: Cheer Clock →","The real clock":"Die echte Uhr","This is the program of the little desk clock, the same one that runs on the device: six clocks and a menu made of light with a beat of its own. Swipe down in the picture to open it. It’s best with the sound on.":"Das ist das Programm der kleinen Tischuhr, dasselbe wie auf dem Gerät: sechs Uhren und ein Menü aus Licht mit eigenem Beat. Wisch im Bild nach unten, dann geht es auf. Am schönsten ist es mit Ton.","Screen of the clock":"Bildschirm der Uhr","On the device, a QR code for setting up the Wi-Fi shows up here.":"Am Gerät steht hier ein QR-Code zum Einrichten des WLANs.","Back to the clock":"Zurück zur Uhr","Loading the clock …":"Die Uhr wird geladen …","JC3248W535 · 3.5″ IPS · 480 × 320 pixels":"JC3248W535 · 3,5″ IPS · 480 × 320 Pixel","Open the menu":"Menü öffnen","Previous clock":"Uhr davor","Next clock":"Uhr danach","+1 minute":"+1 Minute","Show the hour change":"Stundenwechsel zeigen","Sound":"Ton","Flicker (caution: epilepsy)":"Flackern (Vorsicht bei Epilepsie)","Actual size (approx.)":"Echtgröße (ca.)","Swiping":"Wischen","Swipe down to open the menu, swipe sideways to change the clock. Tap the picture to set off a little mishap, or a puff of air in Zero-G.":"Nach unten wischen öffnet das Menü, seitlich wischen wechselt die Uhr. Ein Tipp ins Bild löst einen kleinen Zwischenfall aus, in Zero-G einen Luftstoß.","Llama funk":"Lama-Funk","The menu has its own beat, and everything dances along. If you drag a slider, you turn the filter of the bass as well: muffled on the left, quacking on the right.":"Das Menü hat seinen eigenen Beat, und alles tanzt mit. Wer an einem Regler zieht, dreht dabei am Filter des Basses: links dumpf, rechts quakt er.","Menu":"Menü","Drag or tap to set volume and brightness. The speaker mutes everything, the note turns off just the music. After 20 seconds without a finger the menu closes by itself.":"Lautstärke und Helligkeit lassen sich ziehen oder antippen. Der Lautsprecher schaltet stumm, die Note schaltet nur die Musik aus. Nach 20 Sekunden ohne Finger geht das Menü von selbst zu.","6 clocks":"6 Uhren","Cheerleaders, Breakdance, Bowling, Vector, Neon Break and Zero-G already run on the device. The others are to follow one by one.":"Cheerleader, Breakdance, Kegelbahn, Vektor, Neon-Break und Zero-G (im Menü „Schwerelos“) laufen schon auf dem Gerät. Die anderen sollen nach und nach dazukommen.","Vector: look all around":"Vektor: rundum schauen","Swipe left or right at the very bottom, by the number of degrees, and the view turns to the north, east, south or west, taking the sky and the landscape with it. You can also tap the little arrows. The device remembers the direction.":"Ganz unten bei der Gradzahl nach links oder rechts wischen, dann dreht sich der Blick nach Norden, Osten, Süden oder Westen, Himmel und Landschaft ziehen mit. Die kleinen Pfeile lassen sich auch antippen. Das Gerät merkt sich die Richtung.","Zero-G: a real flight":"Zero-G: echter Flug","Outside the window you see what the ISS is flying over right now, looking ahead. The clock works it out from real orbital elements and the time: coastlines, day and night, city lights and the starry sky. One trip around the Earth takes 93 minutes.":"Vor dem Fenster zieht vorbei, was die ISS gerade überfliegt, mit Blick nach vorn. Die Uhr rechnet es aus echten Bahndaten und der Uhrzeit aus: Küsten, Tag und Nacht, die Lichter der Städte und den Sternenhimmel. Eine Runde um die Erde dauert 93 Minuten.","Zero-G: how accurate?":"Zero-G: Wie genau?","The device fetches fresh orbital elements once a day. As long as its time is exact, that keeps it within about 15 km of the real ISS, two seconds of flight. Every second it is off adds about 8 km. This website gets new ones every five days, so here it can be up to 50 km. Without any new data it would be around 1000 km after a month.":"Das Gerät holt sich einmal am Tag frische Bahndaten. Geht seine Uhrzeit genau, liegt es damit höchstens etwa 15 km neben der echten ISS, das sind zwei Sekunden Flug. Jede Sekunde, die es falsch geht, macht noch einmal rund 8 km aus. Diese Webseite bekommt alle fünf Tage neue, hier können es bis zu 50 km sein. Ganz ohne neue Daten wären es nach einem Monat rund 1000 km.","This page uses the elements of 19 December 2026.":"Diese Seite rechnet mit den Daten vom 19. Dezember 2026.","Zero-G: hands on":"Zero-G anfassen","The ball of water sticks to your finger, so you can drag and throw it. Rest your finger next to it until a ring opens, then drag: now you are painting with light. The menu always works: start in the top quarter and swipe down.":"Die Wasserkugel klebt am Finger, man kann sie ziehen und werfen. Daneben den Finger liegen lassen, bis ein Ring aufgeht, und dann ziehen: Er malt mit Licht. Ins Menü geht es immer: im oberen Viertel ansetzen und nach unten wischen.","Picture tube":"Bildröhre","Between the painted clocks and the ones made of light, the screen goes off and on again like an old TV set. The picture wobbles until the voltage is steady.":"Zwischen den gemalten Uhren und denen aus Licht geht der Bildschirm aus und wieder an wie ein alter Fernseher. Das Bild wabert, bis die Spannung steht.","All by itself":"Von selbst","If you like, the clock changes every 1, 5, 15 or 60 minutes, or once a day shortly after midnight, always in the middle of a minute. Nothing changes around the full hour, so the show can run undisturbed.":"Auf Wunsch wechselt die Uhr alle 1, 5, 15 oder 60 Minuten oder einmal am Tag kurz nach Mitternacht, immer mitten in der Minute. Rund um die volle Stunde wechselt nichts, damit die Show in Ruhe durchläuft.","The real program is running here, compiled for the browser. On the device an ESP32-S3 draws the picture, 28 to 59 times a second when things are calm, depending on the clock, and about 34 times for the menu. Here your computer or phone does that. The Wi-Fi can only be set up on the device. The vector clock shows 704 real stars, Zero-G 913. They are in the right places, but more colourful and more alike in brightness than in reality, and the moon is five to seven times too big. Stars: excerpt from the":"Hier läuft das echte Programm, übersetzt für den Browser. Auf dem Gerät malt ein ESP32-S3 das Bild, in Ruhe je nach Uhr 28- bis 59-mal pro Sekunde, das Menü etwa 34-mal. Hier macht das dein Rechner oder dein Handy. Das WLAN lässt sich nur am Gerät einrichten. Die Vektor-Uhr zeigt 704 echte Sterne, Zero-G 913. Sie stehen richtig, sind aber bunter und gleichmäßiger hell als in Wirklichkeit, und der Mond ist fünf- bis siebenmal zu groß. Sterne: Auszug aus der","HYG database v4.4":"HYG-Datenbank v4.4","by David Nash, licence":"von David Nash, Lizenz",". Coastlines:":". Küsten:",". Orbital elements of the ISS:":". Bahndaten der ISS:","All eighteen clocks":"Alle achtzehn Uhren"};</script>
+<script>window.CC_DE={"The real clock · Cheer Clock & Co.":"Die echte Uhr · Cheer Clock & Co.","Warning: flashing lights!":"Achtung, Blitzlicht!","Some of these clocks flicker and flash fast, just like old arcade machines. That can trigger seizures in people with photosensitive epilepsy. If that could be you, please don’t go in.":"Einige dieser Uhren flackern und blitzen schnell, genau wie alte Spielautomaten. Das kann bei Menschen mit lichtempfindlicher Epilepsie Anfälle auslösen. Wenn dich das betreffen könnte, geh bitte nicht hinein.","Enter":"Reingehen","Enter without flicker":"Ohne Flackern reingehen","Even without flicker it still flashes in the shows, mishaps and games. If you feel unwell, look away and close the page.":"Auch ohne Flackern blitzt es in den Shows, Zwischenfällen und Spielen. Wird dir unwohl, schau weg und schließ die Seite.","Imprint":"Impressum","Privacy policy":"Datenschutz","Clocks":"Uhren","← All clocks":"← Alle Uhren","Next: Cheer Clock →":"Nächste: Cheer Clock →","The real clock":"Die echte Uhr","This is the program of the little desk clock, the same one that runs on the device: six clocks, two games and a menu made of light with a beat of its own. Swipe down in the picture to open it. It’s best with the sound on.":"Das ist das Programm der kleinen Tischuhr, dasselbe wie auf dem Gerät: sechs Uhren, zwei Spiele und ein Menü aus Licht mit eigenem Beat. Wisch im Bild nach unten, dann geht es auf. Am schönsten ist es mit Ton.","Screen of the clock":"Bildschirm der Uhr","On the device, a QR code for setting up the Wi-Fi shows up here.":"Am Gerät steht hier ein QR-Code zum Einrichten des WLANs.","Back to the clock":"Zurück zur Uhr","Loading the clock …":"Die Uhr wird geladen …","JC3248W535 · 3.5″ IPS · 480 × 320 pixels":"JC3248W535 · 3,5″ IPS · 480 × 320 Pixel","Play EYEBALL":"EYEBALL spielen","Play MIA":"MIA spielen","Open the menu":"Menü öffnen","Previous clock":"Uhr davor","Next clock":"Uhr danach","+1 minute":"+1 Minute","Show the hour change":"Stundenwechsel zeigen","Sound":"Ton","Flicker (caution: epilepsy)":"Flackern (Vorsicht bei Epilepsie)","Actual size (approx.)":"Echtgröße (ca.)","Swiping":"Wischen","Swipe down to open the menu, swipe sideways to change the clock. Tap the picture to set off a little mishap, or a puff of air in Zero-G.":"Nach unten wischen öffnet das Menü, seitlich wischen wechselt die Uhr. Ein Tipp ins Bild löst einen kleinen Zwischenfall aus, in Zero-G einen Luftstoß.","2 games":"2 Spiele","Both are in the menu under “Arcade”, and the buttons above take you straight there. A game stays open until you leave; after a few minutes without a finger it just goes quiet. Your browser remembers wins and records. You can delete them in the Arcade, below the card of the game.":"Beide stehen im Menü unter „Arcade“, die Knöpfe oben führen direkt hin. Ein Spiel bleibt offen, bis du gehst, nach ein paar Minuten ohne Finger wird es nur still. Siege und Rekorde merkt sich dein Browser. Löschen kannst du sie in der Arcade, unter der Karte des Spiels.","EYEBALL: play ball with an eye":"EYEBALL: Ballspiel mit einem Auge","Put your finger next to the eye and drag it up and down, your paddle follows. With a mouse, hold the button while you drag; on a computer the mouse wheel and the arrow keys work too. First to five points wins, but only with a lead of two, or at eleven at the latest.":"Leg den Finger neben das Auge und zieh ihn hoch und runter, dein Schläger folgt ihm. Mit der Maus hältst du dabei die Taste gedrückt, am Computer gehen auch Mausrad und Pfeiltasten. Wer zuerst fünf Punkte hat, gewinnt, aber nur mit zwei Punkten Vorsprung, spätestens bei elf.","EYEBALL: five opponents":"EYEBALL: fünf Gegner","Easy, medium, hard, then the cheater, who only plays as well as it has to, and last of all the Eagle Eye. One tap on the title page takes you back to 1972. And the little moon up there isn’t just for decoration.":"Leicht, Mittel, Schwer, dann der Schummler, der nur so gut spielt, wie er muss, und ganz zuletzt das Adlerauge. Ein Tipp auf der Titelseite führt zurück ins Jahr 1972. Und der kleine Mond dort hängt nicht nur zur Zierde da.","MIA: lying with dice":"MIA: Würfeln und Lügen","Against four opponents, or for two players passing the device back and forth. Only you see your dice. Call something higher than the call before, and if you can’t, lie. If you get caught lying, or shout “Liar!” when it was true, you lose a life. The highest roll of all is 21: Mia.":"Gegen vier Gegnerinnen oder zu zweit, dann wandert das Gerät hin und her. Nur du siehst deine Würfel. Sag etwas an, das höher ist als die Ansage davor, und wenn das nicht geht, lüg. Wer beim Lügen erwischt wird oder zu Unrecht „Lügner!“ ruft, verliert ein Leben. Ganz oben steht die 21: Mia.","Llama funk":"Lama-Funk","The menu has its own beat, and everything dances along. If you drag a slider, you turn the filter of the bass as well: muffled on the left, quacking on the right.":"Das Menü hat seinen eigenen Beat, und alles tanzt mit. Wer an einem Regler zieht, dreht dabei am Filter des Basses: links dumpf, rechts quakt er.","Menu":"Menü","Drag or tap to set volume and brightness. The speaker mutes everything, the note turns off just the music. After 20 seconds without a finger the menu closes by itself.":"Lautstärke und Helligkeit lassen sich ziehen oder antippen. Der Lautsprecher schaltet stumm, die Note schaltet nur die Musik aus. Nach 20 Sekunden ohne Finger geht das Menü von selbst zu.","6 clocks":"6 Uhren","Cheerleaders, Breakdance, Bowling, Vector, Neon Break and Zero-G already run on the device. The others are to follow one by one.":"Cheerleader, Breakdance, Kegelbahn, Vektor, Neon-Break und Zero-G (im Menü „Schwerelos“) laufen schon auf dem Gerät. Die anderen sollen nach und nach dazukommen.","Vector: look all around":"Vektor: rundum schauen","Swipe left or right at the very bottom, by the number of degrees, and the view turns to the north, east, south or west, taking the sky and the landscape with it. You can also tap the little arrows. The device remembers the direction.":"Ganz unten bei der Gradzahl nach links oder rechts wischen, dann dreht sich der Blick nach Norden, Osten, Süden oder Westen, Himmel und Landschaft ziehen mit. Die kleinen Pfeile lassen sich auch antippen. Das Gerät merkt sich die Richtung.","Zero-G: a real flight":"Zero-G: echter Flug","Outside the window you see what the ISS is flying over right now, looking ahead. The clock works it out from real orbital elements and the time: coastlines, day and night, city lights and the starry sky. One trip around the Earth takes 93 minutes.":"Vor dem Fenster zieht vorbei, was die ISS gerade überfliegt, mit Blick nach vorn. Die Uhr rechnet es aus echten Bahndaten und der Uhrzeit aus: Küsten, Tag und Nacht, die Lichter der Städte und den Sternenhimmel. Eine Runde um die Erde dauert 93 Minuten.","Zero-G: how accurate?":"Zero-G: Wie genau?","The device fetches fresh orbital elements once a day. As long as its time is exact, that keeps it within about 15 km of the real ISS, two seconds of flight. Every second it is off adds about 8 km. This website gets new ones every five days, so here it can be up to 50 km. Without any new data it would be around 1000 km after a month.":"Das Gerät holt sich einmal am Tag frische Bahndaten. Geht seine Uhrzeit genau, liegt es damit höchstens etwa 15 km neben der echten ISS, das sind zwei Sekunden Flug. Jede Sekunde, die es falsch geht, macht noch einmal rund 8 km aus. Diese Webseite bekommt alle fünf Tage neue, hier können es bis zu 50 km sein. Ganz ohne neue Daten wären es nach einem Monat rund 1000 km.","This page uses the elements of 19 December 2026.":"Diese Seite rechnet mit den Daten vom 19. Dezember 2026.","Zero-G: hands on":"Zero-G anfassen","The ball of water sticks to your finger, so you can drag and throw it. Rest your finger next to it until a ring opens, then drag: now you are painting with light. The menu always works: start in the top quarter and swipe down.":"Die Wasserkugel klebt am Finger, man kann sie ziehen und werfen. Daneben den Finger liegen lassen, bis ein Ring aufgeht, und dann ziehen: Er malt mit Licht. Ins Menü geht es immer: im oberen Viertel ansetzen und nach unten wischen.","Picture tube":"Bildröhre","Between the painted clocks and the ones made of light, the screen goes off and on again like an old TV set. The picture wobbles until the voltage is steady.":"Zwischen den gemalten Uhren und denen aus Licht geht der Bildschirm aus und wieder an wie ein alter Fernseher. Das Bild wabert, bis die Spannung steht.","All by itself":"Von selbst","If you like, the clock changes every 1, 5, 15 or 60 minutes, or once a day shortly after midnight, always in the middle of a minute. Nothing changes around the full hour, so the show can run undisturbed, or while a game is open.":"Auf Wunsch wechselt die Uhr alle 1, 5, 15 oder 60 Minuten oder einmal am Tag kurz nach Mitternacht, immer mitten in der Minute. Rund um die volle Stunde wechselt nichts, damit die Show in Ruhe durchläuft, und während eines Spiels auch nicht.","The real program is running here, compiled for the browser. On the device an ESP32-S3 draws the picture, 28 to 59 times a second when things are calm, depending on the clock, about 34 times for the menu and mostly 31 to 41 times in the games. Here your computer or phone does that. The Wi-Fi can only be set up on the device. The vector clock shows 704 real stars, Zero-G 913. They are in the right places, but more colourful and more alike in brightness than in reality, and the moon is five to seven times too big. Stars: excerpt from the":"Hier läuft das echte Programm, übersetzt für den Browser. Auf dem Gerät malt ein ESP32-S3 das Bild, in Ruhe je nach Uhr 28- bis 59-mal pro Sekunde, das Menü etwa 34-mal, die Spiele meist 31- bis 41-mal. Hier macht das dein Rechner oder dein Handy. Das WLAN lässt sich nur am Gerät einrichten. Die Vektor-Uhr zeigt 704 echte Sterne, Zero-G 913. Sie stehen richtig, sind aber bunter und gleichmäßiger hell als in Wirklichkeit, und der Mond ist fünf- bis siebenmal zu groß. Sterne: Auszug aus der","HYG database v4.4":"HYG-Datenbank v4.4","by David Nash, licence":"von David Nash, Lizenz",". Coastlines:":". Küsten:",". Orbital elements of the ISS:":". Bahndaten der ISS:","All eighteen clocks":"Alle achtzehn Uhren"};</script>
 <script>
 /* i18n.js - Sprachknopf EN/DE der oeffentlichen Galerie, von build.js in jede Seite eingebettet (am Ende von <body>).
    Das HTML ist englisch (Standard). window.CC_DE haelt fuer genau diese Seite: englischer Text -> deutscher Text.

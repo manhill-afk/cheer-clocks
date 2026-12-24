@@ -4,9 +4,11 @@ Eighteen animated digital clocks. In almost all of them every digit is made of f
 
 **Try them:** https://manhill-afk.github.io/cheer-clocks/
 
-**The real clock:** https://manhill-afk.github.io/cheer-clocks/device.html runs the program of the actual device in your browser, with six clocks and a menu made of light.
+**The real clock:** https://manhill-afk.github.io/cheer-clocks/device.html runs the program of the actual device in your browser, with six clocks, two games and a menu made of light.
 
-**Warning:** some of these clocks flicker and flash fast, just like old arcade machines. A sign at the entrance says so, and you can also go in without flicker. If you have photosensitive epilepsy, please don’t go in.
+**The games:** in [EYEBALL](https://manhill-afk.github.io/cheer-clocks/device.html#eyeball) you play ball with an eye that sees everything, in [MIA](https://manhill-afk.github.io/cheer-clocks/device.html#mia) you roll dice and lie, against the computer or as two players sharing one device.
+
+**Warning:** the games and some of these clocks flicker and flash fast, just like old arcade machines. A sign at the entrance says so, and you can also go in without flicker. If you have photosensitive epilepsy, please don’t go in.
 
 The pages run right in your browser, on your phone too. Turn on the sound on any page with the “Sound” checkbox. The pages are in English; the EN/DE button switches to German.
 
@@ -31,9 +33,9 @@ The pages run right in your browser, on your phone too. Turn on the sound on any
 | 17 | [Waterworks Clock](https://manhill-afk.github.io/cheer-clocks/waterworks.html) | Four pumps push water into glass tubes: what stands in them is the time, the rest sloshes around in the basin with a rubber duck. On the hour the whole clock gets cranked around, fountains dance to the music, or the basin boils. |
 | 18 | [Neon Break Clock](https://manhill-afk.github.io/cheer-clocks/neonbreak.html) | The Breakdance Clock in neon light: glowing stick figures dance the digits to an electro beat of their own, with a llama on the decks and two sheep in the crowd. On the hour everyone freezes in the strobe light and then jumps off. |
 
-The faces are made for a small desk clock: an ESP32-S3 board with a 3.5″ display (480 × 320 pixels) and a speaker. Six clocks and the menu already run on it, and the others are to follow one by one.
+The faces are made for a small desk clock: an ESP32-S3 board with a 3.5″ display (480 × 320 pixels) and a speaker. Six clocks, two games and the menu already run on it, and the other clocks are to follow one by one.
 
-**Deutsch:** Achtzehn animierte Digitaluhren, bei fast allen besteht jede Ziffer aus Figuren. Dazu läuft unter „The real clock“ das Programm der echten Uhr. Die Seiten laufen direkt im Browser, auch auf dem Handy. Achtung, einige Uhren blitzen und flackern schnell. Der Knopf EN/DE oben auf jeder Seite schaltet auf Deutsch um.
+**Deutsch:** Achtzehn animierte Digitaluhren, bei fast allen besteht jede Ziffer aus Figuren. Dazu läuft unter „The real clock“ das Programm der echten Uhr, mit den Spielen EYEBALL und MIA. Die Seiten laufen direkt im Browser, auch auf dem Handy. Achtung, einige Uhren blitzen und flackern schnell. Der Knopf EN/DE oben auf jeder Seite schaltet auf Deutsch um.
 
 Star data in the Vector Clock, the Zero-G Clock and the real clock: excerpt from the [HYG database v4.4](https://codeberg.org/astronexus/hyg) by David Nash, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Coastlines in the Zero-G Clock and the real clock: [Natural Earth](https://www.naturalearthdata.com/), public domain. Orbital elements of the ISS (`iss.csv`): [CelesTrak](https://celestrak.org/), renewed every five days by a [scheduled run](.github/workflows/iss.yml).
 
