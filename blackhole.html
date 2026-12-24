@@ -142,9 +142,11 @@ button:hover{background:var(--ink);color:var(--bg)}
 // ZEIT-ANFANG: nur Rechnung, kein Bild. Wird auch in Node geprueft
 const RS = 34, WEIT = 88, FERN = RS + WEIT;
 const RAND = .003;                                       // naeher kommt die Uhr dem Loch nie. Dort dauert eine Sekunde anderthalb Minuten
+const SANFT = 3;                                         // auf den letzten drei fehlenden Sekunden bremst sie, bis sie wieder normal laeuft
 const wuerfel = n => { const x = Math.sin(n * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };
-// u Abstand vom Rand des Lochs, rate Tempo der Zeit, lag so viele Sekunden fehlen, still 0..1 fast Stillstand, th Winkel, n der wievielte Fall
-const neueZeit = () => ({ lag: 0, u: WEIT, d: FERN, th: Math.PI / 2, rate: 1, still: 0, eilt: 0, holt: false, phase: 'frei', uhr: 0, ab: 0, bis: 15, n: 0, hand: false, uAb: WEIT, thAb: 0, thBis: 0 });
+// u Abstand vom Rand des Lochs, rate Tempo der Zeit, lag so viele Sekunden fehlen, still 0..1 fast Stillstand, th Winkel, n der wievielte Fall,
+// schub 1 beim Aufholen, auf den letzten Sekunden sanft bis 0
+const neueZeit = () => ({ lag: 0, u: WEIT, d: FERN, th: Math.PI / 2, rate: 1, still: 0, eilt: 0, schub: 0, holt: false, phase: 'frei', uhr: 0, ab: 0, bis: 15, n: 0, hand: false, uAb: WEIT, thAb: 0, thBis: 0 });
 // Auf Druck geht es in einer Runde hinein und in einer Runde heraus. Beides endet unten in der Mitte, da liest man sie gut
 const HALB = Math.PI / 2;
 const runde = z => { z.uAb = z.u; z.thAb = z.th; z.thBis = HALB + Math.ceil((z.th + HALB) / (4 * HALB) - 1e-6) * 4 * HALB; };
@@ -173,9 +175,10 @@ function schritt(z, dt, darf = true) {
 
   const draussen = z.phase !== 'faellt' && z.u > 40;
   z.holt = draussen && z.lag > 0;
+  z.schub = z.holt ? Math.min(1, Math.sqrt(z.lag / SANFT)) : 0;     // mit der Wurzel wird sie gleichmaessig langsamer und kommt trotzdem an
   z.eilt += ((z.holt ? 1 : 0) - z.eilt) * (1 - Math.exp(-dt * 1.2));
   if (z.holt) {                                          // aufholen: je mehr fehlt, desto schneller
-    const neu = Math.max(0, z.lag - dt * z.eilt * (1 + z.lag / 8));
+    const neu = Math.max(0, z.lag - dt * z.eilt * (1 + z.lag / 8) * z.schub);
     z.rate = 1 + (z.lag - neu) / Math.max(dt, 1e-6);
     z.lag = neu;
   } else if (draussen) {
@@ -303,6 +306,7 @@ function male(t, dt) {
   const h = rund(t, 3600), sm = rund(t, 60), frisst = schau && h < VOLL, tunnel = schau && h >= VOLL && h < schau.an, dunkel = tunnel && h < LOS, kommt = schau && h >= schau.an ? h - schau.an : -1;
   const s = Math.min(3, dt * 60), still = z.still, nah = klemm((100 - z.d) / 65);
   const eil = tunnel ? 1 : z.holt ? Math.min(1, (z.rate - 1) / 3) : 0, sturm = tunnel ? .85 : z.holt ? Math.min(1, Math.log(Math.max(1, z.rate)) / 3.2) : 0;
+  const gegen = tunnel ? 1 : sanft(2 * z.schub);               // 1: alles fliegt nach aussen, 0: alles faellt hinein. Dreht sich beim Auslaufen langsam um
   const schw = schau ? 0 : schwung(sm), wirb = schau ? 0 : sm < SCHLUCK ? (sm / SCHLUCK) ** 1.5 : Math.exp(-(sm - SCHLUCK) * 2);      // so stark reisst das Loch gerade alles herum
   const tempo = tunnel ? 16 : Math.min(20, z.rate) + 5 * spann * spann + 6 * wirb + (frisst ? 7 : 0), schluckt = !schau && sm >= SCHLUCK && sm < SCHLUCK + 2 ? Math.exp(-(sm - SCHLUCK) * 4) : 0;
   const puls = Math.max(still * Math.exp(-(echt % HERZ) * 3.5), schluckt);
@@ -313,7 +317,7 @@ function male(t, dt) {
   c.setTransform(2, 0, 0, 2, ruck * beben * (Math.random() * 2 - 1), ruck * beben * (Math.random() * 2 - 1));
   c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
   c.fillStyle = '#000'; c.fillRect(-9, -9, W + 18, H + 18);
-  const k = 1 - s * (.006 + .016 * nah + (frisst ? .02 : 0)) * (1 - .75 * still) + s * (.05 * eil + .035 * sturm + .055 * Math.max(0, naht)), dreh = s * ((.003 + .016 * nah) * (1 - .8 * still) * (eil ? -1 : 1) + .035 * wirb + (frisst ? .02 + .03 * h / VOLL : 0));
+  const k = 1 - s * (.006 + .016 * nah + (frisst ? .02 : 0)) * (1 - .75 * still) + s * (.05 * eil + .035 * sturm + .055 * Math.max(0, naht)), dreh = s * ((.003 + .016 * nah) * (1 - .8 * still) * (1 - 2 * gegen) + .035 * wirb + (frisst ? .02 + .03 * h / VOLL : 0));
   c.save(); c.translate(CX, CY); c.rotate(dreh); c.scale(k, k); c.translate(-CX, -CY);
   c.globalAlpha = Math.pow(dunkel ? .7 : .84 + .05 * Math.max(nah, eil) + .035 * still, s);
   c.drawImage(alt, 0, 0, W, H); c.restore();
@@ -322,7 +326,7 @@ function male(t, dt) {
   if (!dunkel) {
     // Sterne: Das Loch biegt ihr Licht zu Boegen (Einsteinring)
     for (const q of sterne) {
-      q.r -= dt * tempo * (6 + 900 / q.r) * (eil ? -1.6 : 1);
+      q.r -= dt * tempo * (6 + 900 / q.r) * (1 - 2.6 * gegen);
       if (q.r < 14) q.r = 330; else if (q.r > 335) q.r = 20;
       const r = (q.r + Math.sqrt(q.r * q.r + 4 * 44 * 44 * G * G)) / 2, bogen = Math.min(.5, 7 / q.r) * (1 + 2.5 * still) + eil * .01, lang = eil * 26 + sturm * 60, p = [];
       for (let i = 0; i <= 4; i++) { const w = q.w + bogen * (i / 4 - .5); p.push(CX + (r + lang * i / 4) * Math.cos(w), CY + (r + lang * i / 4) * Math.sin(w)); }
@@ -444,7 +448,7 @@ function male(t, dt) {
   }
 
   // Die Sekunden: am Loch rot, langgezogen und wie eingefroren, ihr Licht wickelt sich um den Rand. Beim Aufholen blauweiss
-  const da = frisst ? 1 - klemm((h - 1.2) / 1.6) : tunnel ? 0 : kommt >= 0 ? klemm((kommt - .6) / .5) : 1, ss = zeige(z, t).ss, f = hsl(eil ? 210 : 190 - 185 * nah, eil ? 82 : 68);
+  const da = frisst ? 1 - klemm((h - 1.2) / 1.6) : tunnel ? 0 : kommt >= 0 ? klemm((kommt - .6) / .5) : 1, ss = zeige(z, t).ss, f = hsl(190 - 185 * nah * (1 - gegen) + 20 * gegen, 68 + 14 * gegen);
   if (da > 0) {
     const r = (z.d + 10 + 6 * still + 36 * (G - 1) * nah) * (frisst ? da : 1), skal = (1 + .25 * (G - 1) * nah) * (.25 + .75 * da), lang = skal * (1 + .5 * nah + .45 * still + .25 * eil), enge = skal * (1 - .25 * nah - .06 * still);
     const ort = w => {
@@ -579,8 +583,9 @@ function schlucke(ruelps) {                                  // glucks. Alle zeh
 }
 const knalle = laut => { klang('sine', 260, 28, 1.2 * laut, .95); klang('rauschen', 0, 0, 2.6 * laut, .9, 0, 3800, 160); };
 
+const brichAb = () => { if (schau) { schau = null; GG = Math.min(2.1, Math.max(KLEIN, G)); } };
 function druecke(ms) {
-  if (schau) { schau = null; GG = Math.min(2.1, Math.max(KLEIN, G)); }          // die Stoppuhr geht vor
+  brichAb();                                                 // die Stoppuhr geht vor
   druck(z);
   if (z.phase === 'faellt') { uhrAb = ms; ergebnis = null; echt = Math.ceil((echt + 3.9) / HERZ) * HERZ - 3.9; }    // der erste Herzschlag faellt genau aufs Stehenbleiben
   else if (uhrAb !== null) fertig(ms);                       // war sie von allein stehen geblieben, hat niemand gestoppt
@@ -598,7 +603,7 @@ function weiter(t, dt) {
   const h = rund(t, 3600), s = rund(t, 60), vorH = vorT === null ? h : rund(vorT, 3600), vorS = vorT === null ? s : rund(vorT, 60), kreuzt = (alt, neu, x) => alt < x && neu >= x && neu - alt < 1;
   vorT = t;
   const ruhig = z.phase === 'frei' && uhrAb === null && !ergebnis;
-  schritt(z, dt, h > 45 && h < 3440);                        // von allein bleibt sie nicht stehen, wenn gleich die volle Stunde kommt
+  schritt(z, dt, h > 45 && h < 3430);                        // von allein bleibt sie nicht stehen, wenn gleich die volle Stunde kommt
   if (uhrAb !== null && z.phase !== 'faellt') fertig(uhrMs());   // eine Stunde lang vergessen
   if (vorH > 3500 && h < 1 && ruhig) schau = { ...schauplan(zeige(z, t).hh), g0: G, zahl: 0 };       // stoppt gerade jemand, faellt die Schau aus
   if (schau && h >= schau.ende) schau = null;
@@ -637,6 +642,11 @@ function weiter(t, dt) {
     : frisst ? { zeit: t, rate: Math.max(.03, 1 - h / 3.1), still: klemm(h / 2.9), eil: 0, laut: h > VOLL - .12 ? 0 : 1, leise }
     : { zeit: t - z.lag, rate: z.rate, still: z.still, eil: z.holt ? Math.min(1, (z.rate - 1) / 3) : spann, laut: 1, leise }, dt);
 }
+// Zurueck zur echten Uhrzeit: Haelt gerade jemand die Zeit an, laesst das Loch sie los wie bei einem Tipp aufs Bild
+function heim() {
+  if (loch.vor) { loch.vor = 0; letzt = vorT = null; brichAb(); }
+  if (z.phase === 'faellt') { z.hand = true; z.phase = 'steigt'; runde(z); if (uhrAb !== null) fertig(uhrMs()); }
+}
 function neuAnfang() { Object.assign(z, neueZeit()); uhrAb = ergebnis = schau = faden = vorT = letzt = null; }
 function bild() {
   const t = jetzt();
@@ -652,7 +662,7 @@ function bild() {
 function springe(ziel) { loch.vor += ziel - jetzt(); neuAnfang(); }
 $('plus').addEventListener('click', () => { const t = jetzt(); let m = Math.floor(t / 60) + (t % 60 > 54 ? 1 : 0); if (m % 60 === 59) m -= 20; springe(m * 60 + 55); });
 $('hour').addEventListener('click', () => springe(Math.floor(jetzt() / 3600) * 3600 + 3589));
-$('now').addEventListener('click', () => { loch.vor = 0; neuAnfang(); });
+$('now').addEventListener('click', heim);
 $('real').addEventListener('change', e => $('dev').classList.toggle('real', e.target.checked));
 
 // Die Maus zaehlt beim Druecken, der Finger beim Loslassen: Sonst hielte jedes Wischen ueber die Seite die Zeit an
