@@ -1,6 +1,6 @@
 # Cheer Clock & Co.
 
-Eighteen animated digital clocks. In almost all of them every digit is made of figures that re-form whenever the minute changes; on the hour there’s a show, and little mishaps happen in between.
+Nineteen animated digital clocks. In almost all of them every digit is made of figures that re-form whenever the minute changes; on the hour there’s a show, and little mishaps happen in between.
 
 **Try them:** https://manhill-afk.github.io/cheer-clocks/
 
@@ -32,10 +32,11 @@ The pages run right in your browser, on your phone too. Turn on the sound on any
 | 16 | [Zero-G Clock](https://manhill-afk.github.io/cheer-clocks/zerog.html) | The time is made of water floating in a space station. Outside, the Earth drifts past as seen from the orbit of the ISS. On the hour the engine fires and all the water falls, the station spins, or the water dances to two loudspeakers. |
 | 17 | [Waterworks Clock](https://manhill-afk.github.io/cheer-clocks/waterworks.html) | Four pumps push water into glass tubes: what stands in them is the time, the rest sloshes around in the basin with a rubber duck. On the hour the whole clock gets cranked around, fountains dance to the music, or the basin boils. |
 | 18 | [Neon Break Clock](https://manhill-afk.github.io/cheer-clocks/neonbreak.html) | The Breakdance Clock in neon light: glowing stick figures dance the digits to an electro beat of their own, with a llama on the decks and two sheep in the crowd. On the hour everyone freezes in the strobe light and then jumps off. |
+| 19 | [Black Hole Clock](https://manhill-afk.github.io/cheer-clocks/blackhole.html) | The colon is a black hole: it slows down the seconds, eats every old minute and gets fatter from it. Tap it and time almost stands still. On the hour it swallows the whole clock and you fall right through. |
 
 The faces are made for a small desk clock: an ESP32-S3 board with a 3.5″ display (480 × 320 pixels) and a speaker. Six clocks, two games and the menu already run on it, and the other clocks are to follow one by one.
 
-**Deutsch:** Achtzehn animierte Digitaluhren, bei fast allen besteht jede Ziffer aus Figuren. Dazu läuft unter „The real clock“ das Programm der echten Uhr, mit den Spielen EYEBALL und MIA. Die Seiten laufen direkt im Browser, auch auf dem Handy. Achtung, einige Uhren blitzen und flackern schnell. Der Knopf EN/DE oben auf jeder Seite schaltet auf Deutsch um.
+**Deutsch:** Neunzehn animierte Digitaluhren, bei fast allen besteht jede Ziffer aus Figuren. Dazu läuft unter „The real clock“ das Programm der echten Uhr, mit den Spielen EYEBALL und MIA. Die Seiten laufen direkt im Browser, auch auf dem Handy. Achtung, einige Uhren blitzen und flackern schnell. Der Knopf EN/DE oben auf jeder Seite schaltet auf Deutsch um.
 
 Star data in the Vector Clock, the Zero-G Clock and the real clock: excerpt from the [HYG database v4.4](https://codeberg.org/astronexus/hyg) by David Nash, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Coastlines in the Zero-G Clock and the real clock: [Natural Earth](https://www.naturalearthdata.com/), public domain. Orbital elements of the ISS (`iss.csv`): [CelesTrak](https://celestrak.org/), renewed every five days by a [scheduled run](.github/workflows/iss.yml).
 

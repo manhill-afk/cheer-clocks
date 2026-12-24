@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Hole Clock · Cheer Clock &amp; Co.</title>
+<meta name="description" content="The colon is a black hole: it slows down the seconds, eats every old minute and gets fatter from it. Tap it and time almost stands still. On the hour it swallows the whole clock and you fall right through.">
+<meta name="theme-color" content="#8a2708">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cheer Clock &amp; Co.">
+<meta property="og:title" content="Black Hole Clock">
+<meta property="og:description" content="The colon is a black hole: it slows down the seconds, eats every old minute and gets fatter from it. Tap it and time almost stands still. On the hour it swallows the whole clock and you fall right through.">
+<meta property="og:url" content="https://manhill-afk.github.io/cheer-clocks/blackhole.html">
+<meta property="og:image" content="https://manhill-afk.github.io/cheer-clocks/img/blackhole.jpg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="480">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>try{window.LANG=localStorage.getItem('cc-lang')==='de'?'de':'en'}catch(e){window.LANG='en'}if(window.LANG==='de'){document.documentElement.classList.add('cc-wait');setTimeout(function(){document.documentElement.classList.remove('cc-wait')},1500)}</script>
+<style>.cc-wait body{visibility:hidden}</style>
+<script>(function(w,h){try{w.CC_FLICK=sessionStorage.getItem('cc-in')}catch(e){w.CC_FLICK=null}w.CC_GATE=w.CC_FLICK===null;if(w.CC_GATE)h.classList.add('cc-gate');})(window,document.documentElement)</script>
+<!-- Besucherzaehler ohne Cookies und ohne gespeicherte IP (GoatCounter) -->
+<script>window.goatcounter={path:function(){return location.pathname;}};</script>
+<script data-goatcounter="https://cheerclocks.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0b0709;--ink:#f9ece4;--mut:#c9b0a6;--acc:#8a2708;--card:#1d1210;--line:#40271f}
+
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--acc);color:#fff;padding:28px max(4vw,16px) 30px}
+.top>*{max-width:1000px;margin-inline:auto}
+h1{font:400 clamp(32px,5vw,52px)/1.05 Righteous,system-ui,sans-serif;margin-block:0 8px}
+.top p{margin-block:0;font-size:17px;color:#ffe6d6}
+.wrap{overflow-x:auto;margin-top:22px}
+.dev{max-width:1000px;margin:0 auto;background:#0b0d10;border-radius:18px;padding:clamp(8px,2%,20px);box-shadow:0 22px 50px rgba(50,0,30,.5)}
+.scn{position:relative;overflow:hidden;border-radius:3px;background:#000}
+.scn canvas{display:block;width:100%;height:auto;aspect-ratio:3/2;background:#000;cursor:pointer;touch-action:manipulation}
+.dev.real{width:max-content;max-width:none}.dev.real canvas{width:74mm}
+.ov{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;background:#000;color:#ffe6d6}
+.ov[hidden]{display:none}
+#dark{opacity:0;pointer-events:none}
+#nm{pointer-events:none;color:#ffd23c;font:400 clamp(26px,6vw,58px)/1 Righteous,system-ui,sans-serif}
+.bar{width:min(240px,60vw);height:6px;border-radius:3px;background:#3a2030;overflow:hidden}
+.bar i{display:block;width:0;height:100%;background:#ff4fa3}
+.cap{text-align:center;font-size:14px;color:#ffd9c4;margin-top:10px}
+.band{padding:26px max(4vw,16px)}
+.ctl{max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+.grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grp>b{margin-right:4px}
+.pill{position:relative;display:inline-flex}
+.pill input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.pill span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:var(--card);font-weight:600}
+.pill input:checked+span{background:var(--acc);border-color:var(--acc);color:#fff}
+.pill input:focus-visible+span,button:focus-visible{outline:3px solid #e0a020;outline-offset:2px}
+button{font:600 16px Outfit,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:var(--ink);color:var(--bg)}
+.tg{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500;cursor:pointer}
+.tg input{width:22px;height:22px;accent-color:var(--acc);margin:0}
+.facts{max-width:1000px;margin:6px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px 28px;border-top:2px solid var(--line);padding-top:22px}
+.facts b{display:block;font:400 32px/1.1 Righteous,system-ui,sans-serif;color:#ffab5c}
+.facts p{margin:4px 0 0;color:var(--mut)}
+.note{max-width:1000px;margin:20px auto 0;font-size:14px;color:var(--mut)}
+
+/* oeffentliche Fassung */
+.pubnav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin:-16px auto 8px;font-size:15px}
+.pubnav a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600;opacity:.88}
+.pubnav a:hover,.pubnav a:focus-visible{opacity:1;text-decoration:underline}
+.pubnav .nx{margin-left:auto}
+@media (max-width:560px){.pubnav .nx{order:3;margin-left:0;flex-basis:100%}.pubnav .lang{margin-left:auto}}
+.lang{display:inline-flex;border:1px solid rgba(255,255,255,.6);border-radius:99px;overflow:hidden;flex:none}
+.lang button{border:0;border-radius:0;min-height:40px;padding:0 14px;background:transparent;color:#fff;font:600 13px/1 Outfit,system-ui,sans-serif;letter-spacing:.05em;cursor:pointer}
+.lang button:hover{background:rgba(255,255,255,.18);color:#fff}
+.lang button[aria-pressed=true]{background:#fff;color:#16121a}
+.lang button:focus-visible{outline:3px solid #ffd54a;outline-offset:-3px}
+.pubfoot{padding:0 max(4vw,16px) 34px}
+.pubfoot p{max-width:1000px;margin:0 auto;font-size:14px;color:var(--mut,#999)}
+.pubfoot a{color:inherit}
+
+/* Schild am Eingang: solange es steht, ist der Rest der Seite unsichtbar */
+.gate{display:none}
+.cc-gate,.cc-gate body{overflow:hidden}
+.cc-gate body{visibility:hidden}
+.cc-gate .gate{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;overflow:auto;background:#000;color:#fff;text-align:center}
+.cc-gate:not(.cc-wait) .gate{visibility:visible}
+.gate:focus{outline:0}
+.gate::before,.gate::after{content:"";flex:none;height:clamp(14px,2.2vw,22px);background:repeating-linear-gradient(-45deg,#ffb300 0 16px,#000 16px 32px)}
+.gbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(4vw,16px)}
+.gbar b{font:400 clamp(20px,3vw,26px)/1.1 Righteous,system-ui,sans-serif}
+.gin{margin:auto;display:flex;flex-direction:column;align-items:center;gap:clamp(12px,1.8vw,20px);padding:6px clamp(16px,5vw,48px) 26px}
+.gin svg{width:clamp(72px,14vw,140px);height:auto;flex:none}
+.gin h2{margin:0;font:400 clamp(30px,6.4vw,64px)/1.04 Righteous,system-ui,sans-serif;color:#ffb300;text-wrap:balance}
+.gin p{margin:0;max-width:33em;font-size:clamp(16px,2vw,20px);line-height:1.45;text-wrap:pretty}
+.gin .sm{font-size:clamp(14px,1.6vw,16px);color:#d8d2c4}
+.gin a{color:inherit}
+.gin div{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.gin button{font:600 18px/1.2 Outfit,system-ui,sans-serif;min-height:54px;padding:0 28px;border-radius:27px;border:2px solid #ffb300;background:transparent;color:#ffb300;cursor:pointer}
+.gin button:first-child,.gin button:hover{background:#ffb300;color:#14100a}
+.gin button:first-child:hover{background:#ffd06a;border-color:#ffd06a}
+.gin button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gtT" aria-describedby="gtD" tabindex="-1"><div class="gbar"><b>Cheer Clock &amp; Co.</b><div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="de" aria-pressed="false">DE</button></div></div><div class="gin"><svg viewBox="0 0 120 106" aria-hidden="true" fill="none" stroke="#ffb300" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M60 8 114 99H6Z"/><path d="M66 36 49 63h22L56 86" stroke-width="6"/></svg><h2 id="gtT">Warning: flashing lights!</h2><p id="gtD">Some of these clocks flicker and flash fast, just like old arcade machines. That can trigger seizures in people with photosensitive epilepsy. If that could be you, please don’t go in.</p><div><button type="button" id="gtA">Enter</button><button type="button" id="gtB">Enter without flicker</button></div><p class="sm">Even without flicker it still flashes in the shows, mishaps and games. If you feel unwell, look away and close the page.</p><p class="sm"><a href="./#impressum">Imprint</a> · <a href="./#datenschutz">Privacy policy</a></p></div></div>
+<header class="top">
+  <nav class="pubnav" aria-label="Clocks"><a href="./">← All clocks</a><a class="nx" href="cheerleader.html">Next: Cheer Clock →</a><div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="de" aria-pressed="false">DE</button></div></nav>
+  <h1>Black Hole Clock</h1>
+  <p>The nineteenth clock: its colon is a black hole, and time runs slower near it. Tap the picture and you stop time.</p>
+  <div class="wrap"><div class="dev" id="dev"><div class="scn">
+    <canvas id="cv" width="960" height="640" tabindex="0" role="button" aria-label="Stop or release time"></canvas>
+  </div></div></div>
+  <div class="cap">3.5″ · 480 × 320</div>
+</header>
+
+<section class="band">
+  <div class="ctl">
+    <div class="grp">
+      <button id="plus" type="button">+1 minute</button>
+      <button id="hour" type="button">Show the hour change</button>
+      <button id="now" type="button">Real time of day</button>
+    </div>
+    <div class="grp">
+      <label class="tg"><input type="checkbox" id="snd" autocomplete="off">Sound</label>
+      <label class="tg"><input type="checkbox" id="flick" checked>Flicker (caution: epilepsy)</label>
+      <label class="tg"><input type="checkbox" id="real" autocomplete="off">Actual size (approx.)</label>
+    </div>
+  </div>
+  <div class="facts">
+    <div><b>Stop time</b><p>One tap and the seconds plunge towards the hole until they almost stand still. The next tap sets them free and they catch up. The top of the picture then shows how long you held time.</p></div>
+    <div><b>The spiral</b><p>While you hold time, the second grows more and more decimal places that wind into the hole. The first three are real; the rest would change faster than anyone can read.</p></div>
+    <div><b>Every minute</b><p>The old number circles the hole twice, faster and faster, until it gets swallowed. That makes the hole fatter as the hour goes on.</p></div>
+    <div><b>:00</b><p>The hole swallows the whole clock and you fall right through. In the tunnel the hours of the day fly past, one with every stroke.</p></div>
+    <div><b>80 BPM</b><p>Three notes to every beat, four beats against three ticks. The music runs on the time shown: when the seconds stand still, only one tone is left, sinking until it hums like an old valve amplifier.</p></div>
+    <div><b>x0.01</b><p>The bottom left shows how fast time is running right now. The bottom right shows the stopwatch, and after that the seconds still to catch up.</p></div>
+  </div>
+  <p class="note">Hours and minutes are always right; they are only unreadable for about 12 seconds on the hour. Now and then the seconds get stuck by themselves and catch up again. Without “Flicker” there are no white flashes and the picture hardly shakes. So far this clock only runs in the browser.</p>
+</section>
+
+<script>
+{
+// ZEIT-ANFANG: nur Rechnung, kein Bild. Wird auch in Node geprueft
+const RS = 34, WEIT = 88, FERN = RS + WEIT;
+const RAND = .003;                                       // naeher kommt die Uhr dem Loch nie. Dort dauert eine Sekunde anderthalb Minuten
+const wuerfel = n => { const x = Math.sin(n * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };
+// u Abstand vom Rand des Lochs, rate Tempo der Zeit, lag so viele Sekunden fehlen, still 0..1 fast Stillstand, th Winkel, n der wievielte Fall
+const neueZeit = () => ({ lag: 0, u: WEIT, d: FERN, th: Math.PI / 2, rate: 1, still: 0, eilt: 0, holt: false, phase: 'frei', uhr: 0, ab: 0, bis: 15, n: 0, hand: false, uAb: WEIT, thAb: 0, thBis: 0 });
+// Auf Druck geht es in einer Runde hinein und in einer Runde heraus. Beides endet unten in der Mitte, da liest man sie gut
+const HALB = Math.PI / 2;
+const runde = z => { z.uAb = z.u; z.thAb = z.th; z.thBis = HALB + Math.ceil((z.th + HALB) / (4 * HALB) - 1e-6) * 4 * HALB; };
+// Wie eine Stoppuhr: Ein Druck haelt die Zeit fast an, der naechste gibt sie frei, auch wenn sie von allein gefallen war. Vergisst man sie, kommt sie nach einer Stunde frei
+function druck(z) {
+  const steht = z.phase === 'faellt' && (z.hand || z.rate < .3);        // faellt sie gerade erst von allein, laeuft sie fuers Auge noch: Dann haelt der Druck sie an
+  z.hand = true;
+  if (steht) z.phase = 'steigt';
+  else { z.phase = 'faellt'; z.ab = z.uhr; z.bis = z.uhr + 3600; }
+  runde(z);
+}
+// dt seit dem letzten Mal
+// darf: Sie darf jetzt von allein stehen bleiben
+function schritt(z, dt, darf = true) {
+  z.uhr += dt;
+  if (z.phase === 'frei' && z.uhr >= z.bis && darf) {     // von allein: meistens eine gute halbe Minute, jedes dritte Mal anderthalb bis zwei
+    z.phase = 'faellt'; z.hand = false; z.ab = z.uhr;
+    z.bis = z.uhr + (z.n % 3 === 2 ? 95 + 30 * wuerfel(z.n) : 32 + 16 * wuerfel(z.n));
+    z.n++;
+  } else if (z.phase === 'faellt' && z.uhr >= z.bis) { z.phase = 'steigt'; runde(z); }
+
+  // Der Fall: Von weitem gesehen kommt sie dem Rand immer naeher und nie an. Heraus geht es genauso, erst zaeh, dann schlagartig. Auf einen Druck hin geht beides schneller
+  if (z.phase === 'faellt') z.u = Math.max(RAND, z.u * Math.exp(-dt * (z.hand ? 1.5 : .75 * Math.min(1, .15 + (z.uhr - z.ab) / 1.2))));
+  else z.u = WEIT / (1 + (WEIT / z.u - 1) * Math.exp(-(z.hand ? 5 : 4.5) * dt));
+  z.d = RS + z.u;
+
+  const draussen = z.phase !== 'faellt' && z.u > 40;
+  z.holt = draussen && z.lag > 0;
+  z.eilt += ((z.holt ? 1 : 0) - z.eilt) * (1 - Math.exp(-dt * 1.2));
+  if (z.holt) {                                          // aufholen: je mehr fehlt, desto schneller
+    const neu = Math.max(0, z.lag - dt * z.eilt * (1 + z.lag / 8));
+    z.rate = 1 + (z.lag - neu) / Math.max(dt, 1e-6);
+    z.lag = neu;
+  } else if (draussen) {
+    z.rate = 1;
+    if (z.phase === 'steigt') { z.phase = 'frei'; z.bis = z.uhr + 25 + 35 * wuerfel(z.n + .5); }
+  } else {                                               // Schwarzschild: so viel langsamer geht eine Uhr in diesem Abstand
+    z.rate = Math.min(1, Math.sqrt((z.u / z.d) / (WEIT / FERN)));
+    z.lag += (1 - z.rate) * dt;
+  }
+  z.still = z.holt ? 0 : 1 - Math.min(1, z.rate / .2);
+
+  if (draussen) z.th += (HALB + Math.round((z.th - HALB) / (4 * HALB)) * 4 * HALB - z.th) * (1 - Math.exp(-dt * 2.2));   // geparkt wird unten in der Mitte
+  else if (z.hand) {
+    const p = Math.min(1, Math.abs(Math.log(z.u / z.uAb)) / Math.max(.7, Math.abs(Math.log((z.phase === 'faellt' ? .3 : 40) / z.uAb))));
+    z.th = z.thAb + (z.thBis - z.thAb) * p * p * (3 - 2 * p);
+  } else {                                               // sie kreist, und auch das bleibt fast stehen: genau ueber oder unter dem Loch, da liest man sie gut
+    z.th += dt * 1.15 * Math.pow(45 / (z.d + 10), 1.5) * Math.min(1, .04 + z.rate * 2.2);
+    const halt = HALB + Math.ceil((z.th - HALB) / Math.PI - .02) * Math.PI;
+    z.th += Math.min(dt * 1.2 * z.still, (halt - z.th) * (1 - Math.exp(-dt * 1.5 * z.still)));
+  }
+}
+// Stunden und Minuten kommen von weit weg und stimmen immer. Nur die Sekunden hat das Loch
+const rund = (x, n) => ((x % n) + n) % n;
+const zeige = (z, t) => ({ hh: Math.floor(rund(t, 86400) / 3600), mm: Math.floor(rund(t, 3600) / 60), ss: Math.floor(rund(t - z.lag, 60)) });
+
+// ---- Das Loch frisst die Zeit. Alles haengt nur an der Uhrzeit t, in Sekunden des Tages
+const klemm = x => Math.max(0, Math.min(1, x)), sanft = x => { x = klemm(x); return x * x * (3 - 2 * x); }, zwei = n => String(n).padStart(2, '0');
+const KLEIN = .62, RIESIG = 1.7, STURZ = 2.5, SCHLUCK = 2.35;   // so gross ist es kurz nach voll und um 59. So viele Sekunden stuerzt die alte Minute, und dann ist sie unten
+const dick = t => { const h = rund(t, 3600), m = Math.floor(h / 60); return KLEIN + (RIESIG - KLEIN) * (h % 60 < SCHLUCK ? Math.max(0, m - 1) : m) / 59; };
+const schluckauf = s => s < SCHLUCK || s > SCHLUCK + 3 ? 0 : .34 * Math.exp(-(s - SCHLUCK) * 2.6) * Math.sin((s - SCHLUCK) * 8);
+// Zur vollen Stunde wird erst alles gefressen, ab VOLL ist es schwarz und still, ab LOS geht es durch den Tunnel, und dabei schlaegt es die Stunde. Ab an steht die neue Zeit da
+const VOLL = 3.6, LOS = 4.5;
+const schauplan = hh => { const n = hh || 24, takt = Math.min(.6, 4.8 / n), an = LOS + .35 + (n - 1) * takt + 1.5; return { n, takt, an, ende: an + 2.4 }; };
+const schlaege = (p, h) => h < LOS + .35 ? 0 : Math.min(p.n, 1 + Math.floor((h - LOS - .35) / p.takt));
+// Beim Hineinstuerzen kreist eine Zahl immer schneller ums Loch, x von 0 bis 1: [so weit gefressen, da, um so viel gedreht, so eng]
+const sturz = (x, runden) => { x = klemm(x); return [.3 + .7 * x ** 3, 1, runden * 2 * Math.PI * x ** 1.8, 1 - .3 * x ** 1.5]; };   // erst kreisen, dann stuerzen
+// Ein drehendes Loch zieht den Raum mit: Waehrend es schluckt, verdreht es auch die stehenden Zahlen, danach federn sie zurueck
+const schwung = s => s < SCHLUCK ? .8 * (s / SCHLUCK) ** 2 : .8 * Math.exp(-(s - SCHLUCK) * 1.8) * Math.cos((s - SCHLUCK) * 6.5);
+// Welche Zahlen stehen da? [Text, x, so weit gefressen 0..1, so weit angekommen 0..1, um so viel ums Loch gedreht, so viel enger oder weiter]
+function zahlen(t, schau) {
+  const { hh, mm } = zeige({ lag: 0 }, t), h = rund(t, 3600), s = rund(t, 60), LI = 16, RE = 332, zupf = s > 57 ? .3 * ((s - 57) / 3) ** 2 : 0, alteStunde = zwei(rund(hh - 1, 24));
+  if (schau) {
+    if (h < VOLL) return [[alteStunde, LI, ...sturz(h / 3.1, 3.25)], ['59', RE, ...sturz(h / 3.1, 3.25)]].filter(q => q[2] < 1);   // beide zugleich, wie ein Doppelstern
+    if (h < schau.an) return [];
+    const q = 1 - klemm((h - schau.an) / 1.5), heraus = [q ** 2.2, 1, -3 * Math.PI * q * q, 1 - .5 * q ** 1.5];
+    return [[zwei(hh), LI, ...heraus], [zwei(mm), RE, ...heraus]];
+  }
+  const l = [];
+  for (const [neu, alt, x, wechselt, gleich] of [[zwei(hh), alteStunde, LI, mm === 0, mm === 59], [zwei(mm), zwei(rund(mm - 1, 60)), RE, true, true]]) {
+    const an = wechselt ? klemm(s / 1.5) : 1, q = (1 - an) ** 2;
+    if (wechselt && s < STURZ) l.push([alt, x, ...sturz(s / STURZ, 2.25)]);
+    l.push([neu, x, gleich ? zupf : 0, an, -1.6 * Math.PI * q, 1 + 1.4 * q]);       // die neue kreist von aussen herein
+  }
+  return l;
+}
+// Stoppuhr: Millisekunden als 1:23.4, abgeschnitten wie bei jeder Stoppuhr
+const stopp = (ms, genau) => { const z = Math.floor(Math.max(0, ms) / 100), s = Math.floor(z / 10); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') + (genau ? '.' + z % 10 : ''); };
+// ZEIT-ENDE
+
+const Z = [
+  [[.25,0,.75,0,1,.25,1,1.75,.75,2,.25,2,0,1.75,0,.25,.25,0]],
+  [[.2,.4,.6,0,.6,2],[.2,2,1,2]],
+  [[0,.3,.25,0,.75,0,1,.25,1,.8,0,1.75,0,2,1,2]],
+  [[0,.2,.25,0,.75,0,1,.25,1,.75,.75,1,.35,1],[.75,1,1,1.25,1,1.75,.75,2,.25,2,0,1.8]],
+  [[.75,2,.75,0,0,1.3,1,1.3]],
+  [[1,0,0,0,0,.85,.75,.85,1,1.1,1,1.75,.75,2,.25,2,0,1.8]],
+  [[1,.2,.75,0,.25,0,0,.25,0,1.75,.25,2,.75,2,1,1.75,1,1.15,.75,.9,0,.9]],
+  [[0,0,1,0,.4,1.1,.4,2]],
+  [[.25,0,.75,0,.95,.2,.95,.75,.75,.95,.25,.95,.05,.75,.05,.2,.25,0],[.25,.95,0,1.2,0,1.75,.25,2,.75,2,1,1.75,1,1.2,.75,.95]],
+  [[0,1.8,.25,2,.75,2,1,1.75,1,.25,.75,0,.25,0,0,.25,0,.85,.25,1.1,1,1.1]]];
+const ZEICHEN = { '-': [[.1,1,.9,1]], '.': [[.4,1.85,.6,1.85,.6,2,.4,2,.4,1.85]], 'x': [[.1,.9,.9,1.9],[.9,.9,.1,1.9]], ':': [[.4,.55,.6,.55,.6,.7,.4,.7,.4,.55],[.4,1.35,.6,1.35,.6,1.5,.4,1.5,.4,1.35]] };
+const schmal = z => ':.'.includes(z) ? .5 : 1, breite = (text, b, luecke) => [...text].reduce((s, z) => s + b * (schmal(z) + luecke), -b * luecke);
+for (let i = 0; i < 10; i++) ZEICHEN[i] = Z[i];
+
+const $ = id => document.getElementById(id), flackert = () => $('flick').checked;
+const cv = $('cv'), W = 480, H = 320, CX = 240, CY = 150, TAU = Math.PI * 2;
+let vorn = cv.getContext('2d'), alt = document.createElement('canvas');
+alt.width = 960; alt.height = 640;
+const ac = alt.getContext('2d'), c = vorn;
+const hsl = (h, l = 60, s = 100) => `hsl(${((h % 360) + 360) % 360} ${s}% ${l}%)`;
+let fein = 1;                                                // duennere Linien, wenn sie vergroessert gemalt werden
+function strich(p, farbe, b = 1.6, a = 1, zu = false) {      // eine Lichtlinie: breiter Schein, heller Kern
+  c.beginPath();
+  c.moveTo(p[0], p[1]);
+  for (let i = 2; i < p.length; i += 2) c.lineTo(p[i], p[i + 1]);
+  if (zu) c.closePath();
+  c.strokeStyle = farbe;
+  c.globalAlpha = a * .22; c.lineWidth = b * 4.5 * fein; c.stroke();
+  c.globalAlpha = a; c.lineWidth = b * fein; c.stroke();
+}
+// Schrift, jeder Punkt laeuft durch biege(x, y)
+function schrift(text, x, y, b, farbe, biege, dick = 1.6, a = 1, luecke = .3) {
+  for (const z of String(text)) {
+    const links = x - b * (1 - schmal(z)) / 2;               // Punkt und Doppelpunkt sind nur halb so breit
+    for (const zug of ZEICHEN[z] || []) {
+      const p = [];
+      for (let i = 0; i < zug.length; i += 2) {
+        const n = i ? Math.max(1, Math.round(Math.hypot(zug[i] - zug[i - 2], zug[i + 1] - zug[i - 1]) * b / 8)) : 1;
+        for (let k = 1; k <= n; k++) {
+          const u = i ? k / n : 0, j = i ? i - 2 : 0;
+          p.push(...biege(links + b * (zug[j] + (zug[i] - zug[j]) * u), y + b * (zug[j + 1] + (zug[i + 1] - zug[j + 1]) * u)));
+        }
+      }
+      strich(p, farbe, dick, a);
+    }
+    x += b * (schmal(z) + luecke);
+  }
+}
+const gerade = (x, y) => [x, y];
+const sterne = Array.from({ length: 130 }, (_, i) => ({ w: wuerfel(i) * TAU, r: 30 + 300 * wuerfel(i + 200), h: wuerfel(i + 400) }));
+
+const z = neueZeit();
+let letzt = null, echt = 0, flug = 0, sog = 0, sogV = 0, farbe = 0, spur = [];
+const loch = { z, vor: 0, vorMs: 0 };
+window.loch = loch;
+const jetzt = () => { const d = new Date(); return d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds() + d.getMilliseconds() / 1000 + loch.vor; };
+const uhrMs = () => performance.now() + loch.vorMs;
+let uhrAb = null, ergebnis = null;                           // die Stoppuhr: seit wann sie laeuft, und was zuletzt herauskam
+let faden = null;                                            // die Nachkommastellen der angehaltenen Sekunde
+let schau = null, spann = 0, vorT = null;                    // die Schau zur vollen Stunde, und wie gespannt alles kurz davor ist
+let G = KLEIN, GG = KLEIN, naht = 0, hub = 0;                // so gross ist das Loch gerade, ohne Schluckauf, wie schnell es naeher kommt, und ob jemand stoppt
+const HERZ = 2.4;                                            // Sekunden zwischen zwei Herzschlaegen, wenn sonst alles steht
+
+function male(t, dt) {
+  const h = rund(t, 3600), sm = rund(t, 60), frisst = schau && h < VOLL, tunnel = schau && h >= VOLL && h < schau.an, dunkel = tunnel && h < LOS, kommt = schau && h >= schau.an ? h - schau.an : -1;
+  const s = Math.min(3, dt * 60), still = z.still, nah = klemm((100 - z.d) / 65);
+  const eil = tunnel ? 1 : z.holt ? Math.min(1, (z.rate - 1) / 3) : 0, sturm = tunnel ? .85 : z.holt ? Math.min(1, Math.log(Math.max(1, z.rate)) / 3.2) : 0;
+  const schw = schau ? 0 : schwung(sm), wirb = schau ? 0 : sm < SCHLUCK ? (sm / SCHLUCK) ** 1.5 : Math.exp(-(sm - SCHLUCK) * 2);      // so stark reisst das Loch gerade alles herum
+  const tempo = tunnel ? 16 : Math.min(20, z.rate) + 5 * spann * spann + 6 * wirb + (frisst ? 7 : 0), schluckt = !schau && sm >= SCHLUCK && sm < SCHLUCK + 2 ? Math.exp(-(sm - SCHLUCK) * 4) : 0;
+  const puls = Math.max(still * Math.exp(-(echt % HERZ) * 3.5), schluckt);
+  const beben = frisst ? 2 + 6 * h / VOLL : 2.5 * spann * spann + 3 * schluckt;
+  // Das letzte Bild wird zum Loch gesaugt. Im Stillstand kriecht auch das nur noch, beim Aufholen und im Tunnel fliegt es heraus
+  ac.globalCompositeOperation = 'copy'; ac.drawImage(cv, 0, 0);
+  const flick = flackert(), ruck = flick ? 1 : .25;           // ohne Flackern: keine Blitze, kaum Ruetteln, ruhigere Ziffern
+  c.setTransform(2, 0, 0, 2, ruck * beben * (Math.random() * 2 - 1), ruck * beben * (Math.random() * 2 - 1));
+  c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+  c.fillStyle = '#000'; c.fillRect(-9, -9, W + 18, H + 18);
+  const k = 1 - s * (.006 + .016 * nah + (frisst ? .02 : 0)) * (1 - .75 * still) + s * (.05 * eil + .035 * sturm + .055 * Math.max(0, naht)), dreh = s * ((.003 + .016 * nah) * (1 - .8 * still) * (eil ? -1 : 1) + .035 * wirb + (frisst ? .02 + .03 * h / VOLL : 0));
+  c.save(); c.translate(CX, CY); c.rotate(dreh); c.scale(k, k); c.translate(-CX, -CY);
+  c.globalAlpha = Math.pow(dunkel ? .7 : .84 + .05 * Math.max(nah, eil) + .035 * still, s);
+  c.drawImage(alt, 0, 0, W, H); c.restore();
+  c.globalCompositeOperation = 'lighter'; c.lineJoin = c.lineCap = 'round';
+
+  if (!dunkel) {
+    // Sterne: Das Loch biegt ihr Licht zu Boegen (Einsteinring)
+    for (const q of sterne) {
+      q.r -= dt * tempo * (6 + 900 / q.r) * (eil ? -1.6 : 1);
+      if (q.r < 14) q.r = 330; else if (q.r > 335) q.r = 20;
+      const r = (q.r + Math.sqrt(q.r * q.r + 4 * 44 * 44 * G * G)) / 2, bogen = Math.min(.5, 7 / q.r) * (1 + 2.5 * still) + eil * .01, lang = eil * 26 + sturm * 60, p = [];
+      for (let i = 0; i <= 4; i++) { const w = q.w + bogen * (i / 4 - .5); p.push(CX + (r + lang * i / 4) * Math.cos(w), CY + (r + lang * i / 4) * Math.sin(w)); }
+      strich(p, hsl(200 + 90 * q.h + farbe * .3, 75), .8, .55);
+    }
+    // Der Raum faellt mit: Ringe in allen Farben, so schnell wie die Zeit. Bleibt sie stehen, stehen auch sie und gluehen rot nach
+    const aussen = Math.max(322, 62 * G + 80);
+    for (let i = 0; i < 9; i++) {
+      const u = 1 - rund(i / 9 + flug * .09, 1), r = 62 * G + (aussen - 62 * G) * u * u, p = [], a = (tunnel ? .6 : .32) * Math.min(1, (1 - u) * 5) * Math.min(1, u * 6);
+      for (let j = 0; j < 8; j++) { const w = TAU * (j / 8 + u * .22 + flug * .01); p.push(CX + r * 1.15 * Math.cos(w), CY + r * .8 * Math.sin(w)); }
+      if (still < 1) strich(p, hsl(farbe + i * 40), tunnel ? 1.6 : .9, a * (1 - still), true);
+      if (still > 0) strich(p, hsl(338 + 26 * Math.sin(i * 1.3 + farbe * .02), 44 + 14 * puls), .9, a * still, true);
+    }
+  }
+
+  // Stunden und Minuten haengen am Loch und werden hineingebogen. Kommt es naeher, weicht ihr Licht ihm aus wie an einer Linse.
+  // fr: so weit ist die Zahl schon gefressen, was naeher dran ist, zuerst. Ihr Licht wird dabei erst gruen, dann gelb, dann rot, wie an einem echten Loch.
+  // dr: um so viel hat sie sich ums Loch gedreht, eng: so viel naeher oder weiter weg ist sie. mit: so weit wird mitgerissen, was stehen bleibt
+  const verzerre = (x, y, st, fr, dr, eng, mit) => {
+    const dx = x - CX, dy = y - CY, r = Math.hypot(dx, dy), n = Math.exp(-(r - 85) / 55), f = fr > 0 ? klemm(fr * 1.9 - (r - 60) / 190 * .9) : 0;
+    const rr = ((r + Math.sqrt(r * r + 2704 * Math.max(0, Math.min(2.5, G) - 1) ** 2)) / 2 - st * 20 * n * klemm(2 - G)) * (1 - f * f * .93) * eng, w = Math.atan2(dy, dx) + st * .3 * n + f * f * (dr < 0 ? -2.6 : 2.6) + dr + mit * (.5 + .7 * n);
+    return [CX + rr * Math.cos(w), CY + rr * Math.sin(w)];
+  };
+  const zahl = ([text, x, fr, an, dr, eng]) => {
+    const rot = klemm((fr - .3) / .45), fliegt = klemm(Math.abs(dr) * 2), biege = (st, e = 0) => (px, py) => verzerre(px, py, st, fr, dr - Math.abs(dr) * e * .05, eng, dr > 0 ? 0 : schw), farb = 185 - 150 * nah + 40 * eil;
+    c.globalCompositeOperation = 'source-over'; schrift(text, x, CY - 58, 57, '#000', biege(sog), 5 + 3 * fliegt, .8 * (1 - .7 * rot), .26);
+    c.globalCompositeOperation = 'lighter';
+    for (let e = 3; e > 0; e--) schrift(text, x, CY - 58, 57, hsl(farbe * 2 + e * 50), biege(sog + e * (.12 + .3 * nah + .25 * rot), e), 1.1, .42 / e * (1 - .6 * rot), .26);
+    if (fliegt > 0) schrift(text, x, CY - 58, 57, hsl(farb + (4 - farb) * rot, 60), biege(sog), 10, .3 * fliegt * (1 - .8 * still), .26);      // im Flug heller, sonst verwischt das Licht
+    schrift(text, x, CY - 58, 57, hsl(farb + (4 - farb) * rot, 72 - 14 * rot + 10 * fliegt * (1 - rot)), biege(sog), (2.6 + 1.6 * fliegt) * (1 - .15 * rot), 1, .26);
+  };
+  const liste = zahlen(t, schau);
+
+  if (!tunnel) {
+    // Die Scheibe: hinten hebt das Loch sie ueber sich hinweg, vorn laeuft sie quer
+    const scheibe = vorne => {
+      for (let i = 0; i < 9; i++) {
+        const R = 46 + i * 8.5, hoch = 43 + i * 2.4;
+        for (let j = 0; j < 18; j++) {
+          const p = []; let w = 0;
+          for (let q = 0; q <= 3; q++) {
+            w = Math.PI * (j + q / 3) / 18;
+            const x = R * Math.cos(w), y = R * .15 * Math.sin(w);
+            p.push(CX + x, vorne ? CY + y : CY - y - hoch * Math.exp(-x * x / 1500) * (.25 + .75 * Math.sin(w)));
+          }
+          const heiss = .5 + .5 * Math.sin(w * (vorne ? 3 : -3) + flug * 7 * Math.pow(46 / R, 1.5) + i * 1.7), links = .35 + .65 * (1 - Math.cos(w)) / 2;
+          strich(p, hsl(18 + 34 * links + i * -3 + 14 * heiss + nah * -10 - 14 * still, 48 + 22 * heiss * links - 10 * still), 1.5, (.18 + .8 * heiss) * links * (1 - i * .085) * (1 - .35 * still));
+        }
+      }
+    };
+    c.save(); c.translate(CX, CY); c.scale(G, G); c.translate(-CX, -CY); fein = 1 / Math.sqrt(G);
+    scheibe(false);
+    c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.fillStyle = '#000';
+    c.beginPath(); c.arc(CX, CY, RS + 1, 0, TAU); c.fill();
+    c.globalCompositeOperation = 'lighter';
+    const ring = [];
+    for (let i = 0; i < 48; i++) { const w = TAU * i / 48, r = RS + 3 + .7 * Math.sin(w * 6 + echt * 9) + 3 * puls; ring.push(CX + r * Math.cos(w), CY + r * Math.sin(w)); }
+    strich(ring, hsl(42 - 24 * still, 78), 1.7 + 2.6 * puls, .85 + .15 * Math.sin(echt * 13), true);
+    scheibe(true);
+    c.restore(); fein = 1;
+  }
+  for (const q of liste) if (q[2] <= .3) zahl(q);
+  // Was gerade stuerzt, fliegt vor allem anderen vorbei und verschwindet am Rand des Lochs
+  c.save(); c.beginPath(); c.rect(-9, -9, W + 18, H + 18); c.arc(CX, CY, (RS + 3) * Math.max(.01, G), 0, TAU); c.clip('evenodd');
+  for (const q of liste) if (q[2] > .3) zahl(q);
+  c.restore();
+
+  if (tunnel) {
+    // Durch den Tunnel: Die Stunden des Tages fliegen vorbei, eine mit jedem Schlag. Die neue bleibt stehen
+    const seit = h - LOS - .35;
+    for (let i = 0; !dunkel && i < schau.n; i++) {
+      const a = seit - i * schau.takt, neue = i === schau.n - 1;
+      if (a < 0) break;
+      const g = neue ? 66 * (1 - Math.exp(-a * 3.4)) + 9 * Math.sin(a * 26) * Math.exp(-a * 4) : 6 * Math.exp(a * 3.3);
+      if (g < 2 || g > 400) continue;
+      const w = i * 2.4 + 1, ab = neue ? 0 : g * 1.25, text = String(i + 1), x = CX + ab * Math.cos(w) - breite(text, g, .26) / 2, y = CY + ab * .75 * Math.sin(w) - g, da = Math.min(1, g / 16) * (neue ? 1 : Math.min(1, 60 / g));
+      c.globalCompositeOperation = 'source-over';
+      if (g < 130) schrift(text, x, y, g, '#000', gerade, 3 + g / 9, .75 * da, .26);
+      c.globalCompositeOperation = 'lighter';
+      for (let e = 2; e > 0; e--) schrift(text, x - e * g * .05, y - e * g * .07, g, hsl(farbe + i * 47 + e * 60, 62), gerade, 1 + g / 40, .5 * da / e, .26);
+      schrift(text, x, y, g, neue ? hsl(48, 86) : hsl(farbe + i * 47, 76), gerade, 1.4 + g / 22, da, .26);
+    }
+    const hell = dunkel ? .12 + .1 * Math.sin(echt * (flick ? 40 : 6)) : .5 + .5 * klemm(seit / 4), stern = [];      // das Licht am Ende
+    for (let i = 0; i < 24; i++) { const w = i * TAU / 24 + echt, r = (i % 2 ? 4 : 15) * hell * (1 + .25 * Math.sin(echt * 17 + i)); stern.push(CX + r * Math.cos(w), CY + r * Math.sin(w)); }
+    if (dunkel || h < LOS + .35 + (schau.n - 1) * schau.takt) strich(stern, hsl(50, 88), 1.6, 1, true);
+  }
+  if (kommt >= 0 && kommt < 1.3) for (let e = 0; e < 4; e++) {  // die neue Stunde platzt heraus
+    const p = []; for (let i = 0; i < 40; i++) p.push(CX + kommt * (330 - e * 50) * Math.cos(TAU * i / 40), CY + kommt * (330 - e * 50) * Math.sin(TAU * i / 40));
+    strich(p, hsl(farbe + e * 70, 74), 3, 1 - kommt / 1.3, true);
+  }
+
+  // Solange jemand die Zeit anhaelt, wachsen der Sekunde Nachkommastellen und laufen als Spirale ins Loch. Beim Loslassen reisst sie ab und fliegt davon.
+  // Die ersten drei Stellen sind echt, alle weiteren wechseln zu schnell, um sie zu lesen, und flimmern nur
+  const haelt = z.phase === 'faellt' && z.hand, seitStop = z.uhr - z.ab - 3.2;
+  if (haelt) faden = seitStop > 0 ? { n: Math.min(130, 3 * seitStop ** 1.2), R: 35 * G - 15, x: rund(t - z.lag, 1), takt: Math.floor(echt * (flick ? 9 : 2)), ab: null } : null;
+  else if (faden) { if (faden.ab === null) faden.ab = echt; if (echt - faden.ab > 1.7) faden = null; }
+  if (faden) for (let i = 0; i < faden.n; i++) {
+    const p = faden.ab === null ? 0 : Math.max(0, echt - faden.ab - i * .004), r0 = faden.R * Math.exp(-.0062 * i), b = r0 * .092 * (1 + 2.5 * p), r = r0 + 60 * p + 330 * p * p, w = Math.PI / 2 - .42 - i * .128 - 2.4 * p;
+    const a = Math.min(1, faden.n - i) * klemm(1.25 - p) * klemm(r0 / 14), stelle = i === 0 ? '.' : i < 4 ? Math.floor(faden.x * 10 ** i + 1e-7) % 10 : Math.floor(10 * wuerfel(i * 7 + faden.takt));
+    if (a <= 0) continue;
+    const ort = (x, y) => [CX + (r + y) * Math.cos(w) + x * Math.sin(w), CY + (r + y) * Math.sin(w) - x * Math.cos(w)];
+    schrift(stelle, -b / 2, -b, b, i < 4 ? hsl(48, 82) : hsl(farbe * 2 + i * 7, 68), ort, i < 4 ? 1.7 : 1.1, a, .3);
+  }
+
+  // Die gestoppte Zeit: springt gross heraus, bleibt stehen und faellt am Ende selbst ins Loch
+  if (ergebnis) {
+    const a = (uhrMs() - ergebnis.ab) / 1000, auf = Math.max(0, 1 - a / .3), weg = ergebnis.weg ? (uhrMs() - ergebnis.weg) / 800 : 0;
+    if (!ergebnis.weg && a > 9 && z.lag === 0) ergebnis.weg = uhrMs();        // erst wenn alles aufgeholt ist
+    if (weg >= 1) ergebnis = null;
+    else {
+      const b = 23 * (1 + 1.2 * auf * auf) * (1 - .85 * weg * weg), my = 40 + (CY - 40) * weg * weg, x = CX - breite(ergebnis.text, b, .34) / 2, wirbel = (g, w = weg * weg * 2.2) => (x, y) => {
+        const dx = x - CX, dy = (y - my) * g; return [CX + dx * g * Math.cos(w) - dy * Math.sin(w), my + dx * g * Math.sin(w) + dy * Math.cos(w)]; };
+      c.globalCompositeOperation = 'source-over';
+      schrift(ergebnis.text, x, my - b, b, '#000', wirbel(1), 9, .9, .34);
+      c.globalCompositeOperation = 'lighter';
+      for (let e = 3; e > 0; e--) schrift(ergebnis.text, x, my - b, b, hsl(farbe * 3 + e * 60), wirbel(1 + e * .05), 1.1, .4 / e, .34);
+      schrift(ergebnis.text, x, my - b, b, hsl(48, 82), wirbel(1), 2.6, 1, .34);
+    }
+  }
+
+  // Die Sekunden: am Loch rot, langgezogen und wie eingefroren, ihr Licht wickelt sich um den Rand. Beim Aufholen blauweiss
+  const da = frisst ? 1 - klemm((h - 1.2) / 1.6) : tunnel ? 0 : kommt >= 0 ? klemm((kommt - .6) / .5) : 1, ss = zeige(z, t).ss, f = hsl(eil ? 210 : 190 - 185 * nah, eil ? 82 : 68);
+  if (da > 0) {
+    const r = (z.d + 10 + 6 * still + 36 * (G - 1) * nah) * (frisst ? da : 1), skal = (1 + .25 * (G - 1) * nah) * (.25 + .75 * da), lang = skal * (1 + .5 * nah + .45 * still + .25 * eil), enge = skal * (1 - .25 * nah - .06 * still);
+    const ort = w => {
+      const px = CX + r * Math.cos(w), py = CY + r * .95 * Math.sin(w), l = Math.max(1, r), ex = (CX - px) / l, ey = (CY - py) / l;
+      return (x, y) => { const a = x * ex + y * ey, q = -x * ey + y * ex; return [px + a * lang * ex - q * enge * ey, py + a * lang * ey + q * enge * ex]; };
+    };
+    const winkel = z.th + (frisst ? sturz(h / 3.1, 3.25)[2] : .7 * schw), zug = ort(winkel);
+    spur.push(zug(0, 0)); if (spur.length > 26) spur.shift();
+    if (spur.length > 1) strich(spur.flat(), f, 1.2, .5);
+    if (still > .05) for (let g = 6; g > 0; g--) schrift(zwei(ss), -19, -16, 16, hsl(350 + 5 * g, 50), ort(winkel - g * .32), 1.1, .55 * still * (1 - g / 7), .4);
+    c.globalCompositeOperation = 'source-over';
+    c.globalAlpha = .8; c.fillStyle = '#000'; c.beginPath();     // dunkler Grund, damit man sie auch vor der Scheibe liest
+    for (let i = 0; i < 24; i++) c.lineTo(...zug(25 * Math.cos(TAU * i / 24), 22 * Math.sin(TAU * i / 24)));
+    c.fill();
+    schrift(zwei(ss), -19, -16, 16, '#000', zug, 6, .85, .4);
+    c.globalCompositeOperation = 'lighter';
+    schrift(zwei(ss), -19, -16, 16, f, zug, 2.2 + 1.2 * still * puls, 1, .4);
+  } else spur = [];
+  // Was gerade los ist: links das Tempo der Zeit, rechts die laufende Stoppuhr oder wie viele Sekunden noch fehlen
+  if (!schau) {
+    const wie = 'x' + z.rate.toFixed(z.rate < .1 ? 2 : z.rate < 9.95 ? 1 : 0), fehlt = uhrAb !== null ? stopp(uhrMs() - uhrAb, false) : Math.round(z.lag) ? '-' + Math.round(z.lag) : '', bt = breite(wie, 9, .45), bf = breite(fehlt, 9, .45);
+    c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.fillStyle = '#000';
+    c.fillRect(8, 277, bt + 20, 34); if (fehlt) c.fillRect(452 - bf, 277, bf + 20, 34);
+    c.globalCompositeOperation = 'lighter';
+    schrift(wie, 18, 285, 9, f, gerade, 1.3, .9, .45);
+    if (fehlt) schrift(fehlt, 462 - bf, 285, 9, f, gerade, 1.3, .9, .45);
+  }
+  // Zwei Blitze: hinein in den Tunnel und wieder hinaus
+  const blitz = !flick ? 0 : tunnel && !dunkel ? klemm(1 - (h - LOS) / .4) ** 2 : kommt >= 0 ? klemm(1 - kommt / .6) ** 2 : 0;
+  c.globalCompositeOperation = 'source-over';
+  if (blitz > 0) { c.globalAlpha = .95 * blitz; c.fillStyle = '#fff'; c.fillRect(-9, -9, W + 18, H + 18); }
+  c.globalAlpha = 1;
+}
+
+// Klang: Die Musik laeuft auf der angezeigten Zeit. 80 Schlaege mit je drei Schritten gegen das Ticken der Sekunden: vier gegen drei.
+// Bleibt die Zeit stehen, bleibt auch sie stehen: Dann sinkt nur noch ein Ton, immer langsamer, bis er brummt wie ein alter Roehrenverstaerker, und ein Herz schlaegt
+let A = null;
+const SINK = 14, NETZ = Math.log2(50 / 32.7);              // so lange sinkt er, und so hoch liegt das Netzbrummen, 50 Hertz
+function tonAn() {
+  const x = new AudioContext(), aus = x.createGain(), echo = x.createDelay(1), rueck = x.createGain();
+  aus.gain.value = .3; echo.delayTime.value = .375; rueck.gain.value = .42;
+  echo.connect(rueck).connect(echo); echo.connect(aus); const grenze = x.createDynamicsCompressor(); grenze.threshold.value = -8; grenze.ratio.value = 14; aus.connect(grenze).connect(x.destination);
+  const stimme = (art, f, filter, nachEcho) => {
+    const o = x.createOscillator(), g = x.createGain(), q = x.createBiquadFilter();
+    o.type = art; o.frequency.value = f; g.gain.value = 0; q.type = 'lowpass'; q.frequency.value = filter; q.Q.value = 6;
+    o.connect(q).connect(g).connect(aus); if (nachEcho) g.connect(echo);
+    o.start(); return { o, g, q, f, filter };
+  };
+  const rausch = x.createBuffer(1, 4410, 44100), n = rausch.getChannelData(0);
+  for (let i = 0; i < n.length; i++) n[i] = (Math.random() * 2 - 1) * Math.exp(-i / 500);
+  const wind = x.createBuffer(1, 44100, 44100), nw = wind.getChannelData(0);
+  for (let i = 0; i < nw.length; i++) nw[i] = Math.random() * 2 - 1;
+  A = { x, aus, echo, rausch, wind, bass: stimme('sawtooth', 55, 420, false), hell: stimme('square', 440, 1900, true), tief: stimme('sine', 41, 300, false), kick: stimme('sine', 50, 900, false), netz: stimme('sawtooth', 50, 420, false), trafo: stimme('square', 100, 900, false), sinkt: 0, von: 0, nach: 0, n: -1, jn: 0, s: -1, js: 0, h: -1, pos: 0, fall: [] };
+  A.tief.g.gain.value = .3; A.netz.q.Q.value = A.trafo.q.Q.value = .7;
+  // Der sinkende Ton: sieben Stimmen im Oktavabstand, unten blenden sie aus und oben neu ein (nach Shepard und Risset)
+  for (let i = 0; i < 7; i++) {
+    const o = x.createOscillator(), g = x.createGain();
+    o.type = 'triangle'; o.frequency.value = 32.7 * 2 ** i; g.gain.value = 0;
+    o.connect(g).connect(aus); o.start(); A.fall.push({ o, g, i, y: i });
+  }
+}
+const LAUF = [0, 7, 12, 3, 10, 15, 7, 12, 19, 10, 15, 22], GRUND = [0, 0, -4, -2];
+function gong(j, f = 100, laut = 1, d = 1.2) {                // im Stillstand faellt doch noch eine Sekunde. Hoch und kurz: das Ergebnis der Stoppuhr
+  for (const [m, l] of [[1, .4], [2.76, .18], [5.4, .07]]) {
+    const o = A.x.createOscillator(), g = A.x.createGain();
+    o.frequency.value = f * m; g.gain.setValueAtTime(0, A.x.currentTime); g.gain.setValueAtTime(l * laut, j); g.gain.setTargetAtTime(0, j + .01, d / Math.sqrt(m));
+    o.connect(g); g.connect(A.aus); g.connect(A.echo); o.start(j); o.stop(j + 7);
+  }
+}
+function klinge({ zeit: anzeige, rate, still, eil, laut, leise }, dt) {   // laut fuer alles, leise nur fuer die Musik: Das Loch saugt sie mit ein
+  if (!A || A.x.state !== 'running') return;
+  const j = A.x.currentTime, p = Math.min(2, Math.max(.12, Math.pow(rate, .6))), lang = .13 / Math.max(.25, Math.min(3, rate));
+  A.aus.gain.setTargetAtTime(.3 * laut, j, .02); A.tief.g.gain.setTargetAtTime(.3 * leise, j, .08);
+  const an = (v, l, d) => { v.g.gain.cancelScheduledValues(j); v.g.gain.setValueAtTime(l, j); v.g.gain.setTargetAtTime(0, j + .01, d); };
+  const schlag = (von, nach, l, d) => { an(A.kick, l, d); A.kick.o.frequency.cancelScheduledValues(j); A.kick.o.frequency.setValueAtTime(von, j); A.kick.o.frequency.exponentialRampToValueAtTime(nach, j + d); };
+  const n = Math.floor(anzeige * 4);
+  if (n !== A.n && j - A.jn > .045) {                        // auch beim wildesten Aufholen hoert man noch einzelne Toene
+    A.n = n; A.jn = j;
+    const i = rund(n, 12), g = GRUND[rund(Math.floor(n / 24), 4)];
+    A.hell.f = 220 * Math.pow(2, (LAUF[i] + g) / 12); an(A.hell, .09 * leise, lang);
+    if (i % 3 !== 1) { A.bass.f = 55 * Math.pow(2, (g + (i === 8 ? 12 : 0)) / 12); an(A.bass, .42 * leise, lang * 1.5); }
+    if (still < .3 && (i === 0 || i === 6 || i === 9)) schlag(150 * p, 42, .8 * leise, .09);
+  }
+  const s = Math.floor(anzeige);
+  if (s !== A.s && j - A.js > .045) {
+    A.s = s; A.js = j;
+    if (still > .3) gong(j);
+    else { const q = A.x.createBufferSource(), g = A.x.createGain(); q.buffer = A.rausch; q.playbackRate.value = 1.6 * p; g.gain.value = .35 * leise; q.connect(g).connect(A.aus); q.start(); }
+  }
+  const h = Math.floor(echt / HERZ);
+  if (h !== A.h) { A.h = h; if (still > .3) schlag(96, 38, .9 * still, .16); }
+  for (const v of [A.bass, A.hell]) { v.o.frequency.setTargetAtTime(v.f * p, j, .015); v.q.frequency.setTargetAtTime(Math.max(20, v.filter * p * p), j, .05); }
+  // Er sinkt um zweieinhalb bis dreieinhalb Oktaven und kommt genau auf 50 Hertz und dessen Oktaven zur Ruhe
+  if (still < .3) A.sinkt = 0;
+  else { if (!A.sinkt) { A.von = A.pos; A.nach = Math.floor(A.pos - 2.5 - NETZ) + NETZ; } A.sinkt += dt; }
+  const u = klemm(A.sinkt / SINK), brumm = still * sanft((u - .3) / .7), w = 41 * Math.max(.9, p);
+  A.pos = A.sinkt ? A.von + (A.nach - A.von) * (1 - (1 - u) ** 2) : A.pos + dt * (eil ? .4 + 1.4 * eil : -.16);
+  A.tief.o.frequency.setTargetAtTime(w + (50 - w) * brumm, j, .1);
+  A.netz.g.gain.setTargetAtTime(.3 * brumm * (1 + .16 * Math.sin(echt * 4.4) + .1 * Math.random()), j, .05);
+  A.trafo.g.gain.setTargetAtTime(.05 * brumm * (1 + .3 * Math.sin(echt * 2.9)), j, .05);
+  if (Math.random() < dt * 3 * brumm) {                      // Knistern
+    const q = A.x.createBufferSource(), g = A.x.createGain(); q.buffer = A.rausch; q.playbackRate.value = 3 + 4 * Math.random(); g.gain.value = .06 + .16 * Math.random(); q.connect(g).connect(A.aus); q.start();
+  }
+  for (const v of A.fall) {
+    const y = rund(v.i + A.pos, 7), f = 32.7 * 2 ** y;
+    if (Math.abs(y - v.y) > 3) { v.o.frequency.cancelScheduledValues(j); v.o.frequency.setValueAtTime(f, j); } else v.o.frequency.setTargetAtTime(f, j, .02);
+    v.y = y;
+    v.g.gain.setTargetAtTime((.17 * still + .1 * eil) * (Math.sin(Math.PI * y / 7) ** 2 * (1 - y / 11) * (1 - brumm) + 1.3 * brumm * klemm(y / .5) * Math.exp(-((y - 1) ** 2) / 2.2)), j, .06);
+  }
+}
+
+// Ein kurzer Klang mit eigener Tonhoehe von f0 nach f1, nach ab Sekunden, d lang
+function klang(art, f0, f1, laut, d, ab = 0, filter = 0, filter2 = filter, ziel = A.aus) {
+  const x = A.x, j = x.currentTime + ab, g = x.createGain();
+  const o = art === 'rauschen' ? x.createBufferSource() : x.createOscillator();
+  if (art === 'rauschen') { o.buffer = A.wind; o.loop = true; } else { o.type = art; o.frequency.setValueAtTime(f0, j); o.frequency.exponentialRampToValueAtTime(f1, j + d); }
+  g.gain.setValueAtTime(0, x.currentTime); g.gain.setValueAtTime(laut * (d > 1 ? .3 : .01), j); g.gain.exponentialRampToValueAtTime(laut, j + d * (d > 1 ? .75 : .1)); g.gain.exponentialRampToValueAtTime(.001, j + d);
+  if (filter) { const q = x.createBiquadFilter(); q.type = art === 'rauschen' ? 'bandpass' : 'lowpass'; q.Q.value = art === 'rauschen' ? 1.4 : 3; q.frequency.setValueAtTime(filter, j); q.frequency.exponentialRampToValueAtTime(filter2, j + d); o.connect(q).connect(g); } else o.connect(g);
+  g.connect(ziel); o.start(j); o.stop(j + d + .05);
+}
+const toene = () => A && A.x.state === 'running';
+function kreisend(d, runden) {                               // das Geraeusch kreist mit der Zahl ums Ohr: rechts, vorn, links, hinten, immer schneller
+  const p = A.x.createStereoPanner(), g = A.x.createGain(), n = 240, seite = new Float32Array(n), nahe = new Float32Array(n);
+  for (let i = 0; i < n; i++) { const w = runden * TAU * (i / (n - 1)) ** 1.8; seite[i] = .85 * Math.cos(w); nahe[i] = .6 + .4 * Math.sin(w); }
+  p.pan.setValueCurveAtTime(seite, A.x.currentTime, d); g.gain.setValueCurveAtTime(nahe, A.x.currentTime, d);
+  g.connect(p).connect(A.aus); return g;
+}
+const schluerfe = (d, runden) => { const ort = kreisend(d, runden); klang('rauschen', 0, 0, 3.4, d, 0, 480, 2600, ort); klang('sawtooth', 74, 420, .6, d, 0, 420, 2400, ort); };
+function schlucke(ruelps) {                                  // glucks. Alle zehn Minuten war es ein bisschen viel
+  klang('sine', 620, 70, 1.3, .2); klang('triangle', 150, 560, .8, .11, .21);
+  if (ruelps) for (let i = 0; i < 13; i++) klang('sawtooth', 84 - i * 2, 60 - i * 1.5, 1.2, .042, .75 + i * .036, 900 - i * 35);
+}
+const knalle = laut => { klang('sine', 260, 28, 1.2 * laut, .95); klang('rauschen', 0, 0, 2.6 * laut, .9, 0, 3800, 160); };
+
+function druecke(ms) {
+  if (schau) { schau = null; GG = Math.min(2.1, Math.max(KLEIN, G)); }          // die Stoppuhr geht vor
+  druck(z);
+  if (z.phase === 'faellt') { uhrAb = ms; ergebnis = null; echt = Math.ceil((echt + 3.9) / HERZ) * HERZ - 3.9; }    // der erste Herzschlag faellt genau aufs Stehenbleiben
+  else if (uhrAb !== null) fertig(ms);                       // war sie von allein stehen geblieben, hat niemand gestoppt
+  if (!toene()) return;
+  for (const [ab, v, l] of [[0, 2.6, .8], [.045, .9, .5]]) {  // der Knopf der Stoppuhr: klack
+    const q = A.x.createBufferSource(), g = A.x.createGain();
+    q.buffer = A.rausch; q.playbackRate.value = v; g.gain.value = l; q.connect(g).connect(A.aus); q.start(A.x.currentTime + ab);
+  }
+}
+function fertig(ms) {
+  ergebnis = { text: stopp(ms - uhrAb, true), ab: ms }; uhrAb = null;
+  if (toene()) { gong(A.x.currentTime + .06, 784, .5, .4); gong(A.x.currentTime + .18, 1175, .4, .5); }
+}
+function weiter(t, dt) {
+  const h = rund(t, 3600), s = rund(t, 60), vorH = vorT === null ? h : rund(vorT, 3600), vorS = vorT === null ? s : rund(vorT, 60), kreuzt = (alt, neu, x) => alt < x && neu >= x && neu - alt < 1;
+  vorT = t;
+  const ruhig = z.phase === 'frei' && uhrAb === null && !ergebnis;
+  schritt(z, dt, h > 45 && h < 3440);                        // von allein bleibt sie nicht stehen, wenn gleich die volle Stunde kommt
+  if (uhrAb !== null && z.phase !== 'faellt') fertig(uhrMs());   // eine Stunde lang vergessen
+  if (vorH > 3500 && h < 1 && ruhig) schau = { ...schauplan(zeige(z, t).hh), g0: G, zahl: 0 };       // stoppt gerade jemand, faellt die Schau aus
+  if (schau && h >= schau.ende) schau = null;
+  const frisst = schau && h < VOLL, tunnel = schau && h >= VOLL && h < schau.an;
+  spann = ruhig && h >= 3590 ? (h - 3590) / 10 : 0;
+
+  // Wie gross ist das Loch? Mit jeder Minute dicker, und beim Anhalten kommt es naeher. Solange das dauert, kriecht es noch ein Stueck heran
+  if (schau) {
+    const a = h - schau.an;
+    G = GG = frisst ? schau.g0 + (9.6 - schau.g0) * (h / VOLL) ** 7 : tunnel ? .001 : Math.max(.01, KLEIN * (1 - Math.exp(-3.2 * a) * Math.cos(7 * a))); naht = 0;
+  } else {
+    const p = sanft(1 - Math.log(z.u / .3) / Math.log(WEIT / .3)), faellt = z.phase === 'faellt', grund = dick(t) + .4 * spann * spann, vorher = GG;
+    if (faellt) hub = z.hand ? 1 : 0;
+    const ziel = hub ? grund + (2.1 - grund) * p + (faellt ? .35 * (1 - Math.exp(-Math.max(0, z.uhr - z.ab - 4) / 40)) : 0) : grund + .4 * p;
+    GG += (ziel - GG) * (1 - Math.exp(-dt * (ziel > GG ? 4 : 1.6))); naht = Math.min(1.2, (GG - vorher) / Math.max(dt, .001));
+    G = GG + schluckauf(s);
+  }
+  echt += dt; flug += dt * (tunnel ? -10 : Math.min(9, z.rate) + 5 * spann * spann + (frisst ? 8 : 0)); farbe += dt * (18 + 40 * Math.min(6, z.rate) + (tunnel ? 260 : 0));
+  const ziel = (1 - Math.exp(-z.lag / 6)) * (z.holt ? .4 : 1 + .3 * z.still) + .06 * z.still * Math.exp(-(echt % HERZ) * 3.5) + .6 * spann * spann, e = Math.min(dt, .04);
+  sogV += ((ziel - sog) * 60 - sogV * 5) * e; sog += sogV * e;                    // federt beim Loslassen
+
+  if (toene()) {
+    if (vorS > 59 && s < 1) schau ? schluerfe(VOLL - .2, 3.25) : schluerfe(SCHLUCK, 2.25);
+    if (kreuzt(vorS, s, SCHLUCK) && !schau) schlucke(Math.floor(h / 60) % 10 === 0);
+    if (schau) {
+      const n = schlaege(schau, h);
+      if (n > schau.zahl) { const f = 130.8 * 2 ** (([0, 2, 4, 7, 9][(n - 1) % 5] + 12 * Math.floor((n - 1) / 5)) / 12); gong(A.x.currentTime, f, (n === schau.n ? 1.1 : .75) * Math.max(.6, Math.min(2, Math.sqrt(600 / f))), n === schau.n ? .9 : .35); }
+      schau.zahl = n;
+      if (kreuzt(vorH, h, LOS)) knalle(.9);
+      if (kreuzt(vorH, h, schau.an)) { knalle(.6); for (const f of [130.8, 196, 261.6, 392, 523.3]) gong(A.x.currentTime + .02, f, .4, 1); }
+    }
+  }
+  male(t, dt);
+  const satt = SCHLUCK + (Math.floor(h / 60) % 10 === 0 ? 1.4 : .3), leise = !schau ? .3 + .7 * klemm((s - satt) / .9) : tunnel ? .5 : frisst ? 1 - .6 * klemm(h / .4) : .5 + .5 * klemm((h - schau.an) / 2);
+  klinge(tunnel ? { zeit: t + 2.5 * (h - LOS), rate: 3, still: 0, eil: 1, laut: h < LOS ? 0 : 1, leise }
+    : frisst ? { zeit: t, rate: Math.max(.03, 1 - h / 3.1), still: klemm(h / 2.9), eil: 0, laut: h > VOLL - .12 ? 0 : 1, leise }
+    : { zeit: t - z.lag, rate: z.rate, still: z.still, eil: z.holt ? Math.min(1, (z.rate - 1) / 3) : spann, laut: 1, leise }, dt);
+}
+function neuAnfang() { Object.assign(z, neueZeit()); uhrAb = ergebnis = schau = faden = vorT = letzt = null; }
+function bild() {
+  const t = jetzt();
+  let dt = letzt === null ? .016 : t - letzt;
+  if (dt < -80000) dt += 86400;                              // Mitternacht
+  if (uhrAb !== null) dt = Math.max(dt, .001);                // die Stoppuhr laeuft weiter, auch wenn die Seite verdeckt war
+  else if (dt < 0 || dt > .5) { neuAnfang(); dt = .016; }
+  letzt = t;
+  weiter(t, dt);
+  requestAnimationFrame(bild);
+}
+// Zum Ausprobieren: vorspulen, ohne auf die Uhr zu warten
+function springe(ziel) { loch.vor += ziel - jetzt(); neuAnfang(); }
+$('plus').addEventListener('click', () => { const t = jetzt(); let m = Math.floor(t / 60) + (t % 60 > 54 ? 1 : 0); if (m % 60 === 59) m -= 20; springe(m * 60 + 55); });
+$('hour').addEventListener('click', () => springe(Math.floor(jetzt() / 3600) * 3600 + 3589));
+$('now').addEventListener('click', () => { loch.vor = 0; neuAnfang(); });
+$('real').addEventListener('change', e => $('dev').classList.toggle('real', e.target.checked));
+
+// Die Maus zaehlt beim Druecken, der Finger beim Loslassen: Sonst hielte jedes Wischen ueber die Seite die Zeit an
+let maus = false;
+cv.addEventListener('pointerdown', e => { maus = e.pointerType === 'mouse'; if (maus && !e.button) druecke(e.timeStamp + loch.vorMs); });
+cv.addEventListener('click', e => { if (!maus) druecke(e.timeStamp + loch.vorMs); });
+cv.addEventListener('keydown', e => { if (e.key !== ' ' && e.key !== 'Enter') return; e.preventDefault(); if (!e.repeat) druecke(e.timeStamp + loch.vorMs); });
+$('snd').checked = false;                                    // Ton darf ein Browser erst nach einem Klick machen
+$('snd').addEventListener('change', e => { if (e.target.checked && !A) tonAn(); if (A) e.target.checked ? A.x.resume() : A.x.suspend(); });
+document.addEventListener('visibilitychange', () => { if (A) document.hidden || !$('snd').checked ? A.x.suspend() : A.x.resume(); });
+// Hinter dem Schild am Eingang steht sie still
+if (window.CC_GATE) addEventListener('cc-in', () => bild(), { once: true }); else bild();
+}
+</script>
+<footer class="pubfoot"><p><a href="./">All nineteen clocks</a> · <a href="neonbreak.html">← Neon Break Clock</a> · <a href="cheerleader.html">Cheer Clock →</a> · <a href="./#impressum">Imprint</a> · <a href="./#datenschutz">Privacy policy</a></p></footer>
+<script>window.CC_DE={"Warning: flashing lights!":"Achtung, Blitzlicht!","Some of these clocks flicker and flash fast, just like old arcade machines. That can trigger seizures in people with photosensitive epilepsy. If that could be you, please don’t go in.":"Einige dieser Uhren flackern und blitzen schnell, genau wie alte Spielautomaten. Das kann bei Menschen mit lichtempfindlicher Epilepsie Anfälle auslösen. Wenn dich das betreffen könnte, geh bitte nicht hinein.","Enter":"Reingehen","Enter without flicker":"Ohne Flackern reingehen","Even without flicker it still flashes in the shows, mishaps and games. If you feel unwell, look away and close the page.":"Auch ohne Flackern blitzt es in den Shows, Zwischenfällen und Spielen. Wird dir unwohl, schau weg und schließ die Seite.","Imprint":"Impressum","Privacy policy":"Datenschutz","Clocks":"Uhren","← All clocks":"← Alle Uhren","Next: Cheer Clock →":"Nächste: Cheer Clock →","The nineteenth clock: its colon is a black hole, and time runs slower near it. Tap the picture and you stop time.":"Die neunzehnte Uhr: Ihr Doppelpunkt ist ein schwarzes Loch, und in seiner Nähe vergeht die Zeit langsamer. Tipp aufs Bild, und du hältst sie an.","Stop or release time":"Zeit anhalten oder freigeben","3.5″ · 480 × 320":"3,5″ · 480 × 320","+1 minute":"+1 Minute","Show the hour change":"Stundenwechsel zeigen","Real time of day":"Echte Uhrzeit","Sound":"Ton","Flicker (caution: epilepsy)":"Flackern (Vorsicht bei Epilepsie)","Actual size (approx.)":"Echtgröße (ca.)","Stop time":"Zeit anhalten","One tap and the seconds plunge towards the hole until they almost stand still. The next tap sets them free and they catch up. The top of the picture then shows how long you held time.":"Ein Tipp, und die Sekunden stürzen ans Loch, bis sie fast stehen. Der nächste Tipp gibt sie frei, und sie holen alles auf. Oben steht dann, wie lange du die Zeit angehalten hast.","The spiral":"Die Spirale","While you hold time, the second grows more and more decimal places that wind into the hole. The first three are real; the rest would change faster than anyone can read.":"Solange du die Zeit hältst, wachsen der Sekunde immer mehr Nachkommastellen und laufen ins Loch. Die ersten drei stimmen, die übrigen wechseln schneller, als man sie lesen kann.","Every minute":"Jede Minute","The old number circles the hole twice, faster and faster, until it gets swallowed. That makes the hole fatter as the hour goes on.":"Die alte Zahl kreist zweimal ums Loch, immer schneller, bis es sie verschluckt. Davon wird es im Lauf der Stunde dicker.","The hole swallows the whole clock and you fall right through. In the tunnel the hours of the day fly past, one with every stroke.":"Das Loch verschluckt die ganze Uhr, und du fällst hindurch. Im Tunnel fliegen die Stunden des Tages vorbei, eine mit jedem Schlag.","Three notes to every beat, four beats against three ticks. The music runs on the time shown: when the seconds stand still, only one tone is left, sinking until it hums like an old valve amplifier.":"Drei Töne auf jeden Schlag, vier Schläge gegen drei Ticks. Die Musik läuft auf der gezeigten Zeit: Stehen die Sekunden, sinkt nur noch ein Ton, bis er brummt wie ein alter Röhrenverstärker.","x0.01":"x0,01","The bottom left shows how fast time is running right now. The bottom right shows the stopwatch, and after that the seconds still to catch up.":"Unten links steht, wie schnell die Zeit gerade läuft. Unten rechts läuft die Stoppuhr, danach stehen dort die Sekunden, die noch fehlen.","Hours and minutes are always right; they are only unreadable for about 12 seconds on the hour. Now and then the seconds get stuck by themselves and catch up again. Without “Flicker” there are no white flashes and the picture hardly shakes. So far this clock only runs in the browser.":"Stunden und Minuten stimmen immer, nur zur vollen Stunde sind sie etwa 12 Sekunden lang nicht lesbar. Die Sekunden bleiben auch von allein manchmal hängen und holen dann wieder auf. Ohne „Flackern“ gibt es keine weißen Blitze, und das Bild rüttelt kaum. Diese Uhr läuft bisher nur im Browser.","All nineteen clocks":"Alle neunzehn Uhren"};</script>
+<script>
+/* i18n.js - Sprachknopf EN/DE der oeffentlichen Galerie, von build.js in jede Seite eingebettet (am Ende von <body>).
+   Das HTML ist englisch (Standard). window.CC_DE haelt fuer genau diese Seite: englischer Text -> deutscher Text.
+   Die Wahl steht in localStorage 'cc-lang' und wird nur nach einem Klick gespeichert.
+   Texte, die die Seite spaeter selbst setzt (Display-Unterschrift), zieht ein MutationObserver nach;
+   ins Bild gezeichnete Woerter und das Vorlese-Etikett der Uhr fragen window.LANG. */
+(function () {
+  'use strict';
+  var KEY = 'cc-lang', DE = window.CC_DE || {}, EN = {}, cur = 'en', has = Object.prototype.hasOwnProperty, k;
+  for (k in DE) if (has.call(DE, k)) EN[DE[k]] = k;
+  var ATTRS = ['aria-label', 'title', 'alt'];
+
+  function tr(s, map) {
+    var t = s.replace(/\s+/g, ' ').trim();
+    if (!t || !has.call(map, t)) return null;
+    return /^\s*/.exec(s)[0] + map[t] + /\s*$/.exec(s)[0];
+  }
+  function apply(root, map) {
+    var v, i, j;
+    if (root.nodeType === 3) { if ((v = tr(root.nodeValue, map)) !== null) root.nodeValue = v; return; }
+    if (root.nodeType !== 1) return;
+    var w = document.createTreeWalker(root, 4 /* nur Text */), n;
+    while ((n = w.nextNode())) {
+      var p = n.parentNode ? n.parentNode.nodeName : '';
+      if (p === 'SCRIPT' || p === 'STYLE') continue;
+      if ((v = tr(n.nodeValue, map)) !== null) n.nodeValue = v;
+    }
+    var els = [root].concat(Array.prototype.slice.call(root.querySelectorAll('[aria-label],[title],[alt]')));
+    for (i = 0; i < els.length; i++) for (j = 0; j < ATTRS.length; j++) {
+      var a = els[i].getAttribute(ATTRS[j]);
+      if (a !== null && (v = tr(a, map)) !== null) els[i].setAttribute(ATTRS[j], v);
+    }
+  }
+  function set(l, save) {
+    if (l !== cur) {
+      var map = l === 'de' ? DE : EN, t;
+      apply(document.body, map);
+      if ((t = tr(document.title, map)) !== null) document.title = t;
+      cur = l;
+    }
+    window.LANG = l;
+    document.documentElement.lang = l;
+    var b = document.querySelectorAll('.lang button[data-lang]');
+    for (var i = 0; i < b.length; i++) b[i].setAttribute('aria-pressed', String(b[i].getAttribute('data-lang') === l));
+    if (save) try { localStorage.setItem(KEY, l); } catch (e) { /* privates Fenster: dann eben nur fuer diese Seite */ }
+    document.documentElement.classList.remove('cc-wait');
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('.lang button[data-lang]') : null;
+    if (b) set(b.getAttribute('data-lang') === 'de' ? 'de' : 'en', true);
+  });
+  if (window.MutationObserver) new MutationObserver(function (ms) {
+    if (cur !== 'de') return;
+    for (var i = 0; i < ms.length; i++) for (var j = 0; j < ms[i].addedNodes.length; j++) apply(ms[i].addedNodes[j], DE);
+  }).observe(document.body, { childList: true, subtree: true });
+  addEventListener('storage', function (e) { if (e.key === KEY) set(e.newValue === 'de' ? 'de' : 'en', false); });
+
+  var want = 'en';
+  try { if (localStorage.getItem(KEY) === 'de') want = 'de'; } catch (e) { /* kein Speicher: Englisch */ }
+  set(want, false);
+})();
+</script>
+<script>
+/* gate.js - das Epilepsie-Schild am Eingang, von build.js ganz ans Ende jeder Seite gesetzt.
+   Ein Klick gilt fuer den ganzen Besuch, also bis der Tab zu ist: sessionStorage 'cc-in' ist 1 (mit) oder 0 (ohne Flackern).
+   Wer schon drin ist, sieht kein Schild: das klaert ein Skript im Kopf der Seite vor dem ersten Bild (window.CC_FLICK, window.CC_GATE).
+   Stark blitzende Uhren stehen bis dahin still. Los geht es mit freeze(false) oder, bei den Seiten mit player.js, mit dem Ereignis cc-in. */
+(function () {
+  'use strict';
+  var d = document, g = d.getElementById('gate'), f = d.getElementById('flick'), u = window.UHR || window.VKdbg;
+
+  function nix() {}
+  function merke(v) {
+    window.CC_FLICK = v;
+    try { sessionStorage.setItem('cc-in', v); } catch (e) { /* kein Speicher: gilt dann nur fuer diese Seite */ }
+  }
+  function los() {
+    var an = window.CC_FLICK !== '0';
+    if (f && f.checked !== an) { f.checked = an; f.dispatchEvent(new Event('change')); }
+    if (u && u.freeze) u.freeze(false);
+  }
+  function rein(v) {
+    var h = d.querySelector('h1');
+    merke(v);
+    window.CC_GATE = false;
+    d.documentElement.classList.remove('cc-gate');
+    if (!f) removeEventListener('unload', nix);
+    los();
+    dispatchEvent(new Event('cc-in'));
+    h.tabIndex = -1;
+    h.focus({ preventScroll: true });
+  }
+
+  d.getElementById('gtA').addEventListener('click', function () { rein('1'); });
+  d.getElementById('gtB').addEventListener('click', function () { rein('0'); });
+  if (f) f.addEventListener('change', function () { if (!window.CC_GATE) merke(f.checked ? '1' : '0'); });
+  /* Zurueck-Knopf: die Seite kommt so wieder, wie sie war. Inzwischen kann das Schild weggeklickt oder das Haekchen geaendert sein.
+     Laedt der Browser sie neu, stellt er das Haekchen erst nach diesem Skript wieder auf den alten Stand: darum hier noch einmal */
+  addEventListener('pageshow', function (e) {
+    var v = null;
+    if (!e.persisted) { if (!window.CC_GATE) los(); return; }
+    try { v = sessionStorage.getItem('cc-in'); } catch (x) { return; }
+    if (v === null) return;
+    if (window.CC_GATE) rein(v); else { window.CC_FLICK = v; los(); }
+  });
+  /* Firefox gibt einer Seite aus dem Zurueck-Speicher den sessionStorage von damals mit: Das Schild kaeme noch einmal, und wer das Flackern
+     inzwischen in einer anderen Uhr abgeschaltet hat, bekaeme es zurueck. Mit einem unload-Lauscher hebt Firefox die Seite nicht auf,
+     sondern laedt sie beim Zurueckgehen neu. Noetig ist das nur mit Haekchen oder solange das Schild steht; Chrome macht es von selbst richtig. */
+  if (/ Firefox\//.test(navigator.userAgent) && (f || window.CC_GATE)) addEventListener('unload', nix);
+  if (window.CC_GATE) g.focus({ preventScroll: true }); else los();
+})();
+</script>
+</body>
+</html>
