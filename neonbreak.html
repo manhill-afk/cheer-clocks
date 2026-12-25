@@ -162,7 +162,7 @@ button:hover{background:var(--ink);color:var(--bg)}
 
 <script>
 {
-window.CC_CLOCK={"js":"device/clock.js?v=7e2f512d62","wasm":"device/clock.wasm?v=739e724b4f","size":3991221};
+window.CC_CLOCK={"js":"device/clock.js?v=6de74b53f7","wasm":"device/clock.wasm?v=e59b08be7c","size":4036840};
 /* player.js - laesst das Programm der echten Uhr im Browser laufen: C++ als WebAssembly, die Bruecke steht in firmware/menue-test/glue.cpp.
    build.js setzt es in die Seiten aus public/pages/ ein, dazu als window.CC_CLOCK, wo das Programm liegt und wie gross es ist. */
 const $ = id => document.getElementById(id), W = 480, H = 320;
@@ -216,10 +216,25 @@ function player(o) {
     if (o.bild) o.bild(M, t);
   }
 
+  /* Der Himmel der Vektor-Uhr steht ueber einer Stadt in der Zeitzone des Besuchers, sonst passte er nicht zur Uhrzeit. Gelesen wird die Zeitzone hier, sie geht nirgendwohin */
+  function stadt(M) {
+    const ab = m => -new Date(2027, m, 1).getTimezoneOffset(), p = M._g_bahnText(), wo = $('ort');
+    let z = '';
+    try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { /* dann nach der Uhrzeit */ }
+    const b = new TextEncoder().encode(z.slice(0, 80));
+    M.HEAPU8.set(b, p);
+    M.HEAPU8[p + b.length] = 0;
+    M._g_ort(ab(0), ab(6));
+    if (!wo) return;
+    const zeig = () => { wo.textContent = M.UTF8ToString(M._g_ortName(window.LANG === 'de' ? 1 : 0)); };
+    zeig();
+    new MutationObserver(zeig).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  }
   function los() {                                   /* geladen und am Warnschild vorbei */
     if (!P.M || P.an || window.CC_GATE) return;
     const M = P.M;
     M._g_flackern($('flick').checked ? 1 : 0);
+    stadt(M);
     M._g_anfang(window.LANG === 'de' ? 1 : 0, o.opt.snd ? 1 : 0, o.blatt);
     if (o.start && o.start(M) === 'ohne Namen') titel = M._g_titel();
     P.an = true;

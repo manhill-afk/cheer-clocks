@@ -1069,7 +1069,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(opt));}catch(e){}};
 const WL=WELT;let VB=Date.now(),VR=performance.now(),VK=opt.sp?60/opt.sp:1,shown=null,ariaT=0,LAST=0,incNext=0,lastInc='',gagReq=null,NIGHT=false;
 const vnow=T=>VB+((T===undefined?performance.now():T*1000)-VR)*VK;
 function setSpeed(sp){const v=vnow();VR=performance.now();VB=sp?v:Date.now();VK=sp?60/sp:1;}
-function timeStr(){const d=new Date(vnow());let h=d.getHours();if(opt.h12){h%=12;if(!h)h=12;}let hs=String(h).padStart(2,'0');if(!opt.lead&&hs[0]==='0')hs=' '+hs[1];return hs+String(d.getMinutes()).padStart(2,'0');}
+function timeStr(v=vnow()){const d=new Date(v);let h=d.getHours();if(opt.h12){h%=12;if(!h)h=12;}let hs=String(h).padStart(2,'0');if(!opt.lead&&hs[0]==='0')hs=' '+hs[1];return hs+String(d.getMinutes()).padStart(2,'0');}
 function update(T){const s=timeStr();if(shown===null){shown=s;WL.setTime(s,T,true);if(WL.intro&&!RM&&opt.intro!==false)WL.intro(s,T);return;}if(s===shown||WL.busy())return;
   /* genau auf die Sekunde legen, nicht auf das naechste Bild */
   const late=(vnow(T)%60000)/1000/VK,t0=late>=0&&late<.25?T-late:T,full=s.slice(0,2)!==shown.slice(0,2)&&s.slice(2)==='00';shown=s;if(full){WL.startHour(s,t0,{hour:new Date(vnow()).getHours()});return;}WL.setTime(s,t0,false);}
