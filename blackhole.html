@@ -742,6 +742,39 @@ function heim() {
   if (z.phase === 'faellt') { z.hand = true; z.phase = 'steigt'; runde(z); if (uhrAb !== null) fertig(uhrMs()); }
 }
 function neuAnfang() { Object.assign(z, neueZeit()); uhrAb = ergebnis = schau = faden = vorT = letzt = null; }
+// Zu Beginn geht die Roehre an, wie bei der Vektor-Uhr: Aus einem Lichtpunkt springt das Bild auf, schiesst ueber und wabert aus. Dafuer liegt zwei Sekunden lang
+// eine zweite Leinwand davor und zeigt das fertige Bild in Spalten verbogen. Darunter laufen die Leuchtspuren ungestoert weiter
+const AN = 2;
+let davor = null, anT = null;
+function roehreAn(ms) {
+  if (anT === null) {
+    anT = ms;
+    davor = document.createElement('canvas');
+    davor.width = 960; davor.height = 640;
+    davor.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none';
+    cv.after(davor);
+  }
+  const e = (ms - anT) / 1000;
+  if (e >= AN) { davor.remove(); davor = null; return; }
+  const g = davor.getContext('2d'), fl = flackert(), k = Math.exp(-3 * e);
+  const breit = 1 - Math.exp(-15 * e) + .08 * k * Math.sin(19 * e), hoch = 1 - Math.exp(-4 * e) * (fl ? Math.cos(14 * e) : 1);
+  const dreh = (fl ? .95 : .3) * Math.exp(-2.2 * e) * Math.sin(15 * e) * Math.min(1, (AN - e) * 2), hell = Math.min(1, .12 + 2.2 * e) * (fl ? 1 + .3 * k * Math.sin(28 * e) : 1);
+  g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+  g.fillStyle = '#000'; g.fillRect(0, 0, 960, 640);
+  if (breit > .01 && hoch > .004) {
+    g.globalAlpha = Math.min(1, hell);
+    for (let x = 0; x < 960; x += 3) {
+      const d = x + 1.5 - 480, q = 480 + (d - 1.5) / breit, u = d / 480;
+      if (q < 0 || q + 3 / breit > 960) continue;
+      g.drawImage(cv, q, 0, 3 / breit, 640, x, 320 + d * Math.sin(dreh * u * u) - 320 * hoch, 3, 640 * hoch);
+    }
+  }
+  if (e < .3) {                                              // der Lichtpunkt, aus dem alles kommt
+    const a = 1 - e / .3, r = 26 + 700 * e, l = g.createRadialGradient(480, 320, 0, 480, 320, r);
+    l.addColorStop(0, '#fff'); l.addColorStop(.12, '#cfe6ff'); l.addColorStop(.4, '#4c6cff55'); l.addColorStop(1, '#0000');
+    g.globalCompositeOperation = 'lighter'; g.globalAlpha = a * a; g.fillStyle = l; g.fillRect(480 - r, 320 - r, 2 * r, 2 * r);
+  }
+}
 function bild() {
   const t = jetzt();
   let dt = letzt === null ? .016 : t - letzt;
@@ -750,6 +783,7 @@ function bild() {
   else if (dt < 0 || dt > .5) { neuAnfang(); dt = .016; }
   letzt = t;
   weiter(t, dt);
+  if (davor || (anT === null && !window.CC_GATE)) roehreAn(performance.now());   // erst wenn das Warnschild weg ist, sonst saehe es niemand
   requestAnimationFrame(bild);
 }
 // Zum Ausprobieren: vorspulen, ohne auf die Uhr zu warten
