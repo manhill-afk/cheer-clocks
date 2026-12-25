@@ -4,7 +4,7 @@ Nineteen animated digital clocks. In almost all of them every digit is made of f
 
 **Try them:** https://manhill-afk.github.io/cheer-clocks/
 
-**The real clock:** https://manhill-afk.github.io/cheer-clocks/device.html runs the program of the actual device in your browser, with six clocks, two games and a menu made of light.
+**The real clock:** https://manhill-afk.github.io/cheer-clocks/device.html runs the program of the actual device in your browser, with seven clocks, two games and a menu made of light.
 
 **The games:** in [EYEBALL](https://manhill-afk.github.io/cheer-clocks/device.html#eyeball) you play ball with an eye that sees everything, in [MIA](https://manhill-afk.github.io/cheer-clocks/device.html#mia) you roll dice and lie, against the computer or as two players sharing one device.
 
@@ -34,7 +34,7 @@ The pages run right in your browser, on your phone too. Turn on the sound on any
 | 18 | [Neon Break Clock](https://manhill-afk.github.io/cheer-clocks/neonbreak.html) | The Breakdance Clock in neon light: glowing stick figures dance the digits to an electro beat of their own, with a llama on the decks and two sheep in the crowd. On the hour everyone freezes in the strobe light and then jumps off. |
 | 19 | [Black Hole Clock](https://manhill-afk.github.io/cheer-clocks/blackhole.html) | The colon is a black hole: it slows down the seconds, eats every old minute and gets fatter from it. Tap it and time almost stands still. On the hour it swallows the whole clock and you fall right through. |
 
-The faces are made for a small desk clock: an ESP32-S3 board with a 3.5″ display (480 × 320 pixels) and a speaker. Six clocks, two games and the menu already run on it, and the other clocks are to follow one by one.
+The faces are made for a small desk clock: an ESP32-S3 board with a 3.5″ display (480 × 320 pixels) and a speaker. Seven clocks, two games and the menu already run on it, and the other clocks are to follow one by one.
 
 **Deutsch:** Neunzehn animierte Digitaluhren, bei fast allen besteht jede Ziffer aus Figuren. Dazu läuft unter „The real clock“ das Programm der echten Uhr, mit den Spielen EYEBALL und MIA. Die Seiten laufen direkt im Browser, auch auf dem Handy. Achtung, einige Uhren blitzen und flackern schnell. Der Knopf EN/DE oben auf jeder Seite schaltet auf Deutsch um.
 
