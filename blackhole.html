@@ -198,7 +198,7 @@ function schritt(z, dt, darf = true) {
     z.th = z.thAb + (z.thBis - z.thAb) * p * p * (3 - 2 * p);
   } else {                                               // sie kreist, und auch das bleibt fast stehen: genau ueber oder unter dem Loch, da liest man sie gut
     z.th += dt * 1.15 * Math.pow(45 / (z.d + 10), 1.5) * Math.min(1, .04 + z.rate * 2.2);
-    const halt = HALB + Math.ceil((z.th - HALB) / Math.PI - .02) * Math.PI;
+    const halt = HALB + Math.ceil((z.th - HALB) / Math.PI - .15) * Math.PI;     // ist sie ein kleines Stueck weitergekrochen, bleibt sie trotzdem hier
     z.th += Math.min(dt * 1.2 * z.still, (halt - z.th) * (1 - Math.exp(-dt * 1.5 * z.still)));
   }
 }
@@ -454,19 +454,23 @@ function male(t, dt) {
     schrift(stelle, -b / 2, -b, b, fest === 1 ? hsl(48, 82) : hsl(farbe * 2 + i * 7, 68 + 26 * fest), ort, fest === 1 ? 1.7 : 1.1 + 1.2 * fest, a, .3);
   }
 
-  // Die gestoppte Zeit: springt gross heraus, bleibt stehen und faellt am Ende selbst ins Loch
+  // Die gestoppte Zeit: springt gross heraus, bleibt stehen und fliegt am Ende in einem Stueck von uns weg in die Tiefe, mitten ins Loch
   if (ergebnis) {
-    const a = (uhrMs() - ergebnis.ab) / 1000, auf = Math.max(0, 1 - a / .3), weg = ergebnis.weg ? (uhrMs() - ergebnis.weg) / 800 : 0;
+    const a = (uhrMs() - ergebnis.ab) / 1000, auf = Math.max(0, 1 - a / .3), weg = ergebnis.weg ? (uhrMs() - ergebnis.weg) / 1900 : 0;
     if (!ergebnis.weg && a > 9 && z.lag === 0) ergebnis.weg = uhrMs();        // erst wenn alles aufgeholt ist
     if (weg >= 1) ergebnis = null;
     else {
-      const b = 23 * (1 + 1.2 * auf * auf) * (1 - .85 * weg * weg), my = 40 + (CY - 40) * weg * weg, x = CX - breite(ergebnis.text, b, .34) / 2, wirbel = (g, w = weg * weg * 2.2) => (x, y) => {
-        const dx = x - CX, dy = (y - my) * g; return [CX + dx * g * Math.cos(w) - dy * Math.sin(w), my + dx * g * Math.sin(w) + dy * Math.cos(w)]; };
+      // Groesse und Abstand zur Mitte schrumpfen im selben Mass: So sieht es nach Tiefe aus. Was sie hinter sich herzieht, ist noch naeher bei uns
+      const bild = (p, farb, dicke, a) => {
+        const g = 1 - .95 * p ** 2.2, b = 23 * (1 + 1.2 * auf * auf) * g, my = CY - (CY - 40) * g;
+        schrift(ergebnis.text, CX - breite(ergebnis.text, b, .34) / 2, my - b, b, farb, gerade, dicke * (.3 + .7 * g), a, .34);
+      };
+      const rot = klemm((weg - .45) / .5), da = klemm((1 - weg) / .12);       // zum Loch hin wird ihr Licht rot, wie bei allem, was hineinfaellt
       c.globalCompositeOperation = 'source-over';
-      schrift(ergebnis.text, x, my - b, b, '#000', wirbel(1), 9, .9, .34);
+      bild(weg, '#000', 9, .9 * da);
       c.globalCompositeOperation = 'lighter';
-      for (let e = 3; e > 0; e--) schrift(ergebnis.text, x, my - b, b, hsl(farbe * 3 + e * 60), wirbel(1 + e * .05), 1.1, .4 / e, .34);
-      schrift(ergebnis.text, x, my - b, b, hsl(48, 82), wirbel(1), 2.6, 1, .34);
+      for (let e = 3; e > 0; e--) bild(Math.max(0, weg - .05 * e), hsl(farbe * 3 + e * 60), 1.1, .4 / e * da);
+      bild(weg, hsl(48 - 44 * rot, 82 - 16 * rot), 2.6, da);
     }
   }
 
