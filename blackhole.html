@@ -144,13 +144,19 @@ const RS = 34, WEIT = 88, FERN = RS + WEIT;
 const RAND = .003;                                       // naeher kommt die Uhr dem Loch nie. Dort dauert eine Sekunde anderthalb Minuten
 const FROST = 2.2;                                       // haelt jemand die Zeit an, friert sie ein: alle fuenf Sekunden wird sie noch zehnmal langsamer
 const SANFT = 3;                                         // auf den letzten drei fehlenden Sekunden bremst sie, bis sie wieder normal laeuft
+const rund = (x, n) => ((x % n) + n) % n;
 const wuerfel = n => { const x = Math.sin(n * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };
 // u Abstand vom Rand des Lochs, rate Tempo der Zeit, lag so viele Sekunden fehlen, still 0..1 fast Stillstand, th Winkel, n der wievielte Fall,
 // schub 1 beim Aufholen, auf den letzten Sekunden sanft bis 0. ganz: Jemand hat sie angehalten, dann haengen auch Stunden und Minuten nach, und zwar steh Sekunden
-const neueZeit = () => ({ lag: 0, steh: 0, ganz: false, a: null, m: 0, faelle: [], seit: 99, raff: 1, kraft: 1, dehn: 1, neu: null, runter: false, u: WEIT, d: FERN, th: Math.PI / 2, rate: 1, still: 0, eilt: 0, schub: 0, holt: false, phase: 'frei', uhr: 0, ab: 0, bis: 15, n: 0, hand: false, uAb: WEIT, thAb: 0, thBis: 0 });
-// Auf Druck geht es in einer Runde hinein und in einer Runde heraus. Beides endet unten in der Mitte, da liest man sie gut
+const neueZeit = () => ({ lag: 0, steh: 0, ganz: false, a: null, m: 0, faelle: [], seit: 99, raff: 1, kraft: 1, dehn: 1, neu: null, runter: false, u: WEIT, d: FERN, th: Math.PI / 2, rate: 1, still: 0, eilt: 0, schub: 0, holt: false, phase: 'frei', uhr: 0, ab: 0, bis: 15, n: 0, hand: false, w: 0, thAb: 0, wAb: 0, thBis: 0, dauer: 0, fahrt: 0 });
+// Auf Druck geht es in einer Runde hinein und in einer Runde heraus. Beides endet unten in der Mitte, da liest man sie gut. Heraus geht es auch von allein so
 const HALB = Math.PI / 2;
-const runde = z => { z.uAb = z.u; z.thAb = z.th; z.thBis = HALB + Math.ceil((z.th + HALB) / (4 * HALB) - 1e-6) * 4 * HALB; };
+// Sie nimmt den Schwung mit, den sie gerade hat, und rollt unten aus. Rueckwaerts geht es nie: Ist sie dafuer zu schnell, dreht sie noch eine Runde
+const runde = z => {
+  z.dauer = Math.max(2.2, z.phase === 'steigt' ? Math.log((WEIT / Math.min(40, z.u) - 1) / (WEIT / 40 - 1)) / (z.hand ? 5 : 4.5) : Math.log(z.u / .3) / 1.5);     // so lange braucht auch der Weg hinein oder heraus
+  z.fahrt = 0; z.thAb = z.th; z.wAb = Math.max(0, z.w); z.thBis = HALB + Math.ceil((z.th + HALB) / (4 * HALB) - 1e-6) * 4 * HALB;
+  while (z.wAb * z.dauer > 2.8 * (z.thBis - z.thAb)) z.thBis += 4 * HALB;
+};
 // Wie eine Stoppuhr: Ein Druck haelt die Zeit fast an, der naechste gibt sie frei, auch wenn sie von allein gefallen war. Vergisst man sie, kommt sie nach einer Stunde frei
 function druck(z) {
   const steht = z.phase === 'faellt' && (z.hand || z.rate < .3);        // faellt sie gerade erst von allein, laeuft sie fuers Auge noch: Dann haelt der Druck sie an
@@ -159,18 +165,27 @@ function druck(z) {
   else { z.phase = 'faellt'; z.ab = z.uhr; z.bis = z.uhr + 3600; z.ganz = true; }
   runde(z);
 }
+// Faellt sie von allein, dreht sie zwei Runden ums Loch: die erste flott, die zweite immer zaeher. Nach RUHE Sekunden steht sie unten
+const RUHE = 12, naeher = (u, a, dt) => Math.max(RAND, u * Math.exp(-dt * .75 * Math.min(1, .15 + a / 1.2)));
+const zeitlupe = u => Math.min(1, Math.sqrt(u / (RS + u) / (WEIT / FERN)));            // Schwarzschild: so viel langsamer geht eine Uhr in diesem Abstand
+const kreist = a => 1 - (1 - Math.min(1, a / RUHE) ** 1.448) ** 2.4;
+// So viele Sekunden hat sie dabei nach a Sekunden schon verloren. Vorher ausgerechnet, damit es auf jedem Bildschirm gleich ist
+const VERLUST = [0]; for (let i = 0, u = WEIT, l = 0; i < 240 * (RUHE + 2); i++) { u = naeher(u, i / 240, 1 / 240); l += (1 - zeitlupe(u)) / 240; VERLUST.push(l); }
+const verlust = a => { const x = Math.max(0, a) * 240, i = Math.min(VERLUST.length - 2, Math.floor(x)); return VERLUST[i] + (VERLUST[i + 1] - VERLUST[i]) * (x - i); };
+// So lange ist es her, dass sie haette losfallen muessen, damit genau beim Stehenbleiben die Sekunde umspringt und die Musik bei der Eins ankommt
+const verspaetet = t => rund(t + RUHE - verlust(RUHE), 3);
 // dt seit dem letzten Mal
-// darf: Sie darf jetzt von allein stehen bleiben
-function schritt(z, dt, darf = true) {
+// darf: Sie darf jetzt von allein stehen bleiben. seit: Eigentlich ist sie schon vor so vielen Sekunden losgefallen
+function schritt(z, dt, darf = true, seit = 0) {
   z.uhr += dt;
   if (z.phase === 'frei' && z.uhr >= z.bis && darf) {     // von allein: meistens eine gute halbe Minute, jedes dritte Mal anderthalb bis zwei
-    z.phase = 'faellt'; z.hand = false; z.ab = z.uhr;
+    z.phase = 'faellt'; z.hand = false; z.ab = z.uhr - seit; z.thAb = z.th; z.thBis = HALB + (Math.round((z.th - HALB) / (4 * HALB)) + 2) * 4 * HALB;
     z.bis = z.uhr + (z.n % 3 === 2 ? 95 + 30 * wuerfel(z.n) : 32 + 16 * wuerfel(z.n));
     z.n++;
   } else if (z.phase === 'faellt' && z.uhr >= z.bis) { z.phase = 'steigt'; runde(z); }
 
   // Der Fall: Von weitem gesehen kommt sie dem Rand immer naeher und nie an. Heraus geht es genauso, erst zaeh, dann schlagartig. Auf einen Druck hin geht beides schneller
-  if (z.phase === 'faellt') z.u = Math.max(RAND, z.u * Math.exp(-dt * (z.hand ? 1.5 : .75 * Math.min(1, .15 + (z.uhr - z.ab) / 1.2))));
+  if (z.phase === 'faellt') z.u = z.hand ? Math.max(RAND, z.u * Math.exp(-dt * 1.5)) : naeher(z.u, z.uhr - z.ab, dt);
   else z.u = WEIT / (1 + (WEIT / z.u - 1) * Math.exp(-(z.hand ? 5 : 4.5) * dt));
   z.d = RS + z.u;
 
@@ -185,25 +200,23 @@ function schritt(z, dt, darf = true) {
   } else if (draussen) {
     z.rate = 1;
     if (z.phase === 'steigt') { z.phase = 'frei'; z.ganz = false; z.steh = 0; z.bis = z.uhr + 25 + 35 * wuerfel(z.n + .5); }
-  } else {                                               // Schwarzschild: so viel langsamer geht eine Uhr in diesem Abstand
-    z.rate = Math.min(1, Math.sqrt((z.u / z.d) / (WEIT / FERN)));
+  } else {
+    z.rate = zeitlupe(z.u);
     if (z.ganz && z.phase === 'faellt') z.rate *= Math.exp(-Math.max(0, z.uhr - z.ab - 7) / FROST);
-    z.lag += (1 - z.rate) * dt; if (z.ganz) z.steh += (1 - z.rate) * dt;
+    if (z.phase === 'faellt' && !z.hand && z.uhr - z.ab < RUHE + 2) z.lag = Math.max(z.lag, verlust(z.uhr - z.ab)); else z.lag += (1 - z.rate) * dt;
+    if (z.ganz) z.steh += (1 - z.rate) * dt;
   }
   z.still = z.holt ? 0 : 1 - Math.min(1, z.rate / .2);
 
-  if (draussen) z.th += (HALB + Math.round((z.th - HALB) / (4 * HALB)) * 4 * HALB - z.th) * (1 - Math.exp(-dt * 2.2));   // geparkt wird unten in der Mitte
-  else if (z.hand) {
-    const p = Math.min(1, Math.abs(Math.log(z.u / z.uAb)) / Math.max(.7, Math.abs(Math.log((z.phase === 'faellt' ? .3 : 40) / z.uAb))));
-    z.th = z.thAb + (z.thBis - z.thAb) * p * p * (3 - 2 * p);
-  } else {                                               // sie kreist, und auch das bleibt fast stehen: genau ueber oder unter dem Loch, da liest man sie gut
-    z.th += dt * 1.15 * Math.pow(45 / (z.d + 10), 1.5) * Math.min(1, .04 + z.rate * 2.2);
-    const halt = HALB + Math.ceil((z.th - HALB) / Math.PI - .15) * Math.PI;     // ist sie ein kleines Stueck weitergekrochen, bleibt sie trotzdem hier
-    z.th += Math.min(dt * 1.2 * z.still, (halt - z.th) * (1 - Math.exp(-dt * 1.5 * z.still)));
-  }
+  const vorher = z.th;
+  if (z.fahrt < z.dauer) {
+    z.fahrt = Math.min(z.dauer, z.fahrt + dt); const q = z.fahrt / z.dauer;
+    z.th = z.thAb + (z.thBis - z.thAb) * q * q * (3 - 2 * q) + z.wAb * z.dauer * q * (1 - q) ** 2;
+  } else if (draussen) z.th += (HALB + Math.round((z.th - HALB) / (4 * HALB)) * 4 * HALB - z.th) * (1 - Math.exp(-dt * 2.2));   // geparkt wird unten in der Mitte
+  else if (!z.hand && z.phase === 'faellt') z.th = z.thAb + (z.thBis - z.thAb) * kreist(z.uhr - z.ab);
+  z.w = (z.th - vorher) / Math.max(dt, 1e-6);
 }
 // Von allein haelt das Loch nur die Sekunden fest, Stunden und Minuten stimmen dann weiter. Haelt aber jemand die Zeit an, steht die ganze Uhrzeit
-const rund = (x, n) => ((x % n) + n) % n;
 const zeige = (z, t) => ({ hh: Math.floor(rund(t - z.steh, 86400) / 3600), mm: Math.floor(rund(t - z.steh, 3600) / 60), ss: Math.floor(rund(t - z.lag, 60)) });
 
 // ---- Das Loch frisst die Zeit. t in Sekunden des Tages
@@ -258,6 +271,10 @@ function zahlen(z, t, schau) {
 }
 // Stoppuhr: Millisekunden als 1:23.4, abgeschnitten wie bei jeder Stoppuhr
 const stopp = (ms, genau) => { const z = Math.floor(Math.max(0, ms) / 100), s = Math.floor(z / 10); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') + (genau ? '.' + z % 10 : ''); };
+// Am Ende frisst das Loch auch die gestoppte Zeit, Ziffer fuer Ziffer: erst die Zehntel, zuletzt die Minuten. Punkt und Doppelpunkt haengen an der Ziffer dahinter.
+// s Sekunden seit dem Start, k die wievielte Ziffer von hinten. Jede fliegt FLUG Sekunden, alle STUFE Sekunden reisst die naechste ab, und HAPPS Sekunden nach ihrem Start ist sie am Loch
+const FLUG = 1.5, STUFE = .5, HAPPS = 1.3;
+const ziffern = text => text.match(/[:.]?\d/g), fern = (s, k) => klemm((s - k * STUFE) / FLUG), happse = (s, n) => Math.max(0, Math.min(n, 1 + Math.floor((s - HAPPS) / STUFE + 1e-9)));
 // ZEIT-ENDE
 
 const Z = [
@@ -331,7 +348,8 @@ function male(t, dt) {
   const gegen = tunnel ? 1 : sanft(2 * z.schub);               // 1: alles fliegt nach aussen, 0: alles faellt hinein. Dreht sich beim Auslaufen langsam um
   const schw = schau ? 0 : summe(z, schwung), wirb = schau ? 0 : summe(z, zerrt);      // so stark reisst das Loch gerade alles herum
   const tempo = tunnel ? 16 : Math.min(20, z.rate) + 5 * spann * spann + 6 * wirb + (frisst ? 7 : 0), schluckt = schau ? 0 : summe(z, p => p >= SCHLUCK && p < SCHLUCK + 2 ? Math.exp(-(p - SCHLUCK) * 4) : 0);
-  const puls = Math.max(still * Math.exp(-(echt % HERZ) * 3.5), schluckt);
+  const satt = ergebnis && ergebnis.weg ? (uhrMs() - ergebnis.weg) / 1000 : 0, biss = happse(satt, ergebnis ? ziffern(ergebnis.text).length : 0);
+  const puls = Math.max(still * Math.exp(-(echt % HERZ) * 3.5), schluckt, biss ? .7 * Math.exp(-(satt - HAPPS - STUFE * (biss - 1)) * 6) : 0);     // bei jedem Bissen leuchtet der Rand auf
   const beben = frisst ? 2 + 6 * h / VOLL : 2.5 * spann * spann + 3 * schluckt;
   // Das letzte Bild wird zum Loch gesaugt. Im Stillstand kriecht auch das nur noch, beim Aufholen und im Tunnel fliegt es heraus
   ac.globalCompositeOperation = 'copy'; ac.drawImage(cv, 0, 0);
@@ -454,23 +472,28 @@ function male(t, dt) {
     schrift(stelle, -b / 2, -b, b, fest === 1 ? hsl(48, 82) : hsl(farbe * 2 + i * 7, 68 + 26 * fest), ort, fest === 1 ? 1.7 : 1.1 + 1.2 * fest, a, .3);
   }
 
-  // Die gestoppte Zeit: springt gross heraus, bleibt stehen und fliegt am Ende in einem Stueck von uns weg in die Tiefe, mitten ins Loch
+  // Die gestoppte Zeit: springt gross heraus und bleibt stehen. Am Ende reisst eine Ziffer nach der anderen ab und fliegt geradeaus von uns weg in die Tiefe, mitten ins Loch
   if (ergebnis) {
-    const a = (uhrMs() - ergebnis.ab) / 1000, auf = Math.max(0, 1 - a / .3), weg = ergebnis.weg ? (uhrMs() - ergebnis.weg) / 1900 : 0;
-    if (!ergebnis.weg && a > 9 && z.lag === 0) ergebnis.weg = uhrMs();        // erst wenn alles aufgeholt ist
-    if (weg >= 1) ergebnis = null;
+    const teile = ziffern(ergebnis.text), n = teile.length, a = (uhrMs() - ergebnis.ab) / 1000, auf = Math.max(0, 1 - a / .3), s = ergebnis.weg ? (uhrMs() - ergebnis.weg) / 1000 : 0;
+    if (s > FLUG + STUFE * (n - 1) + .7) ergebnis = null;
     else {
-      // Groesse und Abstand zur Mitte schrumpfen im selben Mass: So sieht es nach Tiefe aus. Was sie hinter sich herzieht, ist noch naeher bei uns
-      const bild = (p, farb, dicke, a) => {
-        const g = 1 - .95 * p ** 2.2, b = 23 * (1 + 1.2 * auf * auf) * g, my = CY - (CY - 40) * g;
-        schrift(ergebnis.text, CX - breite(ergebnis.text, b, .34) / 2, my - b, b, farb, gerade, dicke * (.3 + .7 * g), a, .34);
+      const B = 23 * (1 + 1.2 * auf * auf), stellen = [];
+      let x = CX - breite(ergebnis.text, B, .34) / 2;
+      teile.forEach((text, i) => { const w = breite(text, B, .34); stellen.push({ text, w, mitte: x + w / 2, p: fern(s, n - 1 - i) }); x += w + B * .34; });
+      // Groesse und Abstand zur Mitte schrumpfen im selben Mass: So sieht es nach Tiefe aus. Kurz vor dem Loch zieht es jede Ziffer in die Laenge
+      const bild = (q, p, farb, dicke, a) => {
+        const g = 1 - .95 * p ** 2.2, mx = CX + (q.mitte - CX) * g, my = CY - (CY - 40) * g, l = Math.hypot(CX - mx, CY - my) || 1, ex = (CX - mx) / l, ey = (CY - my) / l, lang = 1 + 1.1 * p ** 3, eng = 1 - .3 * p ** 3;
+        schrift(q.text, mx - q.w * g / 2, my - B * g, B * g, farb, (x, y) => { const u = (x - mx) * ex + (y - my) * ey, v = (y - my) * ex - (x - mx) * ey; return [mx + u * lang * ex - v * eng * ey, my + u * lang * ey + v * eng * ex]; }, dicke * (.3 + .7 * g), a, .34);
       };
-      const rot = klemm((weg - .45) / .5), da = klemm((1 - weg) / .12);       // zum Loch hin wird ihr Licht rot, wie bei allem, was hineinfaellt
+      const da = q => klemm((1 - q.p) / .1);
       c.globalCompositeOperation = 'source-over';
-      bild(weg, '#000', 9, .9 * da);
+      for (const q of stellen) if (q.p < 1) bild(q, q.p, '#000', 9, .9 * da(q));
       c.globalCompositeOperation = 'lighter';
-      for (let e = 3; e > 0; e--) bild(Math.max(0, weg - .05 * e), hsl(farbe * 3 + e * 60), 1.1, .4 / e * da);
-      bild(weg, hsl(48 - 44 * rot, 82 - 16 * rot), 2.6, da);
+      for (const q of stellen.reverse()) if (q.p < 1) {      // hinten zuerst. Was sie hinter sich herzieht, ist noch naeher bei uns
+        const rot = klemm((q.p - .45) / .4);                 // zum Loch hin wird ihr Licht rot, wie bei allem, was hineinfaellt
+        for (let e = 3; e > 0; e--) bild(q, Math.max(0, q.p - .05 * e), hsl(farbe * 3 + e * 60), 1.1, .4 / e * da(q));
+        bild(q, q.p, hsl(48 - 44 * rot, 82 - 14 * rot), 2.6, da(q));
+      }
     }
   }
 
@@ -635,6 +658,11 @@ function schlucke(ruelps, raff) {                            // glucks, in Zeitl
   klang('sine', 620 * hoch, 70 * hoch, 1.3 * l, .2 * d); klang('triangle', 150 * hoch, 560 * hoch, .8 * l, .11 * d, .21 * d);
   if (ruelps) for (let i = 0; i < 13; i++) klang('sawtooth', 84 - i * 2, 60 - i * 1.5, 1.2, .042, .75 + i * .036, 900 - i * 35);
 }
+// Ein kleiner Bissen von der gestoppten Zeit: Die Zehntel sind leicht und hoch, die Minuten schwer und tief
+function happs(k) {
+  const hoch = 1.9 * .78 ** k, l = .55 + .1 * k;
+  klang('sine', 620 * hoch, 80 * hoch, l, .12 + .02 * k); klang('triangle', 150 * hoch, 520 * hoch, .6 * l, .08 + .01 * k, .13 + .02 * k);
+}
 const knalle = laut => { klang('sine', 260, 28, 1.2 * laut, .95); klang('rauschen', 0, 0, 2.6 * laut, .9, 0, 3800, 160); };
 
 const brichAb = () => { if (schau) { schau = null; GG = Math.min(2.1, Math.max(KLEIN, G)); } };
@@ -650,13 +678,15 @@ function druecke(ms) {
   }
 }
 function fertig(ms) {
-  ergebnis = { text: stopp(ms - uhrAb, true), ab: ms }; uhrAb = null;
+  ergebnis = { text: stopp(ms - uhrAb, true), ab: ms, weniger: 0 }; uhrAb = null;
   if (toene()) { gong(A.x.currentTime + .06, 784, .5, .4); gong(A.x.currentTime + .18, 1175, .4, .5); }
 }
 function weiter(t, dt) {
   const ruhig = z.phase === 'frei' && uhrAb === null && !ergebnis;
   let h = rund(t - z.steh, 3600);
-  schritt(z, dt, h > 45 && h < 3430);                        // von allein bleibt sie nicht stehen, wenn gleich die volle Stunde kommt
+  const frei = z.phase === 'frei', seit = frei ? verspaetet(t) : 0;
+  schritt(z, dt, h > 45 && h < 3430 && seit < dt, seit);     // von allein bleibt sie nicht stehen, wenn gleich die volle Stunde kommt. Sonst wartet sie nur noch auf den Takt
+  if (frei && z.phase === 'faellt') echt = Math.ceil((echt + RUHE - seit) / HERZ) * HERZ - RUHE + seit - dt;     // auch das Herz schlaegt genau beim Stehenbleiben
   const a = t - z.steh, vorH = rund(vorT === null ? a : vorT, 3600), kreuzt = (alt, neu, x) => alt < x && neu >= x && neu - alt < 1;   // a: die Uhrzeit, die dasteht
   h = rund(a, 3600); vorT = a; wechsle(z, a, dt);
   if (uhrAb !== null && z.phase !== 'faellt') fertig(uhrMs());   // eine Stunde lang vergessen
@@ -680,6 +710,12 @@ function weiter(t, dt) {
   const ziel = (1 - Math.exp(-z.lag / 6)) * (z.holt ? .4 : 1 + .3 * z.still) + .06 * z.still * Math.exp(-(echt % HERZ) * 3.5) + .6 * spann * spann, e = Math.min(dt, .04);
   sogV += ((ziel - sog) * 60 - sogV * 5) * e; sog += sogV * e;                    // federt beim Loslassen
 
+  if (ergebnis && !ergebnis.weg && uhrMs() - ergebnis.ab > 9000 && z.lag === 0 && rund(t + HAPPS, STUFE) < dt) ergebnis.weg = uhrMs();     // erst wenn alles aufgeholt ist, und so, dass jede Ziffer im Takt verschluckt wird
+  if (ergebnis && ergebnis.weg) {
+    const n = happse((uhrMs() - ergebnis.weg) / 1000, ziffern(ergebnis.text).length);
+    if (n > ergebnis.weniger && toene()) happs(n - 1);
+    ergebnis.weniger = n;
+  }
   if (toene()) {
     const f = z.faelle[z.faelle.length - 1], j = A.x.currentTime;
     if (schau) schluerfe(h / (VOLL - .2), 3.25, 1, 1);
