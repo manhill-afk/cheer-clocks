@@ -4,9 +4,9 @@ Twenty animated digital clocks. In almost all of them every digit is made of fig
 
 **Try them:** https://manhill-afk.github.io/cheer-clocks/
 
-**The real clock:** https://manhill-afk.github.io/cheer-clocks/device.html runs the program of the actual device in your browser, with eight clocks, four games and a menu made of light.
+**The real clock:** https://manhill-afk.github.io/cheer-clocks/device.html runs the program of the actual device in your browser, with eight clocks, five games and a menu made of light.
 
-**The games:** in [BIRDOIDS](https://manhill-afk.github.io/cheer-clocks/device.html#birdoids) you are a falcon chasing a flock of birds over to the Baron, in [FUNK WARS](https://manhill-afk.github.io/cheer-clocks/device.html#funkwars) your funk band battles a llama’s in space, in [EYEBALL](https://manhill-afk.github.io/cheer-clocks/device.html#eyeball) you play ball with an eye that sees everything, in [MIA](https://manhill-afk.github.io/cheer-clocks/device.html#mia) you roll dice and lie, against the computer or as two players sharing one device.
+**The games:** in [ONE-NECKED BANDIT](https://manhill-afk.github.io/cheer-clocks/device.html#oneneckedbandit) you pull the neck of a llama that is a slot machine, with no money in it, just funk, in [BIRDOIDS](https://manhill-afk.github.io/cheer-clocks/device.html#birdoids) you are a falcon chasing a flock of birds over to the Baron, in [FUNK WARS](https://manhill-afk.github.io/cheer-clocks/device.html#funkwars) your funk band battles a llama’s in space, in [EYEBALL](https://manhill-afk.github.io/cheer-clocks/device.html#eyeball) you play ball with an eye that sees everything, in [MIA](https://manhill-afk.github.io/cheer-clocks/device.html#mia) you roll dice and lie, against the computer or as two players sharing one device.
 
 **Warning:** the games and some of these clocks flicker and flash fast, just like old arcade machines. A sign at the entrance says so, and you can also go in without flicker. If you have photosensitive epilepsy, please don’t go in.
 
@@ -35,9 +35,9 @@ The pages run right in your browser, on your phone too. Turn on the sound on any
 | 19 | [Black Hole Clock](https://manhill-afk.github.io/cheer-clocks/blackhole.html) | The colon is a black hole: it slows down the seconds, eats every old minute and gets fatter from it. Tap it and time almost stands still. On the hour it swallows the whole clock and you fall right through. |
 | 20 | [Birdoids Clock](https://manhill-afk.github.io/cheer-clocks/birdoids.html) | A clock and a game in one: a glowing flock of birds writes the time across the real sky of your time zone. Tap it and you are the falcon, chasing the birds over to the Baron until the sun goes down. On the hour the church bell rings and the whole flock flies its loops. |
 
-The faces are made for a small desk clock: an ESP32-S3 board with a 3.5″ display (480 × 320 pixels) and a speaker. Eight clocks, four games and the menu already run on it, and the other clocks are to follow one by one.
+The faces are made for a small desk clock: an ESP32-S3 board with a 3.5″ display (480 × 320 pixels) and a speaker. Eight clocks, five games and the menu already run on it, and the other clocks are to follow one by one.
 
-**Deutsch:** Zwanzig animierte Digitaluhren, bei fast allen besteht jede Ziffer aus Figuren. Dazu läuft unter „The real clock“ das Programm der echten Uhr, mit den Spielen BIRDOIDS, FUNK WARS, EYEBALL und MIA. Die Seiten laufen direkt im Browser, auch auf dem Handy. Achtung, einige Uhren blitzen und flackern schnell. Der Knopf EN/DE oben auf jeder Seite schaltet auf Deutsch um.
+**Deutsch:** Zwanzig animierte Digitaluhren, bei fast allen besteht jede Ziffer aus Figuren. Dazu läuft unter „The real clock“ das Programm der echten Uhr, mit den Spielen ONE-NECKED BANDIT, BIRDOIDS, FUNK WARS, EYEBALL und MIA. Die Seiten laufen direkt im Browser, auch auf dem Handy. Achtung, einige Uhren blitzen und flackern schnell. Der Knopf EN/DE oben auf jeder Seite schaltet auf Deutsch um.
 
 Star data in the Vector Clock, the Zero-G Clock, the Birdoids Clock and the real clock: excerpt from the [HYG database v4.4](https://codeberg.org/astronexus/hyg) by David Nash, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Coastlines in the Zero-G Clock and the real clock: [Natural Earth](https://www.naturalearthdata.com/), public domain. Orbital elements of the ISS (`iss.csv`): [CelesTrak](https://celestrak.org/), renewed every five days by a [scheduled run](.github/workflows/iss.yml).
 
